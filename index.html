@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herbafood · Bản Đồ Đối Thủ & Thư Viện Creative Thị Trường (14/12/2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef5f0;
+      --primary: #0d4a36;
+      --primary-2: #166c4f;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --text: #111827;
+      --muted: #5b6770;
+      --border: #dde6e0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(13, 74, 54, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #093527 0%, #0f513b 100%);
+      color: #fff;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1420px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #093527;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 11.5px; color: #b7e4d1; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.09); color: #e2f5ec; border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s; font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .nav-btn.active {
+      background: #fff; color: var(--primary); border-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .excel-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1204;
+      text-decoration: none; padding: 8px 15px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+    }
+    .excel-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.5); }
+
+    /* Container */
+    .container { max-width: 1420px; margin: 0 auto; padding: 22px 20px 60px; }
+    .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Notice Banner */
+    .notice {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      padding: 11px 16px; border-radius: 10px; font-size: 12.5px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .kpi-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--primary-2);
+    }
+    .kpi-card.gold::after { background: var(--accent); }
+    .kpi-card.red::after { background: var(--danger); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--primary); margin: 4px 0 2px; line-height: 1.15; }
+    .kpi-card.gold .kpi-val { color: #b45309; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Chart Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 15.5px; font-weight: 700; color: var(--primary); }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .chart-box { position: relative; height: 340px; }
+    .chart-box.sm { height: 280px; }
+
+    /* Blue Ocean Badges */
+    .gap-list { display: grid; gap: 11px; }
+    .gap-item { background: var(--surface-2); border-radius: 10px; padding: 11px 14px; border: 1px solid #d5e8dc; }
+    .gap-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
+    .gap-bar-bg { height: 8px; background: #dbe7df; border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
+    .gap-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #166c4f, #f59e0b); }
+    .gap-note { font-size: 12px; color: var(--muted); }
+    .pill {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .pill.green { background: #dcfce7; color: #166534; }
+    .pill.gold { background: #fef3c7; color: #92400e; }
+    .pill.red { background: #fee2e2; color: #991b1b; }
+    .pill.blue { background: #dbeafe; color: #1e40af; }
+    .pill.gray { background: #f3f4f6; color: #374151; }
+
+    /* Filters Bar */
+    .filter-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+    }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 13.5px; font-family: inherit; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary-2); box-shadow: 0 0 0 3px rgba(22, 108, 79, 0.12); }
+    .select-input {
+      padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 13px; font-family: inherit; background: #fff; cursor: pointer;
+    }
+    .cat-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .cat-pill {
+      background: #f1f5f3; color: #243b32; border: 1px solid #d5e2da;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; font-family: inherit;
+    }
+    .cat-pill:hover { background: #e1eee7; }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Creative Gallery Grid */
+    .ads-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .ad-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .ad-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(13, 74, 54, 0.11); }
+    .ad-media {
+      position: relative; aspect-ratio: 16 / 10; background: #0f172a; overflow: hidden; cursor: pointer;
+    }
+    .ad-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .ad-card:hover .ad-media img { transform: scale(1.03); }
+    .ad-media .no-img {
+      width: 100%; height: 100%; display: grid; place-items: center; color: #94a3b8; font-size: 13px;
+    }
+    .play-badge {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 100%);
+    }
+    .play-circle {
+      width: 52px; height: 52px; border-radius: 50%; background: rgba(13, 74, 54, 0.88);
+      border: 2px solid #f59e0b; color: #fff; display: grid; place-items: center;
+      font-size: 20px; padding-left: 3px; box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+      transition: transform 0.15s;
+    }
+    .ad-media:hover .play-circle { transform: scale(1.1); background: #d97706; }
+    .media-badges {
+      position: absolute; top: 9px; left: 9px; right: 9px; display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .m-badge {
+      background: rgba(9, 25, 19, 0.82); color: #fff; backdrop-filter: blur(4px);
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .m-badge.vid { background: rgba(217, 119, 6, 0.92); color: #111; }
+    .ad-body-wrap { padding: 14px 15px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .ad-page { font-size: 13.5px; font-weight: 800; color: var(--primary); line-height: 1.3; }
+    .ad-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ad-hook {
+      font-size: 12.5px; color: #1f2937; background: #f8faf9; padding: 8px 10px;
+      border-radius: 8px; border-left: 3px solid var(--primary-2);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ad-offer {
+      font-size: 11.5px; color: #92400e; background: #fffbeb; padding: 6px 9px;
+      border-radius: 7px; border: 1px solid #fde68a; font-weight: 600;
+    }
+    .ad-actions {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid #eef2f0;
+      display: flex; gap: 7px; justify-content: space-between;
+    }
+    .btn-sm {
+      flex: 1; text-align: center; padding: 7px 9px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--border); background: #fff; color: var(--primary); font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover { background: var(--surface-2); }
+    .btn-sm.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm.primary:hover { background: var(--primary-2); }
+
+    /* Pagination */
+    .pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+    .pager button {
+      padding: 9px 18px; border-radius: 10px; border: 1px solid var(--primary);
+      background: #fff; color: var(--primary); font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .pager button:hover:not(:disabled) { background: var(--primary); color: #fff; }
+    .pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    th {
+      background: var(--primary); color: #fff; padding: 11px 12px; text-align: left;
+      font-weight: 700; font-size: 12px; white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #edf2ef; vertical-align: middle; }
+    tr:hover td { background: #f6fbf8; }
+    td a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(6, 20, 15, 0.78);
+      backdrop-filter: blur(4px); display: none; place-items: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 980px; max-height: 92vh;
+      overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 820px) { .modal { grid-template-columns: 1fr; overflow-y: auto; } }
+    .modal-media {
+      background: #090d11; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px; min-height: 300px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-media video { width: 100%; max-height: 76vh; border-radius: 10px; background: #000; }
+    .modal-media img { max-width: 100%; max-height: 70vh; border-radius: 10px; object-fit: contain; }
+    .modal-gallery-strip { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+    .modal-gallery-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+    .modal-gallery-strip img.active { border-color: #f59e0b; }
+    .modal-info { padding: 20px 22px; overflow-y: auto; max-height: 90vh; display: flex; flex-direction: column; gap: 12px; }
+    .modal-close {
+      align-self: flex-end; background: #f1f5f9; border: none; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; font-weight: 700; color: #334155;
+    }
+    .modal-close:hover { background: #fee2e2; color: #dc2626; }
+    .full-content {
+      white-space: pre-wrap; font-size: 13px; background: #f8faf9; padding: 12px 14px;
+      border-radius: 10px; border: 1px solid var(--border); max-height: 300px; overflow-y: auto;
+    }
+
+    /* Strategy section styling */
+    .strat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .strat-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .strat-box h3 { font-size: 15px; color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--surface-2); padding-bottom: 7px; }
+    .strat-box ul { padding-left: 18px; font-size: 13px; display: grid; gap: 6px; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: #0d4a36; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          <h1>HERBAFOOD · Market Intelligence &amp; Spy Ads</h1>
+          <p>Dữ liệu Meta Ads Library Việt Nam · Toàn bộ 12 nhóm sản phẩm · Cập nhật 14/12/2026</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ Thị Trường</button>
+        <button class="nav-btn" data-tab="creatives">🎬 Thư Viện Content &amp; Video (<span id="navAdsCount">436</span>)</button>
+        <button class="nav-btn" data-tab="pages">🏆 187 Đối Thủ</button>
+        <button class="nav-btn" data-tab="strategy">🎯 Chiến Lược FB Ads &amp; Daily</button>
+      </nav>
+      <a class="excel-btn" href="./Herbafood_Doi_Thu_Thi_Truong_14_12_2026.xlsx" download>
+        📥 Tải Excel (.xlsx)
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>ℹ️</span>
+      <div>
+        <strong>Lưu ý dữ liệu Meta Ads Library:</strong> Thư viện không công bố ngân sách chi tiêu hay doanh thu thực tế. Số ngày chạy (<code>days_running</code>) và số biến thể (<code>variants</code>) là tín hiệu gián tiếp cho thấy quảng cáo đang được nhà bán duy trì tốt. Toàn bộ ảnh bìa &amp; video thắng đã được lưu trữ trực tiếp trên kho này để tránh chết link Facebook.
+      </div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & CHARTS -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">📊 Mức Độ Cạnh Tranh Trên 12 Nhóm Sản Phẩm</div>
+              <div class="card-sub">Số quảng cáo Active &amp; số Fanpage đối thủ đang chạy trong từng ngách Herbafood</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartNiche"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">💰 So Sánh Giá Herbafood vs Mặt Bằng Giá Thị Trường</div>
+              <div class="card-sub">Đơn vị: Nghìn đồng (k) — Nổi bật lợi thế giá Ngâm chân 95k &amp; Gối 160k</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartPrice"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🎯 Cơ Cấu Format &amp; Kênh Chốt Đơn Toàn Thị Trường</div>
+              <div class="card-sub">87,8% đối thủ đánh bằng VIDEO và 75% chốt qua Tin nhắn Messenger</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="chart-box sm"><canvas id="chartFormat"></canvas></div>
+            <div class="chart-box sm"><canvas id="chartCta"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🚀 Khoảng Trống Thị Trường (4 Vũ Khí Độc Tôn Herbafood)</div>
+              <div class="card-sub">Tỷ lệ xuất hiện trong 436 quảng cáo đối thủ đang chạy</div>
+            </div>
+          </div>
+          <div class="gap-list" id="gapList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📋 Bảng Tổng Hợp 12 Nhóm Sản Phẩm &amp; Đối Thủ Dẫn Đầu</div>
+            <div class="card-sub">Bấm vào bất kỳ ngách nào để chuyển thẳng sang Thư viện Video &amp; Content của ngách đó</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm Sản Phẩm</th>
+                <th>Mã Herbafood</th>
+                <th>Giá Herbafood</th>
+                <th>Mặt Bằng Giá Đối Thủ</th>
+                <th>Ads Sạch</th>
+                <th>Page</th>
+                <th>Mới 7d</th>
+                <th>Đối Thủ Đầu Bảng</th>
+                <th>Xem</th>
+              </tr>
+            </thead>
+            <tbody id="catTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CREATIVE LIBRARY (CONTENT + VIDEO + IMAGES) -->
+    <section id="tab-creatives" class="tab-pane">
+      <div class="filter-panel">
+        <div class="filter-row">
+          <input type="text" id="adSearch" class="search-input" placeholder="🔍 Tìm theo tên đối thủ, Hook, giá (99k, 285k, tặng bình), thành phần..." />
+          <select id="adQuickFilter" class="select-input">
+            <option value="all">Tất cả quảng cáo</option>
+            <option value="has_vid">🎬 Chỉ hiện Ads có Video phát trực tiếp</option>
+            <option value="winner">🔥 Siêu Ad Thắng (≥ 30 ngày)</option>
+            <option value="testing">🚀 Đang Test Mạnh (&lt; 7 ngày, ≥ 2 biến thể)</option>
+            <option value="images">🖼️ Chỉ hiện Ads Ảnh / Carousel</option>
+          </select>
+          <select id="adSort" class="select-input">
+            <option value="score">Sắp xếp: Điểm thắng cao nhất</option>
+            <option value="days">Sắp xếp: Chạy lâu nhất</option>
+            <option value="vars">Sắp xếp: Nhiều biến thể nhất</option>
+            <option value="newest">Sắp xếp: Mới lên gần nhất</option>
+          </select>
+        </div>
+        <div class="cat-pills" id="catPills"></div>
+        <div style="margin-top:10px; font-size:12.5px; color:var(--muted);" id="adCountInfo"></div>
+      </div>
+
+      <div class="ads-grid" id="adsGrid"></div>
+      <div class="pager" id="adsPager"></div>
+    </section>
+
+    <!-- TAB 3: COMPETITOR PAGES -->
+    <section id="tab-pages" class="tab-pane">
+      <div class="filter-panel">
+        <div class="filter-row" style="margin-bottom:0;">
+          <input type="text" id="pageSearch" class="search-input" placeholder="🔍 Tìm tên Fanpage, website, nhóm sản phẩm..." />
+          <select id="pageCatFilter" class="select-input">
+            <option value="all">Tất cả 12 nhóm sản phẩm</option>
+          </select>
+          <select id="pageSort" class="select-input">
+            <option value="ads">Xếp theo: Tổng Ads nhiều nhất</option>
+            <option value="new7">Xếp theo: Đang đẩy mạnh (Mới 7 ngày)</option>
+            <option value="days">Xếp theo: Sống lâu nhất</option>
+          </select>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fanpage Đối Thủ</th>
+                <th>Nhóm Sản Phẩm</th>
+                <th>Tổng Ads</th>
+                <th>Creative</th>
+                <th>Mới 7d</th>
+                <th>Lâu Nhất</th>
+                <th>Format</th>
+                <th>CTA Chính</th>
+                <th>Website / Kho Ads FB</th>
+              </tr>
+            </thead>
+            <tbody id="pagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STRATEGY & DAILY CONTENT -->
+    <section id="tab-strategy" class="tab-pane">
+      <div class="strat-grid">
+        <div class="strat-box">
+          <h3>🚀 Kiến Trúc 3 Phễu Facebook Ads (15/12 – 15/03)</h3>
+          <ul>
+            <li><strong>Phễu 1 (40% ngân sách) — Bán lẻ &amp; Mồi trải nghiệm:</strong> Đẩy 2 mã <em>Cà Gai Leo Rau Má</em> + <em>Đông Dương Sâm</em> với Hook <strong>"Mua 1 hộp 95k tặng 1 cây Đông Dương Sâm + Trải nghiệm trước, thanh toán sau"</strong>.</li>
+            <li><strong>Phễu 2 (35% ngân sách) — Xách Quà VIP &amp; Quà Tết 2027:</strong> Set 3 hộp <strong>285k</strong> / 4 hộp <strong>380k</strong> / 5 hộp <strong>475k</strong> (hoặc ghép Ngâm chân 95k + Gối 160k = <strong>445k</strong>) kèm Cây Lộc Sâm + Chứng nhận Quỹ HOPE.</li>
+            <li><strong>Phễu 3 (25% ngân sách) — Tuyển Đại Lý Sỉ &amp; Lẻ Toàn Quốc:</strong> Đánh vào khoảng trống <strong>1,6%</strong> thị trường — nói không với đa cấp, giữ giá niêm yết 95k, chiết khấu bậc sâu + Thưởng 10–15%, gửi bộ mẫu trải nghiệm trước.</li>
+          </ul>
+        </div>
+
+        <div class="strat-box">
+          <h3>🛡️ Luật Tài Chính &amp; Chống Bùng Hàng Bắt Buộc</h3>
+          <ul>
+            <li><strong>KHÔNG Freeship đơn 1 hộp (95k):</strong> Đơn 1 hộp phải thu ship 30k để hòa vốn lấy tệp; Sale Messenger phải <strong>Upsell ≥ 65% lên Xách Quà 3–5 hộp (285k–475k)</strong> bằng đòn bẩy Freeship + Túi VIP.</li>
+            <li><strong>Trải nghiệm trước an toàn 100%:</strong> Dán <strong>2 túi lọc thử 4,5g ngoài hộp nguyên seal</strong> — khách kiểm cây tươi &amp; pha thử lúc nhận rồi trả COD tại chỗ (0% boom nợ).</li>
+            <li><strong>Bắt buộc chọn Thưởng Quý 10%</strong> trong 3 tháng đầu (cộng dồn nhảy bậc 2.000 → 5.000 → 10.000 hộp, tiết kiệm <strong>33,6 – 120,3 triệu</strong> so với Thưởng Tháng 15%).</li>
+          </ul>
+        </div>
+
+        <div class="strat-box">
+          <h3>⚡ 3 Góc Video Test Ngay Tuần Này (Học Từ Ad Thắng)</h3>
+          <ul>
+            <li><strong>Góc #1 (Học Sadu 82d×16v):</strong> Cân tiểu ly so túi lọc Herbafood <strong>4,5g</strong> với trà thường 1,5g → <em>"95k đắt hay rẻ? Pha cả bình 1,5L chỉ 3k/ngày + tặng cây Đông Dương Sâm!"</em></li>
+            <li><strong>Góc #2 (Học Phúc Thắng 42 ads + La'zen):</strong> <em>"Cha mẹ già rồi đừng tặng bánh kẹo nhiều đường — Tết 2027 tặng Xách Quà Thảo Mộc VIP từ 285k + Cây Lộc Sâm + Góp Quỹ HOPE!"</em></li>
+            <li><strong>Góc #3 (Đánh trống 1,6% Tuyển Sỉ):</strong> Hậu trường đóng Xách Quà Tết + khay cây Sâm sống → <em>"Vì sao đại lý bỏ trà cỏ 50k sang làm Herbafood mùa Tết?"</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📅 Lịch Nội Dung Daily Hàng Ngày Trên Fanpage Facebook (7 Ngày Xoay Vòng)</div>
+            <div class="card-sub">Duy trì 2 bài/ngày (Sáng 08h00 nuôi niềm tin · Tối 20h00 chuyển đổi) — 60% Reels Video, 25% Ảnh/Album, 15% Livestream</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thứ</th>
+                <th>Bài Sáng (08h00) — Giá Trị &amp; Nuôi Niềm Tin</th>
+                <th>Bài Tối (20h00) — Chuyển Đổi Đơn &amp; Đại Lý</th>
+                <th>Định Dạng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Thứ 2</strong></td><td><strong>Cà Gai Leo Rau Má:</strong> Quay cân túi lọc 4,5g pha bình 1,5L đặt bàn làm việc (nhẹ người sau cuối tuần).</td><td><strong>Hook Chủ Lực (Chạy Ads):</strong> Mua 1 hộp 95k tặng 1 cây Đông Dương Sâm + Trải nghiệm trước, thanh toán sau.</td><td>Sáng: Reels 30s<br>Tối: Album 4 ảnh</td></tr>
+              <tr><td><strong>Thứ 3</strong></td><td><strong>Cây Đông Dương Sâm:</strong> Hướng dẫn chăm cây ban công (3 ngày tưới 1 lần, hái lá nấu canh/salad, 2 năm thu củ).</td><td><strong>Tuyển Đại Lý Sỉ – Lẻ #1:</strong> Nói không đa cấp, chiết khấu theo bậc + thưởng 10–15%, bảo hiểm PVI.</td><td>Sáng: Reels 40s<br>Tối: Album kho + chính sách</td></tr>
+              <tr><td><strong>Thứ 4</strong></td><td><strong>Hành Trình Xanh HOPE:</strong> Mỗi hộp trà 95k = 10.000đ góp Quỹ Hy Vọng trồng 3.000 vườn sâm trường mầm non.</td><td><strong>Xách Quà Tết VIP #1 (Cá nhân):</strong> Khui Xách Quà 285k–475k biếu bố mẹ + Cây lộc đầu năm.</td><td>Sáng: Story/Ảnh<br>Tối: Reels Unboxing</td></tr>
+              <tr><td><strong>Thứ 5</strong></td><td><strong>Soi thành phần Đông Dương Sâm:</strong> Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh, vị thanh dịu.</td><td><strong>🔴 LIVESTREAM (20h00–21h00):</strong> Pha trà trực tiếp + Đập hộp Xách Tết + Khoe khay cây Sâm + Giải đáp Sỉ.</td><td>Sáng: Carousel 4 ảnh<br>Tối: Livestream</td></tr>
+              <tr><td><strong>Thứ 6</strong></td><td><strong>Insight Tiệc Tất Niên:</strong> Cuối tuần tiếp khách tiệc tùng → Sáng hôm sau 1 bình Cà Gai Leo Rau Má thanh nhiệt.</td><td><strong>Xách Quà Tết Doanh Nghiệp (B2B):</strong> VAT đầy đủ, gửi mẫu trải nghiệm 0đ, thiệp chứng nhận Quỹ HOPE.</td><td>Sáng: Reels 25s<br>Tối: Ảnh đơn B2B + Ads</td></tr>
+              <tr><td><strong>Thứ 7</strong></td><td><strong>Hậu trường đóng hàng &amp; Feedback:</strong> Cảnh bọc bầu cây Sâm cẩn thận gửi toàn quốc + tin nhắn khách khen.</td><td><strong>Tuyển Đại Lý Sỉ – Lẻ #2 (Sóng Tết):</strong> Hàng Tết 95k–285k dễ bán, gửi Sample Kit trải nghiệm trước khi nhập sỉ.</td><td>Sáng: Reels hậu trường<br>Tối: Bài kể chuyện + Ảnh</td></tr>
+              <tr><td><strong>Chủ Nhật</strong></td><td><strong>Cộng đồng Sống Xanh:</strong> Mẹo pha trà nóng/lạnh ngon + mời khách khoe ảnh cây Đông Dương Sâm đã nhận.</td><td><strong>🔴 LIVESTREAM / TỔNG KẾT QUỸ HOPE TUẦN:</strong> Chốt deal Freeship cuối tuần + Công khai số tiền góp Quỹ Hy Vọng.</td><td>Sáng: Ảnh tương tác<br>Tối: Livestream</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CREATIVE MODAL -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-info">
+        <button class="modal-close" id="modalClose" title="Đóng">×</button>
+        <div id="modalHeader"></div>
+        <div id="modalBadges" class="ad-meta"></div>
+        <div id="modalOffer"></div>
+        <div style="font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase;">Nội dung quảng cáo (Full Content)</div>
+        <div class="full-content" id="modalBody"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
+          <button class="btn-sm primary" id="modalCopyBtn">📋 Copy Nội Dung</button>
+          <a class="btn-sm" id="modalLibBtn" target="_blank" rel="noopener">🔗 Mở Trên Meta Ads Library</a>
+          <a class="btn-sm" id="modalVidDlBtn" download style="display:none;">⬇️ Tải Video MP4</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép nội dung!</div>
+
+  <script src="./data/ads_data.js"></script>
+  <script>
+    const D = window.HERBAFOOD_DATA;
+    const fmtNum = n => Number(n || 0).toLocaleString('vi-VN');
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    // Toast helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Tab switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // 1. RENDER KPIs
+    const s = D.summary;
+    document.getElementById('navAdsCount').textContent = s.total_ads;
+    const kpis = [
+      { label: 'Tổng Ads Đối Thủ Sạch', val: fmtNum(s.total_ads), sub: `Trên 12 nhóm SP (${s.total_pages} Fanpage)`, cls: '' },
+      { label: 'Brand Herbafood / Đông Dương Sâm', val: '0 Ads', sub: 'Trắng thị trường — Tiên phong 100%', cls: 'gold' },
+      { label: 'Tỷ Lệ Video Creative', val: Math.round(s.video_ads / s.total_ads * 100) + '%', sub: `${s.video_ads} Video · Đã lưu ${s.downloaded_unique_videos || 0} file MP4`, cls: '' },
+      { label: 'Kênh Tin Nhắn Messenger', val: Math.round(s.mess_ads / s.total_ads * 100) + '%', sub: `${s.mess_ads} Ads chạy CTA Gửi tin nhắn`, cls: '' },
+      { label: 'Khoảng Trống CSR & Tặng Cây', val: '0%', sub: '0 hãng trà chạy Quỹ HOPE / Tặng cây / PVI', cls: 'gold' },
+      { label: 'Ads Tuyển Sỉ / Đại Lý', val: s.recruit_agent_ads + ' Ads', sub: `Chỉ ${(s.recruit_agent_ads/s.total_ads*100).toFixed(1)}% thị trường — Cực thoáng`, cls: 'red' },
+    ];
+    document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+      <div class="kpi-card ${k.cls}">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-val">${k.val}</div>
+        <div class="kpi-sub">${k.sub}</div>
+      </div>
+    `).join('');
+
+    // 2. RENDER CHARTS
+    const catLabels = D.categories.map(c => c.short);
+    new Chart(document.getElementById('chartNiche'), {
+      type: 'bar',
+      data: {
+        labels: catLabels,
+        datasets: [
+          { label: 'Số Ads Active', data: D.categories.map(c => c.total_ads), backgroundColor: '#166c4f', borderRadius: 5 },
+          { label: 'Số Fanpage Đối Thủ', data: D.categories.map(c => c.unique_pages), backgroundColor: '#f59e0b', borderRadius: 5 },
+        ]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Be Vietnam Pro', size: 12 } } } },
+        scales: { x: { grid: { color: '#edf2ef' } }, y: { grid: { display: false }, ticks: { font: { family: 'Be Vietnam Pro', size: 11 } } } }
+      }
+    });
+
+    new Chart(document.getElementById('chartPrice'), {
+      type: 'bar',
+      data: {
+        labels: D.categories.map(c => c.short),
+        datasets: [
+          { label: 'Giá Herbafood (k)', data: D.categories.map(c => Math.round(c.herbafood_price / 1000)), backgroundColor: '#0d4a36', borderRadius: 4 },
+          { label: 'Đối thủ Thấp nhất (k)', data: D.categories.map(c => Math.round(c.market_price_low / 1000)), backgroundColor: '#94a3b8', borderRadius: 4 },
+          { label: 'Đối thủ Cao nhất (k)', data: D.categories.map(c => Math.round(c.market_price_high / 1000)), backgroundColor: '#f59e0b', borderRadius: 4 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Be Vietnam Pro', size: 11.5 } } } },
+        scales: {
+          x: { ticks: { font: { family: 'Be Vietnam Pro', size: 10 }, maxRotation: 40, minRotation: 30 }, grid: { display: false } },
+          y: { title: { display: true, text: 'Nghìn đồng (k)' }, grid: { color: '#edf2ef' } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('chartFormat'), {
+      type: 'doughnut',
+      data: {
+        labels: ['VIDEO', 'MULTI_IMAGES', 'IMAGE'],
+        datasets: [{ data: [s.video_ads, s.multi_img_ads, s.img_ads], backgroundColor: ['#0d4a36', '#f59e0b', '#64748b'], borderWidth: 2 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '60%',
+        plugins: {
+          title: { display: true, text: 'Format Creative', font: { family: 'Be Vietnam Pro', size: 13, weight: '700' } },
+          legend: { position: 'bottom', labels: { font: { family: 'Be Vietnam Pro', size: 11 } } }
+        }
+      }
+    });
+
+    const otherObj = s.total_ads - s.mess_ads - s.web_ads;
+    new Chart(document.getElementById('chartCta'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Tin nhắn Messenger', 'Website / Form', 'Khác / Tương tác'],
+        datasets: [{ data: [s.mess_ads, s.web_ads, Math.max(0, otherObj)], backgroundColor: ['#166c4f', '#2563eb', '#cbd5e1'], borderWidth: 2 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '60%',
+        plugins: {
+          title: { display: true, text: 'Kênh Chốt Đơn (CTA)', font: { family: 'Be Vietnam Pro', size: 13, weight: '700' } },
+          legend: { position: 'bottom', labels: { font: { family: 'Be Vietnam Pro', size: 11 } } }
+        }
+      }
+    });
+
+    // 3. MARKET GAPS LIST
+    const gapItems = [
+      { title: 'Gắn Quỹ Thiện Nguyện / CSR (HOPE 10k/hộp)', count: s.csr_hope_ads, pct: 0, badge: 'ĐỘC TÔN 100%', bcls: 'green', note: '0/436 ads đối thủ làm — Lợi thế chạm cảm xúc cực mạnh mùa Quà Tết.' },
+      { title: 'Hãng Trà Tặng Cây Giống Sống (Cây Đông Dương Sâm)', count: 0, pct: 0, badge: 'ĐỘC TÔN 100%', bcls: 'green', note: 'Chưa có bất kỳ thương hiệu trà nào tặng cây giống sống kèm hộp trà.' },
+      { title: 'Công Bố Bảo Hiểm Sản Phẩm (PVI)', count: 0, pct: 0, badge: 'ĐỘC TÔN NGÀNH TRÀ', bcls: 'green', note: 'Phá vỡ ngay rào cản sợ hàng trôi nổi trên Facebook.' },
+      { title: 'Chạy Ads Tuyển Đại Lý Sỉ – Lẻ Toàn Quốc', count: s.recruit_agent_ads, pct: +(s.recruit_agent_ads/s.total_ads*100).toFixed(1), badge: 'SIÊU THOÁNG', bcls: 'gold', note: `Chỉ ${s.recruit_agent_ads}/${s.total_ads} ads chạy tuyển sỉ — dễ hốt tệp đại lý ôm hàng Tết.` },
+      { title: 'Cam Kết "Kiểm Tra / Trải Nghiệm Trước Thanh Toán Sau"', count: s.try_before_pay_ads, pct: +(s.try_before_pay_ads/s.total_ads*100).toFixed(1), badge: 'ĐÃ CHỨNG MINH', bcls: 'blue', note: `${s.try_before_pay_ads} ads đối thủ đang dùng và sống rất bền ở ngách Cà Gai Leo & Thìa Canh.` },
+    ];
+    document.getElementById('gapList').innerHTML = gapItems.map(g => `
+      <div class="gap-item">
+        <div class="gap-top">
+          <span>${g.title}</span>
+          <span class="pill ${g.bcls}">${g.pct}% · ${g.badge}</span>
+        </div>
+        <div class="gap-bar-bg"><div class="gap-bar" style="width:${Math.max(g.pct, 2)}%"></div></div>
+        <div class="gap-note">${g.note}</div>
+      </div>
+    `).join('');
+
+    // 4. CATEGORY SUMMARY TABLE
+    document.getElementById('catTableBody').innerHTML = D.categories.map(c => `
+      <tr>
+        <td><strong>${esc(c.label)}</strong></td>
+        <td style="font-size:12px;">${esc(c.herbafood_skus)}</td>
+        <td><strong style="color:var(--primary);">${fmtNum(c.herbafood_price)}đ</strong></td>
+        <td style="font-size:12px;">${esc(c.market_price_note)}</td>
+        <td style="text-align:center;"><strong>${c.total_ads}</strong></td>
+        <td style="text-align:center;">${c.unique_pages}</td>
+        <td style="text-align:center;">${c.new_7d > 5 ? `<span class="pill red">${c.new_7d}</span>` : c.new_7d}</td>
+        <td style="font-size:12px;">${esc(c.top_page)}</td>
+        <td><button class="btn-sm primary" onclick="jumpToNiche('${c.slug}')">Xem Ads</button></td>
+      </tr>
+    `).join('');
+
+    window.jumpToNiche = function(slug) {
+      state.cat = slug;
+      state.page = 1;
+      renderCatPills();
+      renderAds();
+      switchTab('creatives');
+    };
+
+    // 5. CREATIVES GALLERY STATE & RENDERING
+    const state = { cat: 'all', q: '', quick: 'all', sort: 'score', page: 1, perPage: 24 };
+
+    function renderCatPills() {
+      const counts = {};
+      D.ads.forEach(a => { counts[a.cat] = (counts[a.cat] || 0) + 1; });
+      const items = [{ slug: 'all', short: 'Tất cả 12 nhóm', count: D.ads.length }, ...D.categories.map(c => ({ slug: c.slug, short: c.short, count: counts[c.slug] || 0 }))];
+      document.getElementById('catPills').innerHTML = items.map(it => `
+        <button class="cat-pill ${state.cat === it.slug ? 'active' : ''}" data-slug="${it.slug}">
+          ${esc(it.short)} (${it.count})
+        </button>
+      `).join('');
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cat = btn.dataset.slug;
+          state.page = 1;
+          renderCatPills();
+          renderAds();
+        });
+      });
+    }
+
+    function getFilteredAds() {
+      const kw = state.q.trim().toLowerCase();
+      let list = D.ads.filter(a => {
+        if (state.cat !== 'all' && a.cat !== state.cat) return false;
+        if (state.quick === 'has_vid' && !a.vid) return false;
+        if (state.quick === 'winner' && a.days < 30) return false;
+        if (state.quick === 'testing' && !(a.days < 7 && a.vars >= 2)) return false;
+        if (state.quick === 'images' && a.fmt === 'VIDEO') return false;
+        if (kw) {
+          const hay = (a.page + ' ' + a.hook + ' ' + a.body + ' ' + a.offers + ' ' + a.catLabel + ' ' + a.web).toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'score') list.sort((a, b) => b.score - a.score);
+      else if (state.sort === 'days') list.sort((a, b) => b.days - a.days);
+      else if (state.sort === 'vars') list.sort((a, b) => b.vars - a.vars || b.days - a.days);
+      else if (state.sort === 'newest') list.sort((a, b) => a.days - b.days || b.vars - a.vars);
+      return list;
+    }
+
+    function renderAds() {
+      const list = getFilteredAds();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.perPage;
+      const slice = list.slice(start, start + state.perPage);
+      const vidAvail = list.filter(a => a.vid).length;
+
+      document.getElementById('adCountInfo').innerHTML =
+        `Đang hiển thị <strong>${slice.length}</strong> / <strong>${list.length}</strong> quảng cáo khớp bộ lọc (trong đó <strong>${vidAvail}</strong> quảng cáo có Video MP4 phát trực tiếp). Bấm vào ảnh/video để mở trình phát &amp; xem Full Content.`;
+
+      document.getElementById('adsGrid').innerHTML = slice.map(a => {
+        const tagCls = a.days >= 60 ? 'green' : (a.days < 7 && a.vars >= 2 ? 'red' : 'gold');
+        const thumbHtml = a.thumb
+          ? `<img src="./${a.thumb}" alt="${esc(a.page)}" loading="lazy" />`
+          : `<div class="no-img">Không có ảnh bìa</div>`;
+        const playHtml = a.vid
+          ? `<div class="play-badge"><div class="play-circle">▶</div></div>`
+          : (a.imgs && a.imgs.length > 1 ? `<div class="media-badges" style="top:auto;bottom:9px;"><span class="m-badge">🖼️ ${a.imgs.length} ảnh</span></div>` : '');
+        return `
+          <article class="ad-card">
+            <div class="ad-media" onclick="openAdModal('${a.id}')">
+              ${thumbHtml}
+              ${playHtml}
+              <div class="media-badges">
+                <span class="m-badge ${a.vid ? 'vid' : ''}">${a.vid ? '🎬 VIDEO MP4' : esc(a.fmt)}</span>
+                <span class="m-badge">⏱ ${a.days}d · ${a.vars}v</span>
+              </div>
+            </div>
+            <div class="ad-body-wrap">
+              <div class="ad-page">${esc(a.page)}</div>
+              <div class="ad-meta">
+                <span class="pill blue">${esc(a.catLabel)}</span>
+                <span class="pill ${tagCls}">${esc(a.tag)}</span>
+                <span class="pill gray">${esc(a.cta)}</span>
+              </div>
+              <div class="ad-hook">${esc(a.hook)}</div>
+              ${a.offers ? `<div class="ad-offer">🏷️ ${esc(a.offers)}</div>` : ''}
+              <div class="ad-actions">
+                <button class="btn-sm primary" onclick="openAdModal('${a.id}')">${a.vid ? '▶ Xem Video & Content' : '👁️ Xem Ảnh & Content'}</button>
+                <button class="btn-sm" onclick="copyAdBody('${a.id}')">📋 Copy</button>
+                <a class="btn-sm" href="${esc(a.libUrl)}" target="_blank" rel="noopener">FB ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || `<div class="card" style="grid-column:1/-1;text-align:center;padding:40px;">Không tìm thấy quảng cáo nào khớp từ khóa. Thử đổi bộ lọc nhé!</div>`;
+
+      document.getElementById('adsPager').innerHTML = totalPages > 1 ? `
+        <button ${state.page <= 1 ? 'disabled' : ''} onclick="goAdPage(${state.page - 1})">← Trang trước</button>
+        <span style="font-size:13px;font-weight:700;color:var(--primary);">Trang ${state.page} / ${totalPages}</span>
+        <button ${state.page >= totalPages ? 'disabled' : ''} onclick="goAdPage(${state.page + 1})">Trang sau →</button>
+      ` : '';
+    }
+
+    window.goAdPage = function(p) {
+      state.page = p;
+      renderAds();
+      document.getElementById('tab-creatives').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const adById = Object.fromEntries(D.ads.map(a => [a.id, a]));
+    window.copyAdBody = function(id) {
+      const a = adById[id];
+      if (!a) return;
+      navigator.clipboard.writeText(a.body || a.hook || '').then(() => showToast('Đã sao chép Content quảng cáo!'));
+    };
+
+    // Modal logic
+    const modal = document.getElementById('adModal');
+    const modalMedia = document.getElementById('modalMedia');
+    let currentModalAd = null;
+
+    window.openAdModal = function(id) {
+      const a = adById[id];
+      if (!a) return;
+      currentModalAd = a;
+      if (a.vid) {
+        modalMedia.innerHTML = `
+          <video controls autoplay playsinline poster="${a.thumb ? './' + a.thumb : ''}">
+            <source src="./${a.vid}" type="video/mp4" />
+            Trình duyệt không hỗ trợ phát MP4.
+          </video>
+        `;
+        const dl = document.getElementById('modalVidDlBtn');
+        dl.href = './' + a.vid;
+        dl.style.display = 'inline-block';
+      } else {
+        document.getElementById('modalVidDlBtn').style.display = 'none';
+        const gallery = (a.imgs && a.imgs.length) ? a.imgs : (a.thumb ? [a.thumb] : []);
+        if (gallery.length) {
+          modalMedia.innerHTML = `
+            <img id="modalMainImg" src="./${gallery[0]}" alt="${esc(a.page)}" />
+            ${gallery.length > 1 ? `<div class="modal-gallery-strip">${gallery.map((g, i) => `<img src="./${g}" class="${i===0?'active':''}" onclick="switchModalImg(this, './${g}')" />`).join('')}</div>` : ''}
+          `;
+        } else {
+          modalMedia.innerHTML = `<div style="color:#94a3b8;">Không có media lưu sẵn — xem trực tiếp trên Meta Ads Library.</div>`;
+        }
+      }
+      document.getElementById('modalHeader').innerHTML = `
+        <h2 style="font-size:17px;color:var(--primary);margin-bottom:2px;">${esc(a.page)}</h2>
+        <div style="font-size:12px;color:var(--muted);">Ad ID: ${a.id} · Bắt đầu chạy: ${a.start || '-'} · Điểm thắng: <strong>${a.score}</strong></div>
+      `;
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="pill blue">${esc(a.catLabel)}</span>
+        <span class="pill green">⏱ ${a.days} ngày</span>
+        <span class="pill gold">🧬 ${a.vars} biến thể</span>
+        <span class="pill gray">${esc(a.cta)}</span>
+        ${a.web ? `<span class="pill gray">🌐 ${esc(a.web)}</span>` : ''}
+      `;
+      document.getElementById('modalOffer').innerHTML = a.offers ? `<div class="ad-offer">🏷️ Offer/Giá trích xuất: ${esc(a.offers)}</div>` : '';
+      document.getElementById('modalBody').textContent = a.body || a.title || '(Quảng cáo này truyền tải nội dung chính trong Video/Ảnh)';
+      document.getElementById('modalLibBtn').href = a.libUrl;
+      modal.classList.add('open');
+    };
+
+    window.switchModalImg = function(el, src) {
+      document.getElementById('modalMainImg').src = src;
+      document.querySelectorAll('.modal-gallery-strip img').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalMedia.innerHTML = ''; // stop playing video immediately
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('modalCopyBtn').addEventListener('click', () => {
+      if (currentModalAd) copyAdBody(currentModalAd.id);
+    });
+
+    document.getElementById('adSearch').addEventListener('input', e => { state.q = e.target.value; state.page = 1; renderAds(); });
+    document.getElementById('adQuickFilter').addEventListener('change', e => { state.quick = e.target.value; state.page = 1; renderAds(); });
+    document.getElementById('adSort').addEventListener('change', e => { state.sort = e.target.value; state.page = 1; renderAds(); });
+
+    renderCatPills();
+    renderAds();
+
+    // 6. COMPETITOR PAGES TAB
+    const pageCatSel = document.getElementById('pageCatFilter');
+    D.categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.short; opt.textContent = c.label;
+      pageCatSel.appendChild(opt);
+    });
+
+    function renderPages() {
+      const q = document.getElementById('pageSearch').value.trim().toLowerCase();
+      const cat = pageCatSel.value;
+      const sort = document.getElementById('pageSort').value;
+      let list = D.pages.filter(p => {
+        if (cat !== 'all' && !p.categories.includes(cat)) return false;
+        if (q && !(p.page_name + ' ' + p.categories + ' ' + p.websites).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (sort === 'ads') list.sort((a, b) => b.total_ads - a.total_ads || b.max_days - a.max_days);
+      else if (sort === 'new7') list.sort((a, b) => b.new_7d - a.new_7d || b.total_ads - a.total_ads);
+      else if (sort === 'days') list.sort((a, b) => b.max_days - a.max_days || b.total_ads - a.total_ads);
+
+      document.getElementById('pagesTableBody').innerHTML = list.map((p, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td><strong>${esc(p.page_name)}</strong><div style="font-size:11px;color:var(--muted);">ID: ${p.page_id}</div></td>
+          <td style="font-size:12px;">${esc(p.categories)}</td>
+          <td style="text-align:center;"><strong>${p.total_ads}</strong></td>
+          <td style="text-align:center;">${p.unique_creatives}</td>
+          <td style="text-align:center;">${p.new_7d >= 5 ? `<span class="pill red">🔥 ${p.new_7d}</span>` : p.new_7d}</td>
+          <td style="text-align:center;">${p.max_days >= 100 ? `<span class="pill green">${p.max_days}d</span>` : p.max_days + 'd'}</td>
+          <td><span class="pill gray">${esc(p.main_format)}</span></td>
+          <td style="font-size:12px;">${esc(p.main_cta)}</td>
+          <td style="font-size:12px;">
+            ${p.websites ? `<div style="margin-bottom:3px;color:var(--primary);font-weight:600;">🌐 ${esc(p.websites)}</div>` : ''}
+            <a href="${esc(p.page_lib_url)}" target="_blank" rel="noopener">Mở Thư Viện Ads FB ↗</a>
+          </td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('pageSearch').addEventListener('input', renderPages);
+    pageCatSel.addEventListener('change', renderPages);
+    document.getElementById('pageSort').addEventListener('change', renderPages);
+    renderPages();
+  </script>
+</body>
+</html>
