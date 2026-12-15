@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#093527" />
-  <title>Herbafood · Bản Đồ Đối Thủ & Thư Viện Creative Thị Trường (14/12/2026)</title>
+  <title>Herbafood · Bản Đồ Đối Thủ, Thư Viện Creative & Chiến Lược Tháng 1 (15/12/2026)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -333,6 +333,69 @@
     .strat-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
     .strat-box h3 { font-size: 14.5px; color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--surface-2); padding-bottom: 7px; }
     .strat-box ul { padding-left: 18px; font-size: 13px; display: grid; gap: 6px; }
+    .strat-subnav {
+      display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px;
+      background: #fff; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .sub-pill {
+      background: #f1f5f3; color: var(--primary); border: 1px solid #d5e2da;
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: all 0.15s;
+    }
+    .sub-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .verdict-banner {
+      background: linear-gradient(135deg, #093527 0%, #145a41 100%); color: #fff;
+      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px;
+      border-left: 5px solid #f59e0b; box-shadow: var(--shadow);
+    }
+    .verdict-banner .v-tag { font-size: 11px; font-weight: 800; color: #fcd34d; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .verdict-banner .v-txt { font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+    .do-dont-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .box-danger { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 14px 16px; }
+    .box-danger h4 { color: #991b1b; font-size: 14px; margin-bottom: 8px; }
+    .box-safe { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; }
+    .box-safe h4 { color: #166534; font-size: 14px; margin-bottom: 8px; }
+    .box-danger ul, .box-safe ul { padding-left: 18px; font-size: 12.5px; display: grid; gap: 6px; color: #1f2937; }
+    .snippet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .snippet-box {
+      background: #f8faf9; border: 1px solid #cbe0d3; border-radius: 10px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .snippet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .snippet-head strong { font-size: 12.5px; color: var(--primary); }
+    .snippet-text { font-size: 12.5px; color: #1f2937; font-style: italic; line-height: 1.5; }
+    .mode-toggle { display: inline-flex; background: var(--surface-2); padding: 4px; border-radius: 999px; border: 1px solid var(--border); gap: 4px; }
+    .mode-btn {
+      border: none; background: transparent; color: var(--primary); padding: 7px 14px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(13,74,54,0.2); }
+    .prog-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .prog-track { height: 9px; background: #d8e5dd; border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #166c4f, #f59e0b); border-radius: 99px; transition: width 0.25s ease; }
+    .day-chk { width: 18px; height: 18px; accent-color: #0d4a36; cursor: pointer; flex-shrink: 0; }
+    tr.done-row td { opacity: 0.58; background: #f8faf9; }
+    tr.done-row td:first-child { text-decoration: line-through; }
+    .m-card.done-card { opacity: 0.62; background: #f8faf9; border-color: #bbf7d0; }
+    .script-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .script-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .script-pre {
+      white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; color: #1f2937;
+      background: #f8faf9; padding: 10px 12px; border-radius: 8px; border: 1px solid #e5ece8;
+    }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      background: #f8faf9; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 13px;
+    }
+    .chk-item.done { background: #f0fdf4; border-color: #bbf7d0; text-decoration: line-through; color: var(--muted); }
+    .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .fact-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #78350f; }
+    .fact-box strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 12.5px; }
+    #sec-csr, #sec-ads4w, #sec-finance, #sec-daily30, #sec-scripts { scroll-margin-top: 76px; }
 
     .toast {
       position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 200;
@@ -399,6 +462,12 @@
       /* Switch wide tables to clean Mobile Card Views (zero awkward side scroll!) */
       .desktop-only { display: none; }
       .mobile-cards { display: grid; }
+      .do-dont-grid, .snippet-grid, .fact-grid { grid-template-columns: 1fr; }
+      .strat-subnav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 8px 10px; }
+      .strat-subnav::-webkit-scrollbar { display: none; }
+      .mode-toggle { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-btn { font-size: 11.5px; padding: 8px 6px; text-align: center; }
+      .verdict-banner .v-txt { font-size: 13.5px; }
 
       /* Full-screen touch Modal with sticky close button at top */
       .modal-backdrop { padding: 0; align-items: end; }
@@ -421,15 +490,15 @@
       <div class="brand">
         <div class="brand-icon">🌿</div>
         <div class="brand-text">
-          <h1>HERBAFOOD · Spy Ads &amp; Thị Trường</h1>
-          <p>12 nhóm SP · 436 Ads · 187 Đối thủ (14/12/2026)</p>
+          <h1>HERBAFOOD · Spy Ads &amp; Chiến Lược</h1>
+          <p>436 Ads · 187 Đối thủ · Kế hoạch 30 Ngày (15/12/2026)</p>
         </div>
       </div>
       <nav class="nav-tabs" id="navTabs">
         <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ Thị Trường</button>
         <button class="nav-btn" data-tab="creatives">🎬 Thư Viện Content &amp; Video (<span id="navAdsCount">436</span>)</button>
         <button class="nav-btn" data-tab="pages">🏆 187 Đối Thủ</button>
-        <button class="nav-btn" data-tab="strategy">🎯 Chiến Lược FB &amp; Daily</button>
+        <button class="nav-btn" data-tab="strategy">🎯 Chiến Lược Tháng 1 (30d)</button>
       </nav>
       <a class="excel-btn" href="./Herbafood_Doi_Thu_Thi_Truong_14_12_2026.xlsx" download>
         📥 <span>Excel</span><span class="txt-long"> (.xlsx)</span>
@@ -595,58 +664,211 @@
       </div>
     </section>
 
-    <!-- TAB 4: STRATEGY & DAILY CONTENT -->
+    <!-- TAB 4: FULL MONTH 1 STRATEGY (ADS 4 WEEKS + CSR 80/20 + DAILY 30 DAYS + SCRIPTS) -->
     <section id="tab-strategy" class="tab-pane">
-      <div class="strat-grid">
-        <div class="strat-box">
-          <h3>🚀 Kiến Trúc 3 Phễu Facebook Ads (15/12 – 15/03)</h3>
-          <ul>
-            <li><strong>Phễu 1 (40%) — Bán lẻ &amp; Mồi trải nghiệm:</strong> Đẩy <em>Cà Gai Leo Rau Má</em> + <em>Đông Dương Sâm</em> với Hook <strong>"Mua 1 hộp 95k tặng 1 cây Đông Dương Sâm + Trải nghiệm trước, thanh toán sau"</strong>.</li>
-            <li><strong>Phễu 2 (35%) — Xách Quà VIP &amp; Quà Tết 2027:</strong> Set 3 hộp <strong>285k</strong> / 4 hộp <strong>380k</strong> / 5 hộp <strong>475k</strong> (hoặc ghép Ngâm chân 95k + Gối 160k = <strong>445k</strong>) kèm Cây Lộc Sâm + Chứng nhận Quỹ HOPE.</li>
-            <li><strong>Phễu 3 (25%) — Tuyển Đại Lý Sỉ – Lẻ Toàn Quốc:</strong> Đánh vào khoảng trống <strong>1,6%</strong> thị trường — nói không với đa cấp, giữ giá niêm yết 95k, chiết khấu bậc sâu + Thưởng 10–15%, gửi mẫu trải nghiệm trước.</li>
-          </ul>
-        </div>
-
-        <div class="strat-box">
-          <h3>🛡️ Luật Tài Chính &amp; Chống Bùng Hàng</h3>
-          <ul>
-            <li><strong>KHÔNG Freeship đơn 1 hộp (95k):</strong> Thu ship 30k cho đơn 1 hộp để hòa vốn lấy tệp; Sale Messenger phải <strong>Upsell ≥ 65% lên Xách Quà 3–5 hộp (285k–475k)</strong> bằng Freeship + Túi VIP.</li>
-            <li><strong>Trải nghiệm trước an toàn 100%:</strong> Dán <strong>2 túi lọc thử 4,5g ngoài hộp nguyên seal</strong> — khách kiểm cây tươi &amp; pha thử lúc nhận rồi trả COD tại chỗ (0% boom nợ).</li>
-            <li><strong>Chọn Thưởng Quý 10% trong 3 tháng đầu:</strong> Cộng dồn nhảy bậc 2.000 → 5.000 → 10.000 hộp, tiết kiệm <strong>33,6 – 120,3 triệu</strong> so với Thưởng Tháng 15%.</li>
-          </ul>
-        </div>
-
-        <div class="strat-box">
-          <h3>⚡ 3 Góc Video Test Ngay Tuần Này</h3>
-          <ul>
-            <li><strong>Góc #1 (Học Sadu 82d×16v):</strong> Cân tiểu ly so túi lọc Herbafood <strong>4,5g</strong> với trà thường 1,5g → <em>"95k đắt hay rẻ? Pha bình 1,5L chỉ 3k/ngày + tặng cây Đông Dương Sâm!"</em></li>
-            <li><strong>Góc #2 (Học Phúc Thắng 42 ads + La'zen):</strong> <em>"Cha mẹ già rồi đừng tặng bánh kẹo nhiều đường — Tết 2027 tặng Xách Quà Thảo Mộc VIP từ 285k + Cây Lộc Sâm + Góp Quỹ HOPE!"</em></li>
-            <li><strong>Góc #3 (Khoảng trống 1,6% Tuyển Sỉ):</strong> Quay kho Xách Quà Tết + khay cây Sâm sống → <em>"Vì sao đại lý bỏ trà cỏ 50k sang làm Herbafood mùa Tết?"</em></li>
-          </ul>
-        </div>
+      <div class="strat-subnav">
+        <a class="sub-pill" href="#sec-csr">🌿 Chuẩn 80/20 Hành Trình Xanh</a>
+        <a class="sub-pill" href="#sec-ads4w">📊 Ads 4 Tuần (Tháng 1)</a>
+        <a class="sub-pill" href="#sec-finance">💰 CPA &amp; Từ Cấm Meta</a>
+        <a class="sub-pill" href="#sec-daily30">📅 Lịch Daily 30 Ngày</a>
+        <a class="sub-pill" href="#sec-scripts">🎬 Kịch Bản &amp; Checklist 48h</a>
       </div>
 
-      <div class="card">
+      <!-- BLOCK 1: CSR 80/20 COMPLIANCE -->
+      <div id="sec-csr" class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">📅 Lịch Nội Dung Daily Hàng Ngày Trên Fanpage (7 Ngày Xoay Vòng)</div>
-            <div class="card-sub">2 bài/ngày (Sáng 08h00 nuôi niềm tin · Tối 20h00 chuyển đổi) — 60% Reels Video, 25% Ảnh, 15% Livestream</div>
+            <div class="card-title">🌿 Quy Chuẩn Đưa "Hành Trình Xanh Từ Đất Mẹ" Vào Ads &amp; Content (Chuẩn Sạch Meta 80/20)</div>
+            <div class="card-sub">Đã rà soát Đề án 48 trang (Slide 9, 21, 26, 39) &amp; Giấy chứng nhận Bản quyền 11148/2026/QTG (19/11/2026)</div>
+          </div>
+          <span class="pill green">Cập nhật 15/12/2026</span>
+        </div>
+        <div id="csrVerdictBox"></div>
+        <div class="fact-grid" id="csrFactsGrid"></div>
+        <div class="do-dont-grid" id="csrDoDont"></div>
+        <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin:12px 0 8px;">📋 2 Câu Mẫu Chuẩn Sạch (Bấm Copy dán thẳng cuối bài Ads):</div>
+        <div class="snippet-grid" id="csrSnippets"></div>
+      </div>
+
+      <!-- BLOCK 2: 4-WEEK FACEBOOK ADS ROADMAP -->
+      <div id="sec-ads4w" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📊 Chiến Lược Facebook Ads Trọn Tháng 1 (15/12/2026 – 13/01/2027)</div>
+            <div class="card-sub">4 Phễu chạy song song (Bán lẻ Mồi 95k · Xách Quà Tết VIP · Tuyển Đại Lý · Retargeting)</div>
+          </div>
+          <div class="mode-toggle" id="budgetModeToggle">
+            <button class="mode-btn active" data-mode="standard">💼 Chuẩn (~60tr)</button>
+            <button class="mode-btn" data-mode="lean">🌱 Gọn (~30tr)</button>
           </div>
         </div>
+
+        <div class="kpi-grid" id="stratKpiGrid"></div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
+            <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">Biểu Đồ Dịch Chuyển Ngân Sách Theo 4 Tuần (%)</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Tuần 1–2 phủ đầu Sỉ &amp; Mồi 95k → Tuần 3–4 dồn 45–55% sang Xách Quà Tết &amp; Retargeting</div>
+            <div class="chart-box sm"><canvas id="chartWeeklyAds"></canvas></div>
+          </div>
+          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
+            <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">⏱️ Nhịp Vận Hành Hàng Ngày (Ads · Content · Sale &amp; Kho)</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Áp dụng cố định từ 08h00 – 21h30 mỗi ngày để giữ giá Mess rẻ &amp; AOV ≥ 285k</div>
+            <div id="dailyRoutineList" style="display:grid; gap:8px;"></div>
+          </div>
+        </div>
+
         <div class="table-wrap desktop-only">
           <table>
             <thead>
               <tr>
-                <th>Thứ</th>
-                <th>Bài Sáng (08h00) — Giá Trị &amp; Nuôi Niềm Tin</th>
-                <th>Bài Tối (20h00) — Chuyển Đổi Đơn &amp; Đại Lý</th>
-                <th>Định Dạng</th>
+                <th>Tuần &amp; Thời Gian</th>
+                <th>Ngân Sách/Ngày</th>
+                <th>Tỷ Trọng (Lẻ / Tết / Sỉ / Retarget)</th>
+                <th>Hành Động Kỹ Thuật Ads</th>
+                <th>KPI Đầu Ra Dự Kiến</th>
+              </tr>
+            </thead>
+            <tbody id="adsWeeksTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="adsWeeksMobileCards"></div>
+      </div>
+
+      <!-- BLOCK 3: FINANCIAL CPA & META POLICY GUARDRAILS -->
+      <div id="sec-finance" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">💰 Bài Toán CPA Hòa Vốn, Ngưỡng Bật/Tắt &amp; Từ Cấm Meta Ads</div>
+            <div class="card-sub">Bắt buộc: KHÔNG Freeship đơn 1 hộp (95k) · Upsell ≥ 65% lên Xách 285k–475k · Chọn Thưởng Quý 10%</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">1. Bảng CPA Hòa Vốn &amp; Mục Tiêu Lãi Ròng 20% (Giá vốn Mốc 2.000 → 5.000 hộp, đã gồm VAT 8%)</div>
+        <div class="table-wrap desktop-only" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Gói Sản Phẩm (Offer Messenger)</th>
+                <th>Doanh Thu</th>
+                <th>Tổng Giá Vốn</th>
+                <th>CPA Hòa Vốn</th>
+                <th>CPA Lãi 20%</th>
+                <th>Vai Trò Phễu</th>
+              </tr>
+            </thead>
+            <tbody id="cpaTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="cpaMobileCards" style="margin-bottom:16px;"></div>
+
+        <div class="grid-2">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">2. Ngưỡng Bật / Tắt Quảng Cáo (Đọc sau 48–72h)</div>
+            <div class="table-wrap desktop-only">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chỉ Số</th>
+                    <th>🟢 Scale (+20–30%)</th>
+                    <th>🟡 Đổi Hook</th>
+                    <th>🔴 Tắt Ngay</th>
+                  </tr>
+                </thead>
+                <tbody id="kpiRulesTableBody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="kpiRulesMobileCards"></div>
+          </div>
+
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:8px;">3. Bảng Từ Cấm Meta Ads → Từ Thay Thế An Toàn</div>
+            <div class="table-wrap desktop-only">
+              <table>
+                <thead>
+                  <tr>
+                    <th>❌ Từ Cấm (Dễ Khóa/Từ Chối)</th>
+                    <th>✅ Từ Thay Thế An Toàn</th>
+                  </tr>
+                </thead>
+                <tbody id="policyTableBody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="policyMobileCards"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCK 4: FULL 30-DAY DAILY CONTENT CALENDAR -->
+      <div id="sec-daily30" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📅 Lịch Content Daily Chi Tiết Trọn 30 Ngày (15/12/2026 – 13/01/2027)</div>
+            <div class="card-sub">2 bài/ngày (08h00 Sáng nuôi niềm tin · 20h00 Tối kéo Mess/Đại lý/Live) — Tích chọn từng ngày để lưu tiến độ trên máy</div>
+          </div>
+          <button class="btn-sm compact" id="resetProgressBtn">↺ Đặt lại tiến độ</button>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-top">
+            <span>✅ Tiến độ triển khai Content 30 ngày: <strong id="dailyProgText">0 / 30 ngày (0%)</strong></span>
+            <span style="font-size:11.5px; color:var(--muted);">Tự động lưu trên trình duyệt</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="dailyProgFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="filter-row" style="margin-bottom:10px;">
+          <div class="cat-pills" id="weekFilterPills">
+            <button class="cat-pill active" data-week="all">Tất cả 30 ngày</button>
+            <button class="cat-pill" data-week="1">Tuần 1 (15–21/12)</button>
+            <button class="cat-pill" data-week="2">Tuần 2 (22–28/12)</button>
+            <button class="cat-pill" data-week="3">Tuần 3 (29/12–04/01)</button>
+            <button class="cat-pill" data-week="4">Tuần 4 (05–13/01)</button>
+          </div>
+          <div class="cat-pills" id="tagFilterPills">
+            <button class="cat-pill active" data-tag="all">Mọi kênh</button>
+            <button class="cat-pill" data-tag="ads">🔥 Đẩy Ads</button>
+            <button class="cat-pill" data-tag="retarget">🎯 Retargeting</button>
+            <button class="cat-pill" data-tag="live">🔴 Livestream</button>
+            <button class="cat-pill" data-tag="htx">🌿 Có Hành trình xanh</button>
+          </div>
+        </div>
+
+        <div class="table-wrap desktop-only">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;text-align:center;">✓</th>
+                <th style="width:110px;">Ngày</th>
+                <th>☀️ Bài Sáng (08h00) — Giá Trị &amp; Chứng Thực</th>
+                <th>🌙 Bài Tối (20h00) — Chuyển Đổi / Ads / Live</th>
+                <th style="width:140px;">Kênh &amp; Định Dạng</th>
+                <th style="width:110px;">Hành Trình Xanh</th>
               </tr>
             </thead>
             <tbody id="dailyTableBody"></tbody>
           </table>
         </div>
         <div class="mobile-cards" id="dailyMobileCards"></div>
+      </div>
+
+      <!-- BLOCK 5: 4 REELS SCRIPTS + MESSENGER SCRIPT + 48H CHECKLIST -->
+      <div id="sec-scripts" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎬 4 Kịch Bản Reels Chuẩn Sạch, Kịch Bản Chốt Sale &amp; Checklist 48H</div>
+            <div class="card-sub">Bấm nút Copy để gửi thẳng cho đội quay dựng &amp; trực page chạy ngay từ Ngày 01</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">1. 4 Kịch Bản Video Reels / Ads Quay Ngay Trong 48H Đầu</div>
+        <div class="grid-2" id="reelsScriptsGrid" style="margin-bottom:18px;"></div>
+
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">2. Kịch Bản Chốt Sale Messenger (Upsell 1 Hộp → Xách Quà 285k–475k)</div>
+        <div class="strat-grid" id="messengerScriptGrid" style="margin-bottom:18px;"></div>
+
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">3. Checklist 4 Việc Bắt Buộc Chốt Trong 48 Giờ Đầu (15–16/12/2026)</div>
+        <div id="checklist48hBox" style="display:grid; gap:8px;"></div>
       </div>
     </section>
   </main>
@@ -687,6 +909,7 @@
   <div class="toast" id="toast">Đã sao chép nội dung!</div>
 
   <script src="./data/ads_data.js"></script>
+  <script src="./data/strategy_data.js"></script>
   <script>
     const D = window.HERBAFOOD_DATA;
     const isMobile = window.innerWidth <= 768;
@@ -704,6 +927,9 @@
     function switchTab(tabId) {
       document.querySelectorAll('.nav-btn, .mb-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      if (tabId === 'strategy' && typeof weeklyAdsChart !== 'undefined' && weeklyAdsChart) {
+        setTimeout(() => weeklyAdsChart.resize(), 40);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     document.querySelectorAll('.nav-btn, .mb-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -716,7 +942,7 @@
       { label: 'Herbafood / Đ.D Sâm', val: '0 Ads', sub: 'Trắng thị trường — Tiên phong', cls: 'gold' },
       { label: 'Tỷ Lệ Video', val: Math.round(s.video_ads / s.total_ads * 100) + '%', sub: `Lưu ${s.downloaded_unique_videos || 0} file MP4`, cls: '' },
       { label: 'Chốt Messenger', val: Math.round(s.mess_ads / s.total_ads * 100) + '%', sub: `${s.mess_ads} Ads Gửi tin nhắn`, cls: '' },
-      { label: 'Quỹ HOPE & Tặng Cây', val: '0%', sub: '0 hãng trà chạy CSR/cây/PVI', cls: 'gold' },
+      { label: 'Hành Trình Xanh & Cây', val: '0%', sub: '0 hãng trà làm CSR xanh/cây', cls: 'gold' },
       { label: 'Ads Tuyển Sỉ/Lẻ', val: s.recruit_agent_ads + ' Ads', sub: `Chỉ ${(s.recruit_agent_ads/s.total_ads*100).toFixed(1)}% — Rất thoáng`, cls: 'red' },
     ];
     document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
@@ -806,9 +1032,9 @@
 
     // 3. MARKET GAPS LIST
     const gapItems = [
-      { title: 'Quỹ Thiện Nguyện / CSR (HOPE 10k/hộp)', pct: 0, badge: 'ĐỘC TÔN 100%', bcls: 'green', note: '0/436 ads đối thủ làm — Vũ khí cảm xúc mạnh nhất mùa Quà Tết.' },
+      { title: 'Chương Trình Cộng Đồng Xanh (Trích 10k/SP)', pct: 0, badge: 'ĐỘC TÔN 100%', bcls: 'green', note: '0/436 ads đối thủ làm — Dùng chuẩn 80/20 cuối bài (chỉ gắn logo đối tác khi có văn bản).' },
       { title: 'Hãng Trà Tặng Cây Sống (Đông Dương Sâm)', pct: 0, badge: 'ĐỘC TÔN 100%', bcls: 'green', note: 'Chưa có bất kỳ hãng trà nào tặng cây giống sống kèm hộp trà.' },
-      { title: 'Bảo Hiểm Trách Nhiệm Sản Phẩm (PVI)', pct: 0, badge: 'ĐỘC TÔN NGÀNH TRÀ', bcls: 'green', note: 'Phá vỡ rào cản sợ hàng trôi nổi khi bán Facebook Ads.' },
+      { title: 'Bảo Hiểm Trách Nhiệm Sản Phẩm (PVI)', pct: 0, badge: 'ĐỘC TÔN NGÀNH TRÀ', bcls: 'green', note: 'Lợi thế niềm tin cực mạnh — xin văn bản chấp thuận từ hãng trước khi đưa logo lên Ads.' },
       { title: 'Ads Tuyển Đại Lý Sỉ – Lẻ Toàn Quốc', pct: +(s.recruit_agent_ads/s.total_ads*100).toFixed(1), badge: 'SIÊU THOÁNG', bcls: 'gold', note: `Chỉ ${s.recruit_agent_ads}/${s.total_ads} ads chạy tuyển sỉ — dễ hút đại lý mùa Tết.` },
       { title: 'Cam Kết "Trải Nghiệm / Kiểm Tra Trước"', pct: +(s.try_before_pay_ads/s.total_ads*100).toFixed(1), badge: 'ĐÃ CHỨNG MINH', bcls: 'blue', note: `${s.try_before_pay_ads} ads đối thủ đang dùng bền ở Cà Gai Leo & Thìa Canh.` },
     ];
@@ -1142,34 +1368,359 @@
     document.getElementById('pageSort').addEventListener('change', renderPages);
     renderPages();
 
-    // 7. DAILY CONTENT SCHEDULE (Desktop Table + Mobile Cards)
-    const dailyPlan = [
-      { day: 'Thứ 2', am: 'Cà Gai Leo Rau Má: Quay cân túi lọc 4,5g pha bình 1,5L đặt bàn làm việc (nhẹ người sau cuối tuần).', pm: 'Hook Chủ Lực (Ads): Mua 1 hộp 95k tặng 1 cây Đông Dương Sâm + Trải nghiệm trước, thanh toán sau.', fmt: 'Reels 30s · Album 4 ảnh' },
-      { day: 'Thứ 3', am: 'Cây Đông Dương Sâm: Hướng dẫn chăm cây ban công (3 ngày tưới 1 lần, hái lá nấu canh/salad, 2 năm thu củ).', pm: 'Tuyển Đại Lý Sỉ – Lẻ #1: Nói không đa cấp, chiết khấu theo bậc + thưởng 10–15%, bảo hiểm PVI.', fmt: 'Reels 40s · Album Kho' },
-      { day: 'Thứ 4', am: 'Hành Trình Xanh HOPE: Mỗi hộp trà 95k = 10.000đ góp Quỹ Hy Vọng trồng 3.000 vườn sâm trường mầm non.', pm: 'Xách Quà Tết VIP #1 (Cá nhân): Khui Xách Quà 285k–475k biếu bố mẹ + Cây lộc đầu năm.', fmt: 'Story/Ảnh · Reels Unboxing' },
-      { day: 'Thứ 5', am: 'Soi thành phần Đông Dương Sâm: Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh, vị thanh dịu.', pm: '🔴 LIVESTREAM (20h00–21h00): Pha trà trực tiếp + Đập hộp Xách Tết + Khoe khay cây Sâm + Giải đáp Sỉ.', fmt: 'Carousel · Livestream' },
-      { day: 'Thứ 6', am: 'Insight Tiệc Tất Niên: Cuối tuần tiếp khách tiệc tùng → Sáng hôm sau 1 bình Cà Gai Leo Rau Má thanh nhiệt.', pm: 'Xách Quà Tết Doanh Nghiệp (B2B): VAT đầy đủ, gửi mẫu trải nghiệm 0đ, thiệp chứng nhận Quỹ HOPE.', fmt: 'Reels 25s · Ảnh đơn B2B' },
-      { day: 'Thứ 7', am: 'Hậu trường đóng hàng & Feedback: Cảnh bọc bầu cây Sâm cẩn thận gửi toàn quốc + tin nhắn khách khen.', pm: 'Tuyển Đại Lý Sỉ – Lẻ #2 (Sóng Tết): Hàng Tết 95k–285k dễ bán, gửi Sample Kit trải nghiệm trước khi nhập.', fmt: 'Reels hậu trường · Bài kể chuyện' },
-      { day: 'Chủ Nhật', am: 'Cộng đồng Sống Xanh: Mẹo pha trà nóng/lạnh ngon + mời khách khoe ảnh cây Đông Dương Sâm đã nhận.', pm: '🔴 LIVESTREAM / TỔNG KẾT QUỸ HOPE TUẦN: Chốt deal Freeship cuối tuần + Công khai số tiền góp Quỹ.', fmt: 'Ảnh tương tác · Livestream' },
-    ];
-    document.getElementById('dailyTableBody').innerHTML = dailyPlan.map(d => `
-      <tr>
-        <td><strong>${d.day}</strong></td>
-        <td>${d.am}</td>
-        <td>${d.pm}</td>
-        <td style="font-size:12px;">${d.fmt}</td>
-      </tr>
-    `).join('');
-    document.getElementById('dailyMobileCards').innerHTML = dailyPlan.map(d => `
-      <div class="m-card">
-        <div class="m-card-head">
-          <div class="m-card-title">📅 ${d.day}</div>
-          <span class="pill green">${d.fmt}</span>
-        </div>
-        <div class="m-row-txt"><strong>☀️ Sáng (08h00):</strong> ${d.am}</div>
-        <div class="m-row-txt"><strong>🌙 Tối (20h00):</strong> ${d.pm}</div>
+    // 7. MONTH 1 STRATEGY, CSR 80/20, 4-WEEK ADS & 30-DAY DAILY CONTENT
+    const S = window.HERBAFOOD_STRATEGY;
+    function copyRawText(txt, msg = 'Đã sao chép mẫu!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt));
+      } else fallbackCopy(txt);
+    }
+
+    // 7.1 CSR 80/20 Compliance Block
+    const csr = S.csrCompliance;
+    document.getElementById('csrVerdictBox').innerHTML = `
+      <div class="verdict-banner">
+        <div class="v-tag">⚖️ Kết luận pháp lý &amp; Chính sách Meta Ads</div>
+        <div class="v-txt">${esc(csr.verdict)}</div>
+      </div>
+    `;
+    document.getElementById('csrFactsGrid').innerHTML = csr.docFacts.map(f => `
+      <div class="fact-box">
+        <strong>📌 ${esc(f.title)}</strong>
+        <div>${esc(f.desc)}</div>
       </div>
     `).join('');
+    document.getElementById('csrDoDont').innerHTML = `
+      <div class="box-danger">
+        <h4>❌ 4 Điều TUYỆT ĐỐI CẤM khi đưa lên Ads</h4>
+        <ul>${csr.forbidden.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="box-safe">
+        <h4>✅ 4 Nguyên Tắc NÊN LÀM (Chuẩn sạch 80/20)</h4>
+        <ul>${csr.allowed.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    `;
+    document.getElementById('csrSnippets').innerHTML = csr.cleanSnippets.map((sn, i) => `
+      <div class="snippet-box">
+        <div class="snippet-head">
+          <strong>${esc(sn.label)}</strong>
+          <button class="btn-sm primary compact" onclick="copyCsrSnippet(${i})">📋 Copy mẫu</button>
+        </div>
+        <div class="snippet-text">“${esc(sn.text)}”</div>
+      </div>
+    `).join('');
+    window.copyCsrSnippet = i => copyRawText(S.csrCompliance.cleanSnippets[i].text, 'Đã copy câu mẫu chuẩn sạch 80/20!');
+
+    // 7.2 4-Week Ads Roadmap + Budget Mode Toggle + Chart
+    let currentBudgetMode = 'standard';
+    let weeklyAdsChart = null;
+
+    function renderAdsRoadmap() {
+      const m = S.budgetModes[currentBudgetMode];
+      document.getElementById('stratKpiGrid').innerHTML = [
+        { label: 'Tổng Ngân Sách Tháng 1', val: m.totalBudget, sub: m.name, cls: 'gold' },
+        { label: 'Sản Lượng Mục Tiêu', val: m.targetBoxes, sub: 'Gom bậc hướng Thưởng Quý 10%', cls: '' },
+        { label: 'Đại Lý / CTV Mới', val: m.targetAgents, sub: 'Đánh phủ đầu khoảng trống 1,6%', cls: 'red' },
+        { label: 'AOV Mục Tiêu', val: m.targetAov, sub: 'Upsell ≥ 65% lên Xách 3–5 hộp', cls: '' }
+      ].map(k => `
+        <div class="kpi-card ${k.cls}">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('adsWeeksTableBody').innerHTML = m.weeks.map(w => `
+        <tr>
+          <td><strong>${esc(w.title)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(w.range)}</div></td>
+          <td><strong style="color:var(--primary);">${esc(w.daily)}</strong><div style="font-size:11px;color:var(--muted);">≈ ${esc(w.weeklyTotal)}</div></td>
+          <td>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span class="pill blue">Lẻ ${w.split[0]}%</span>
+              <span class="pill gold">Tết ${w.split[1]}%</span>
+              <span class="pill green">Sỉ ${w.split[2]}%</span>
+              ${w.split[3] ? `<span class="pill red">RT ${w.split[3]}%</span>` : ''}
+            </div>
+          </td>
+          <td style="font-size:12.5px;">${esc(w.actions)}</td>
+          <td style="font-size:12px;font-weight:600;color:var(--primary);">${esc(w.kpi)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('adsWeeksMobileCards').innerHTML = m.weeks.map(w => `
+        <div class="m-card">
+          <div class="m-card-head">
+            <div class="m-card-title">${esc(w.title)}</div>
+            <span class="pill gold">${esc(w.daily)}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);">${esc(w.range)} · Tổng tuần ≈ <strong>${esc(w.weeklyTotal)}</strong></div>
+          <div class="ad-meta">
+            <span class="pill blue">Lẻ ${w.split[0]}%</span>
+            <span class="pill gold">Quà Tết ${w.split[1]}%</span>
+            <span class="pill green">Tuyển Sỉ ${w.split[2]}%</span>
+            ${w.split[3] ? `<span class="pill red">Retarget ${w.split[3]}%</span>` : ''}
+          </div>
+          <div class="m-row-txt"><strong>Triển khai:</strong> ${esc(w.actions)}</div>
+          <div class="m-row-txt"><strong>🎯 KPI tuần:</strong> ${esc(w.kpi)}</div>
+        </div>
+      `).join('');
+
+      if (!weeklyAdsChart) {
+        weeklyAdsChart = new Chart(document.getElementById('chartWeeklyAds'), {
+          type: 'bar',
+          data: {
+            labels: [['Tuần 1', '15–21/12'], ['Tuần 2', '22–28/12'], ['Tuần 3', '29/12–04/01'], ['Tuần 4', '05–13/01']],
+            datasets: [
+              { label: 'C1 Bán Lẻ 95k', data: [35, 30, 25, 20], backgroundColor: '#2563eb', borderRadius: 3 },
+              { label: 'C2 Xách Quà Tết', data: [30, 35, 45, 55], backgroundColor: '#f59e0b', borderRadius: 3 },
+              { label: 'C3 Tuyển Đại Lý', data: [35, 25, 20, 10], backgroundColor: '#166c4f', borderRadius: 3 },
+              { label: 'C4 Retargeting', data: [0, 10, 10, 15], backgroundColor: '#dc2626', borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { family: 'Be Vietnam Pro', size: isMobile ? 10.5 : 11.5 } } } },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Be Vietnam Pro', size: 11 } } },
+              y: { stacked: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10.5 } }, grid: { color: '#e5ece8' } }
+            }
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentBudgetMode = btn.dataset.mode;
+        document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderAdsRoadmap();
+      });
+    });
+    renderAdsRoadmap();
+
+    document.getElementById('dailyRoutineList').innerHTML = S.dailyRoutine.map(r => `
+      <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12px;">
+        <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">🕒 ${esc(r.time)}</div>
+        <div><strong>Ads:</strong> ${esc(r.ads)}</div>
+        <div><strong>Content:</strong> ${esc(r.content)}</div>
+        <div><strong>Sale/Kho:</strong> ${esc(r.sale)}</div>
+      </div>
+    `).join('');
+
+    // 7.3 CPA, KPI Rules & Policy Forbidden Words
+    document.getElementById('cpaTableBody').innerHTML = S.cpaPackages.map(p => `
+      <tr>
+        <td><strong>${esc(p.pkg)}</strong></td>
+        <td><strong style="color:var(--primary);">${esc(p.rev)}</strong></td>
+        <td style="font-size:12px;">${esc(p.cost)}</td>
+        <td style="font-size:12px;"><strong>${esc(p.be)}</strong></td>
+        <td style="font-size:12px;color:#166534;font-weight:700;">${esc(p.target)}</td>
+        <td><span class="pill ${p.cls}">${esc(p.role)}</span></td>
+      </tr>
+    `).join('');
+    document.getElementById('cpaMobileCards').innerHTML = S.cpaPackages.map(p => `
+      <div class="m-card">
+        <div class="m-card-head">
+          <div class="m-card-title">${esc(p.pkg)}</div>
+          <span class="pill gold">${esc(p.rev)}</span>
+        </div>
+        <div class="m-kv-grid">
+          <div class="m-kv"><div class="k">Giá vốn</div><div class="v" style="font-size:11.5px;">${esc(p.cost)}</div></div>
+          <div class="m-kv"><div class="k">CPA Hòa</div><div class="v" style="font-size:11.5px;">${esc(p.be)}</div></div>
+          <div class="m-kv"><div class="k">CPA Lãi 20%</div><div class="v" style="font-size:11.5px;color:#166534;">${esc(p.target)}</div></div>
+        </div>
+        <div><span class="pill ${p.cls}">${esc(p.role)}</span></div>
+      </div>
+    `).join('');
+
+    document.getElementById('kpiRulesTableBody').innerHTML = S.adsKpiRules.map(r => `
+      <tr>
+        <td><strong>${esc(r.metric)}</strong></td>
+        <td><span class="pill green">${esc(r.good)}</span></td>
+        <td><span class="pill gold">${esc(r.warn)}</span></td>
+        <td><span class="pill red">${esc(r.stop)}</span></td>
+      </tr>
+    `).join('');
+    document.getElementById('kpiRulesMobileCards').innerHTML = S.adsKpiRules.map(r => `
+      <div class="m-card">
+        <div class="m-card-title">${esc(r.metric)}</div>
+        <div class="ad-meta">
+          <span class="pill green">🟢 ${esc(r.good)}</span>
+          <span class="pill gold">🟡 ${esc(r.warn)}</span>
+          <span class="pill red">🔴 ${esc(r.stop)}</span>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('policyTableBody').innerHTML = S.policyWords.map(w => `
+      <tr>
+        <td style="font-size:12px;color:#991b1b;background:#fef2f2;">${esc(w.bad)}</td>
+        <td style="font-size:12px;color:#166534;background:#f0fdf4;font-weight:600;">${esc(w.good)}</td>
+      </tr>
+    `).join('');
+    document.getElementById('policyMobileCards').innerHTML = S.policyWords.map(w => `
+      <div class="m-card">
+        <div class="m-row-txt" style="color:#991b1b;"><strong>❌ Cấm:</strong> ${esc(w.bad)}</div>
+        <div class="m-row-txt" style="color:#166534;"><strong>✅ Thay bằng:</strong> ${esc(w.good)}</div>
+      </div>
+    `).join('');
+
+    // 7.4 Interactive 30-Day Daily Content Calendar (with localStorage progress)
+    const PROG_KEY = 'herbafood_m1_daily_done_v2';
+    let doneDays = {};
+    try { doneDays = JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch(e) { doneDays = {}; }
+    const dailyFilter = { week: 'all', tag: 'all' };
+
+    function saveDoneDays() {
+      try { localStorage.setItem(PROG_KEY, JSON.stringify(doneDays)); } catch(e) {}
+    }
+
+    function updateDailyProgress() {
+      const cnt = S.days30.filter(x => doneDays[x.d]).length;
+      const pct = Math.round(cnt / S.days30.length * 100);
+      document.getElementById('dailyProgText').textContent = `${cnt} / ${S.days30.length} ngày (${pct}%)`;
+      document.getElementById('dailyProgFill').style.width = pct + '%';
+    }
+
+    function tagBadgesHtml(tags) {
+      const map = {
+        ads: '<span class="pill gold">🔥 Đẩy Ads</span>',
+        retarget: '<span class="pill blue">🎯 Retarget</span>',
+        live: '<span class="pill red">🔴 Live</span>'
+      };
+      return tags.filter(t => map[t]).map(t => map[t]).join(' ') || '<span class="pill gray">🌿 Organic</span>';
+    }
+
+    function renderDaily30() {
+      const list = S.days30.filter(item => {
+        if (dailyFilter.week !== 'all' && String(item.week) !== dailyFilter.week) return false;
+        if (dailyFilter.tag !== 'all' && !item.tags.includes(dailyFilter.tag)) return false;
+        return true;
+      });
+
+      document.getElementById('dailyTableBody').innerHTML = list.map(x => {
+        const isDone = !!doneDays[x.d];
+        const htxCls = x.htx === 'Không' ? 'gray' : 'green';
+        return `
+          <tr class="${isDone ? 'done-row' : ''}">
+            <td style="text-align:center;"><input type="checkbox" class="day-chk" ${isDone ? 'checked' : ''} onchange="toggleDayDone(${x.d})" /></td>
+            <td><strong>Ngày ${String(x.d).padStart(2,'0')}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(x.date)}</div><span class="pill gray" style="margin-top:2px;">Tuần ${x.week}</span></td>
+            <td style="font-size:12.5px;">${esc(x.am)}</td>
+            <td style="font-size:12.5px;">${esc(x.pm)}</td>
+            <td><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">${tagBadgesHtml(x.tags)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(x.fmt)}</div></td>
+            <td><span class="pill ${htxCls}">${esc(x.htx)}</span></td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Không có ngày nào khớp bộ lọc.</td></tr>`;
+
+      document.getElementById('dailyMobileCards').innerHTML = list.map(x => {
+        const isDone = !!doneDays[x.d];
+        const htxCls = x.htx === 'Không' ? 'gray' : 'green';
+        return `
+          <div class="m-card ${isDone ? 'done-card' : ''}">
+            <div class="m-card-head">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" class="day-chk" ${isDone ? 'checked' : ''} onchange="toggleDayDone(${x.d})" />
+                <span class="m-card-title">Ngày ${String(x.d).padStart(2,'0')} · ${esc(x.date)}</span>
+              </label>
+              <span class="pill gray">Tuần ${x.week}</span>
+            </div>
+            <div class="ad-meta">
+              ${tagBadgesHtml(x.tags)}
+              <span class="pill ${htxCls}">🌿 ${esc(x.htx)}</span>
+              <span class="pill gray">${esc(x.fmt)}</span>
+            </div>
+            <div class="m-row-txt"><strong>☀️ Sáng (08h00):</strong> ${esc(x.am)}</div>
+            <div class="m-row-txt"><strong>🌙 Tối (20h00):</strong> ${esc(x.pm)}</div>
+          </div>
+        `;
+      }).join('') || `<div style="text-align:center;padding:24px;color:var(--muted);">Không có ngày nào khớp bộ lọc.</div>`;
+
+      updateDailyProgress();
+    }
+
+    window.toggleDayDone = function(d) {
+      if (doneDays[d]) delete doneDays[d];
+      else doneDays[d] = true;
+      saveDoneDays();
+      renderDaily30();
+    };
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      doneDays = {};
+      saveDoneDays();
+      renderDaily30();
+      showToast('Đã đặt lại tiến độ 30 ngày!');
+    });
+
+    document.querySelectorAll('#weekFilterPills .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dailyFilter.week = btn.dataset.week;
+        document.querySelectorAll('#weekFilterPills .cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderDaily30();
+      });
+    });
+    document.querySelectorAll('#tagFilterPills .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dailyFilter.tag = btn.dataset.tag;
+        document.querySelectorAll('#tagFilterPills .cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderDaily30();
+      });
+    });
+    renderDaily30();
+
+    // 7.5 Reels Scripts, Messenger Sales Script & 48h Checklist
+    document.getElementById('reelsScriptsGrid').innerHTML = S.reelsScripts.map((r, i) => `
+      <div class="script-card">
+        <div class="script-head">
+          <div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--primary);">${esc(r.title)}</div>
+            <span class="pill gold" style="margin-top:4px;">${esc(r.tag)}</span>
+          </div>
+          <button class="btn-sm primary compact" onclick="copyReelScript(${i})">📋 Copy</button>
+        </div>
+        <div class="script-pre">${esc(r.body)}</div>
+      </div>
+    `).join('');
+    window.copyReelScript = i => copyRawText(S.reelsScripts[i].title + '\n\n' + S.reelsScripts[i].body, 'Đã copy kịch bản Reels!');
+
+    const msSteps = [
+      { key: 'step1', title: 'Bước 1 · Xác nhận ưu đãi (≤ 2 phút)', text: S.messengerScript.step1 },
+      { key: 'step2', title: 'Bước 2 · Neo giá & Upsell Xách 3–5 Hộp', text: S.messengerScript.step2 },
+      { key: 'step3', title: 'Bước 3 · Xử lý câu hỏi "Thử trước trả sau"', text: S.messengerScript.step3 }
+    ];
+    document.getElementById('messengerScriptGrid').innerHTML = msSteps.map((st, i) => `
+      <div class="script-card">
+        <div class="script-head">
+          <strong style="font-size:13px;color:var(--primary);">${esc(st.title)}</strong>
+          <button class="btn-sm primary compact" onclick="copyMsStep(${i})">📋 Copy</button>
+        </div>
+        <div class="script-pre">${esc(st.text)}</div>
+      </div>
+    `).join('');
+    window.copyMsStep = i => copyRawText(msSteps[i].text, 'Đã copy kịch bản chốt Sale!');
+
+    const CHK48_KEY = 'herbafood_chk48h_v2';
+    let done48 = {};
+    try { done48 = JSON.parse(localStorage.getItem(CHK48_KEY) || '{}'); } catch(e) { done48 = {}; }
+    function renderChecklist48() {
+      document.getElementById('checklist48hBox').innerHTML = S.checklist48h.map(c => {
+        const isD = !!done48[c.id];
+        return `
+          <label class="chk-item ${isD ? 'done' : ''}">
+            <input type="checkbox" class="day-chk" ${isD ? 'checked' : ''} onchange="toggleChk48('${c.id}')" />
+            <span>${esc(c.text)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+    window.toggleChk48 = function(id) {
+      if (done48[id]) delete done48[id];
+      else done48[id] = true;
+      try { localStorage.setItem(CHK48_KEY, JSON.stringify(done48)); } catch(e) {}
+      renderChecklist48();
+    };
+    renderChecklist48();
   </script>
 </body>
 </html>
