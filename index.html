@@ -87,13 +87,13 @@
       border-top: 1px solid var(--border);
       box-shadow: 0 -4px 20px rgba(13, 74, 54, 0.10);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
     .mb-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 10.5px; font-weight: 700;
+      font-family: inherit; font-size: 9.8px; font-weight: 700;
       padding: 6px 2px; border-radius: 10px; cursor: pointer; transition: all 0.15s;
     }
     .mb-btn .mb-ico { font-size: 18px; line-height: 1.1; }
@@ -395,7 +395,52 @@
     .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .fact-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #78350f; }
     .fact-box strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 12.5px; }
-    #sec-csr, #sec-ads4w, #sec-finance, #sec-daily30, #sec-scripts { scroll-margin-top: 76px; }
+    #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-chk48 { scroll-margin-top: 76px; }
+
+    /* Private Ads Vault Lock UI */
+    .nav-btn.private-btn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.15); color: #fde68a; }
+    .nav-btn.private-btn.active { background: #f59e0b; color: #1a1204; border-color: #f59e0b; }
+    .vault-lock {
+      max-width: 440px; margin: 28px auto; background: #fff; border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px 24px; box-shadow: 0 14px 40px rgba(13, 74, 54, 0.10);
+      text-align: center;
+    }
+    .vault-icon {
+      width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 16px;
+      background: linear-gradient(135deg, #093527, #166c4f); color: #fcd34d;
+      display: grid; place-items: center; font-size: 28px; box-shadow: 0 6px 18px rgba(13, 74, 54, 0.22);
+    }
+    .vault-lock h2 { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .vault-lock p { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+    .vault-input-wrap { position: relative; margin-bottom: 10px; }
+    .vault-input {
+      width: 100%; padding: 12px 44px 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 11px;
+      font-size: 16px; font-family: inherit; outline: none; background: #f8faf9; text-align: left;
+    }
+    .vault-input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(13, 74, 54, 0.12); }
+    .vault-eye {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: transparent; cursor: pointer; font-size: 16px; padding: 4px;
+    }
+    .vault-err { font-size: 12px; color: var(--danger); font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .vault-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 11px; cursor: pointer;
+      background: linear-gradient(135deg, #093527, #166c4f); color: #fff;
+      font-size: 14px; font-weight: 800; font-family: inherit; transition: opacity 0.15s;
+    }
+    .vault-btn:hover { opacity: 0.92; }
+    .vault-foot { font-size: 11px; color: var(--muted); margin-top: 12px; }
+    .private-topbar {
+      background: linear-gradient(135deg, #093527, #134e3a); color: #fff;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      border-left: 5px solid #f59e0b;
+    }
+    .lock-now-btn {
+      background: #dc2626; color: #fff; border: none; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .lock-now-btn:hover { background: #b91c1c; }
 
     .toast {
       position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 200;
@@ -498,7 +543,8 @@
         <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ Thị Trường</button>
         <button class="nav-btn" data-tab="creatives">🎬 Thư Viện Content &amp; Video (<span id="navAdsCount">436</span>)</button>
         <button class="nav-btn" data-tab="pages">🏆 187 Đối Thủ</button>
-        <button class="nav-btn" data-tab="strategy">🎯 Chiến Lược Tháng 1 (30d)</button>
+        <button class="nav-btn" data-tab="strategy">📝 Content &amp; Kịch Bản</button>
+        <button class="nav-btn private-btn" data-tab="private-ads">🔒 Ads (Riêng Anh)</button>
       </nav>
       <a class="excel-btn" href="./Herbafood_Doi_Thu_Thi_Truong_14_12_2026.xlsx" download>
         📥 <span>Excel</span><span class="txt-long"> (.xlsx)</span>
@@ -664,147 +710,37 @@
       </div>
     </section>
 
-    <!-- TAB 4: FULL MONTH 1 STRATEGY (ADS 4 WEEKS + CSR 80/20 + DAILY 30 DAYS + SCRIPTS) -->
+    <!-- TAB 4: PUBLIC CONTENT + DAILY 30 DAYS + VIDEO & SALE SCRIPTS (TEAM VIEW) -->
     <section id="tab-strategy" class="tab-pane">
       <div class="strat-subnav">
         <a class="sub-pill" href="#sec-csr">🌿 Chuẩn 80/20 Hành Trình Xanh</a>
-        <a class="sub-pill" href="#sec-ads4w">📊 Ads 4 Tuần (Tháng 1)</a>
-        <a class="sub-pill" href="#sec-finance">💰 CPA &amp; Từ Cấm Meta</a>
-        <a class="sub-pill" href="#sec-daily30">📅 Lịch Daily 30 Ngày</a>
-        <a class="sub-pill" href="#sec-scripts">🎬 Kịch Bản &amp; Checklist 48h</a>
+        <a class="sub-pill" href="#sec-daily30">📅 Lịch Content 30 Ngày</a>
+        <a class="sub-pill" href="#sec-scripts">🎬 Kịch Bản Video &amp; Chốt Sale</a>
+        <a class="sub-pill" href="#sec-policy-c">🚫 Bảng Từ Cấm &amp; Nhịp Đăng Bài</a>
       </div>
 
-      <!-- BLOCK 1: CSR 80/20 COMPLIANCE -->
+      <!-- BLOCK 1: CSR 80/20 COMPLIANCE FOR CONTENT TEAM -->
       <div id="sec-csr" class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">🌿 Quy Chuẩn Đưa "Hành Trình Xanh Từ Đất Mẹ" Vào Ads &amp; Content (Chuẩn Sạch Meta 80/20)</div>
-            <div class="card-sub">Đã rà soát Đề án 48 trang (Slide 9, 21, 26, 39) &amp; Giấy chứng nhận Bản quyền 11148/2026/QTG (19/11/2026)</div>
+            <div class="card-title">🌿 Quy Chuẩn Đưa "Hành Trình Xanh Từ Đất Mẹ" Vào Content &amp; Video (Chuẩn Sạch 80/20)</div>
+            <div class="card-sub">Bắt buộc team Content &amp; Quay dựng tuân thủ đúng Đề án 48 trang &amp; GCN Bản quyền 11148/2026/QTG</div>
           </div>
           <span class="pill green">Cập nhật 15/12/2026</span>
         </div>
         <div id="csrVerdictBox"></div>
         <div class="fact-grid" id="csrFactsGrid"></div>
         <div class="do-dont-grid" id="csrDoDont"></div>
-        <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin:12px 0 8px;">📋 2 Câu Mẫu Chuẩn Sạch (Bấm Copy dán thẳng cuối bài Ads):</div>
+        <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin:12px 0 8px;">📋 2 Câu Mẫu Chuẩn Sạch (Bấm Copy dán thẳng cuối bài đăng/video):</div>
         <div class="snippet-grid" id="csrSnippets"></div>
       </div>
 
-      <!-- BLOCK 2: 4-WEEK FACEBOOK ADS ROADMAP -->
-      <div id="sec-ads4w" class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">📊 Chiến Lược Facebook Ads Trọn Tháng 1 (15/12/2026 – 13/01/2027)</div>
-            <div class="card-sub">4 Phễu chạy song song (Bán lẻ Mồi 95k · Xách Quà Tết VIP · Tuyển Đại Lý · Retargeting)</div>
-          </div>
-          <div class="mode-toggle" id="budgetModeToggle">
-            <button class="mode-btn active" data-mode="standard">💼 Chuẩn (~60tr)</button>
-            <button class="mode-btn" data-mode="lean">🌱 Gọn (~30tr)</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid" id="stratKpiGrid"></div>
-
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
-            <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">Biểu Đồ Dịch Chuyển Ngân Sách Theo 4 Tuần (%)</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Tuần 1–2 phủ đầu Sỉ &amp; Mồi 95k → Tuần 3–4 dồn 45–55% sang Xách Quà Tết &amp; Retargeting</div>
-            <div class="chart-box sm"><canvas id="chartWeeklyAds"></canvas></div>
-          </div>
-          <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
-            <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">⏱️ Nhịp Vận Hành Hàng Ngày (Ads · Content · Sale &amp; Kho)</div>
-            <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Áp dụng cố định từ 08h00 – 21h30 mỗi ngày để giữ giá Mess rẻ &amp; AOV ≥ 285k</div>
-            <div id="dailyRoutineList" style="display:grid; gap:8px;"></div>
-          </div>
-        </div>
-
-        <div class="table-wrap desktop-only">
-          <table>
-            <thead>
-              <tr>
-                <th>Tuần &amp; Thời Gian</th>
-                <th>Ngân Sách/Ngày</th>
-                <th>Tỷ Trọng (Lẻ / Tết / Sỉ / Retarget)</th>
-                <th>Hành Động Kỹ Thuật Ads</th>
-                <th>KPI Đầu Ra Dự Kiến</th>
-              </tr>
-            </thead>
-            <tbody id="adsWeeksTableBody"></tbody>
-          </table>
-        </div>
-        <div class="mobile-cards" id="adsWeeksMobileCards"></div>
-      </div>
-
-      <!-- BLOCK 3: FINANCIAL CPA & META POLICY GUARDRAILS -->
-      <div id="sec-finance" class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">💰 Bài Toán CPA Hòa Vốn, Ngưỡng Bật/Tắt &amp; Từ Cấm Meta Ads</div>
-            <div class="card-sub">Bắt buộc: KHÔNG Freeship đơn 1 hộp (95k) · Upsell ≥ 65% lên Xách 285k–475k · Chọn Thưởng Quý 10%</div>
-          </div>
-        </div>
-
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">1. Bảng CPA Hòa Vốn &amp; Mục Tiêu Lãi Ròng 20% (Giá vốn Mốc 2.000 → 5.000 hộp, đã gồm VAT 8%)</div>
-        <div class="table-wrap desktop-only" style="margin-bottom:16px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Gói Sản Phẩm (Offer Messenger)</th>
-                <th>Doanh Thu</th>
-                <th>Tổng Giá Vốn</th>
-                <th>CPA Hòa Vốn</th>
-                <th>CPA Lãi 20%</th>
-                <th>Vai Trò Phễu</th>
-              </tr>
-            </thead>
-            <tbody id="cpaTableBody"></tbody>
-          </table>
-        </div>
-        <div class="mobile-cards" id="cpaMobileCards" style="margin-bottom:16px;"></div>
-
-        <div class="grid-2">
-          <div>
-            <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">2. Ngưỡng Bật / Tắt Quảng Cáo (Đọc sau 48–72h)</div>
-            <div class="table-wrap desktop-only">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Chỉ Số</th>
-                    <th>🟢 Scale (+20–30%)</th>
-                    <th>🟡 Đổi Hook</th>
-                    <th>🔴 Tắt Ngay</th>
-                  </tr>
-                </thead>
-                <tbody id="kpiRulesTableBody"></tbody>
-              </table>
-            </div>
-            <div class="mobile-cards" id="kpiRulesMobileCards"></div>
-          </div>
-
-          <div>
-            <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:8px;">3. Bảng Từ Cấm Meta Ads → Từ Thay Thế An Toàn</div>
-            <div class="table-wrap desktop-only">
-              <table>
-                <thead>
-                  <tr>
-                    <th>❌ Từ Cấm (Dễ Khóa/Từ Chối)</th>
-                    <th>✅ Từ Thay Thế An Toàn</th>
-                  </tr>
-                </thead>
-                <tbody id="policyTableBody"></tbody>
-              </table>
-            </div>
-            <div class="mobile-cards" id="policyMobileCards"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCK 4: FULL 30-DAY DAILY CONTENT CALENDAR -->
+      <!-- BLOCK 2: FULL 30-DAY DAILY CONTENT CALENDAR -->
       <div id="sec-daily30" class="card">
         <div class="card-head">
           <div>
             <div class="card-title">📅 Lịch Content Daily Chi Tiết Trọn 30 Ngày (15/12/2026 – 13/01/2027)</div>
-            <div class="card-sub">2 bài/ngày (08h00 Sáng nuôi niềm tin · 20h00 Tối kéo Mess/Đại lý/Live) — Tích chọn từng ngày để lưu tiến độ trên máy</div>
+            <div class="card-sub">2 bài/ngày (08h00 Sáng nuôi niềm tin · 20h00 Tối kéo tương tác/chốt đơn/Live) — Tích chọn từng ngày để lưu tiến độ</div>
           </div>
           <button class="btn-sm compact" id="resetProgressBtn">↺ Đặt lại tiến độ</button>
         </div>
@@ -826,9 +762,9 @@
             <button class="cat-pill" data-week="4">Tuần 4 (05–13/01)</button>
           </div>
           <div class="cat-pills" id="tagFilterPills">
-            <button class="cat-pill active" data-tag="all">Mọi kênh</button>
-            <button class="cat-pill" data-tag="ads">🔥 Đẩy Ads</button>
-            <button class="cat-pill" data-tag="retarget">🎯 Retargeting</button>
+            <button class="cat-pill active" data-tag="all">Mọi tuyến bài</button>
+            <button class="cat-pill" data-tag="boost">🔥 Bài Chủ Lực</button>
+            <button class="cat-pill" data-tag="feedback">💬 Feedback / Nhắc chốt</button>
             <button class="cat-pill" data-tag="live">🔴 Livestream</button>
             <button class="cat-pill" data-tag="htx">🌿 Có Hành trình xanh</button>
           </div>
@@ -841,9 +777,9 @@
                 <th style="width:42px;text-align:center;">✓</th>
                 <th style="width:110px;">Ngày</th>
                 <th>☀️ Bài Sáng (08h00) — Giá Trị &amp; Chứng Thực</th>
-                <th>🌙 Bài Tối (20h00) — Chuyển Đổi / Ads / Live</th>
-                <th style="width:140px;">Kênh &amp; Định Dạng</th>
-                <th style="width:110px;">Hành Trình Xanh</th>
+                <th>🌙 Bài Tối (20h00) — Kéo Đơn / Đại Lý / Live</th>
+                <th style="width:145px;">Tuyến &amp; Định Dạng</th>
+                <th style="width:115px;">Hành Trình Xanh</th>
               </tr>
             </thead>
             <tbody id="dailyTableBody"></tbody>
@@ -852,33 +788,211 @@
         <div class="mobile-cards" id="dailyMobileCards"></div>
       </div>
 
-      <!-- BLOCK 5: 4 REELS SCRIPTS + MESSENGER SCRIPT + 48H CHECKLIST -->
+      <!-- BLOCK 3: 4 REELS VIDEO SCRIPTS + MESSENGER SALES SCRIPT -->
       <div id="sec-scripts" class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">🎬 4 Kịch Bản Reels Chuẩn Sạch, Kịch Bản Chốt Sale &amp; Checklist 48H</div>
-            <div class="card-sub">Bấm nút Copy để gửi thẳng cho đội quay dựng &amp; trực page chạy ngay từ Ngày 01</div>
+            <div class="card-title">🎬 4 Kịch Bản Quay Video Reels &amp; Kịch Bản Trực Page Chốt Sale</div>
+            <div class="card-sub">Bấm nút Copy để gửi thẳng cho đội quay dựng &amp; nhân sự trực Messenger triển khai ngay từ Ngày 01</div>
           </div>
         </div>
 
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">1. 4 Kịch Bản Video Reels / Ads Quay Ngay Trong 48H Đầu</div>
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">1. 4 Kịch Bản Video Reels Quay Ngay (Ánh Sáng Tự Nhiên — Chuẩn Sạch Chính Sách)</div>
         <div class="grid-2" id="reelsScriptsGrid" style="margin-bottom:18px;"></div>
 
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">2. Kịch Bản Chốt Sale Messenger (Upsell 1 Hộp → Xách Quà 285k–475k)</div>
-        <div class="strat-grid" id="messengerScriptGrid" style="margin-bottom:18px;"></div>
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">2. Kịch Bản Trực Messenger Chốt Sale (Upsell 1 Hộp → Xách Quà 285k–475k)</div>
+        <div class="strat-grid" id="messengerScriptGrid" style="margin-bottom:0;"></div>
+      </div>
 
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">3. Checklist 4 Việc Bắt Buộc Chốt Trong 48 Giờ Đầu (15–16/12/2026)</div>
-        <div id="checklist48hBox" style="display:grid; gap:8px;"></div>
+      <!-- BLOCK 4: FORBIDDEN WORDS & DAILY CONTENT ROUTINE -->
+      <div id="sec-policy-c" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🚫 Bảng Từ Cấm Viết Bài / Quay Video &amp; Nhịp Đăng Bài Hằng Ngày</div>
+            <div class="card-sub">Dán trước bàn làm việc của team Content &amp; Sale để bài đăng không bị bóp reach hay vi phạm chính sách Facebook</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#991b1b; margin-bottom:8px;">1. Từ Cấm Trên Facebook → Từ Thay Thế An Toàn</div>
+            <div class="table-wrap desktop-only">
+              <table>
+                <thead>
+                  <tr>
+                    <th>❌ Từ Cấm (Dễ Bóp Reach / Vi Phạm)</th>
+                    <th>✅ Từ Thay Thế An Toàn</th>
+                  </tr>
+                </thead>
+                <tbody id="policyTableBody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="policyMobileCards"></div>
+          </div>
+
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">2. Nhịp Vận Hành Hằng Ngày Team Content &amp; Trực Page</div>
+            <div id="contentRoutineList" style="display:grid; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PRIVATE ADS COMMAND CENTER (AES-256-GCM ENCRYPTED — OWNER ONLY) -->
+    <section id="tab-private-ads" class="tab-pane">
+      <!-- LOCKED VIEW -->
+      <div id="adsVaultLocked" class="vault-lock">
+        <div class="vault-icon">🔒</div>
+        <h2>Khu Vực Ads &amp; Tài Chính Nội Bộ</h2>
+        <p>Tab này được mã hóa riêng (<strong>AES-256</strong>) chỉ dành cho <strong>Chủ doanh nghiệp</strong> xem kế hoạch ngân sách Ads 4 tuần, bảng giá vốn – CPA hòa vốn và ngưỡng Bật/Tắt chiến dịch.</p>
+        <form id="vaultUnlockForm" autocomplete="off">
+          <div class="vault-input-wrap">
+            <input type="password" id="vaultPassInput" class="vault-input" placeholder="Nhập mật khẩu mở khóa..." required />
+            <button type="button" class="vault-eye" id="vaultEyeBtn" title="Hiện/Ẩn mật khẩu">👁️</button>
+          </div>
+          <div class="vault-err" id="vaultErrMsg"></div>
+          <button type="submit" class="vault-btn" id="vaultSubmitBtn">🔓 Mở Khóa Tab Ads</button>
+        </form>
+        <div class="vault-foot">Tự động khóa lại khi anh đóng trình duyệt hoặc bấm nút “Khóa lại ngay”.</div>
+      </div>
+
+      <!-- UNLOCKED EXECUTIVE ADS VIEW -->
+      <div id="adsVaultUnlocked" style="display:none;">
+        <div class="private-topbar">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#fcd34d;text-transform:uppercase;letter-spacing:0.04em;">🔓 Chế Độ Riêng Tư · Đã Giải Mã</div>
+            <div style="font-size:15px;font-weight:800;">Quản Trị Facebook Ads, Ngân Sách &amp; CPA Tháng 1 (15/12/2026 – 13/01/2027)</div>
+          </div>
+          <button class="lock-now-btn" id="lockVaultBtn">🔒 Khóa lại ngay</button>
+        </div>
+
+        <div class="strat-subnav">
+          <a class="sub-pill" href="#sec-funnels">🎯 4 Phễu &amp; Target</a>
+          <a class="sub-pill" href="#sec-ads4w">📊 Lộ Trình Ads 4 Tuần</a>
+          <a class="sub-pill" href="#sec-finance">💰 Giá Vốn, CPA &amp; Ngưỡng Bật/Tắt</a>
+          <a class="sub-pill" href="#sec-chk48">✅ Checklist 48h Chủ DN</a>
+        </div>
+
+        <!-- FUNNELS & TARGETS -->
+        <div id="sec-funnels" class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">🎯 Cấu Trúc 4 Phễu Facebook Ads &amp; Thiết Lập Target</div>
+              <div class="card-sub">Tận dụng 87,8% thị trường chạy Video · 75% đổ Messenger · Khoảng trống 1,6% Tuyển Đại lý</div>
+            </div>
+          </div>
+          <div class="grid-2" id="privateFunnelsGrid" style="margin-bottom:0;"></div>
+        </div>
+
+        <!-- 4-WEEK ADS ROADMAP -->
+        <div id="sec-ads4w" class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">📊 Lộ Trình Điều Phối Ngân Sách Ads 4 Tuần (15/12/2026 – 13/01/2027)</div>
+              <div class="card-sub">Chuyển nhanh giữa 2 mức ngân sách để xem KPI &amp; dự toán dòng tiền tương ứng</div>
+            </div>
+            <div class="mode-toggle" id="budgetModeToggle">
+              <button class="mode-btn active" data-mode="standard">💼 Phương án Chuẩn</button>
+              <button class="mode-btn" data-mode="lean">🌱 Phương án Gọn</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="stratKpiGrid"></div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">Biểu Đồ Dịch Chuyển Ngân Sách Theo 4 Tuần (%)</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Tuần 1–2 phủ đầu Sỉ &amp; Mồi 95k → Tuần 3–4 dồn 45–55% sang Xách Quà Tết &amp; Retargeting</div>
+              <div class="chart-box sm"><canvas id="chartWeeklyAds"></canvas></div>
+            </div>
+            <div style="background:#f8faf9; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--primary); margin-bottom:4px;">⏱️ Nhịp Quản Trị Ads &amp; Chốt Sổ P&amp;L Hằng Ngày</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Lịch kiểm soát chỉ số cố định mỗi ngày dành riêng cho anh</div>
+              <div id="adsRoutineList" style="display:grid; gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="table-wrap desktop-only">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tuần &amp; Thời Gian</th>
+                  <th>Ngân Sách/Ngày</th>
+                  <th>Tỷ Trọng (Lẻ / Tết / Sỉ / Retarget)</th>
+                  <th>Hành Động Kỹ Thuật Ads</th>
+                  <th>KPI Đầu Ra Dự Kiến</th>
+                </tr>
+              </thead>
+              <tbody id="adsWeeksTableBody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="adsWeeksMobileCards"></div>
+        </div>
+
+        <!-- CPA & KILL/SCALE RULES -->
+        <div id="sec-finance" class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">💰 Bài Toán Giá Vốn Nội Bộ, CPA Hòa Vốn &amp; Ngưỡng Bật/Tắt Ads</div>
+              <div class="card-sub" id="financeSubNote">Dữ liệu tài chính nội bộ đã giải mã</div>
+            </div>
+          </div>
+
+          <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">1. Bảng CPA Hòa Vốn &amp; Mục Tiêu Lãi Ròng 20%</div>
+          <div class="table-wrap desktop-only" style="margin-bottom:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gói Sản Phẩm (Offer Messenger)</th>
+                  <th>Doanh Thu</th>
+                  <th>Tổng Giá Vốn</th>
+                  <th>CPA Hòa Vốn</th>
+                  <th>CPA Lãi 20%</th>
+                  <th>Vai Trò Phễu</th>
+                </tr>
+              </thead>
+              <tbody id="cpaTableBody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="cpaMobileCards" style="margin-bottom:16px;"></div>
+
+          <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;">2. Bộ Luật Ngưỡng Bật / Tắt Quảng Cáo (Đọc Số Sau 48–72h)</div>
+          <div class="table-wrap desktop-only">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chỉ Số</th>
+                  <th>🟢 Scale (+20–30%)</th>
+                  <th>🟡 Đổi Hook 3s</th>
+                  <th>🔴 Tắt Ngay</th>
+                </tr>
+              </thead>
+              <tbody id="kpiRulesTableBody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-cards" id="kpiRulesMobileCards"></div>
+        </div>
+
+        <!-- EXECUTIVE 48H CHECKLIST -->
+        <div id="sec-chk48" class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">✅ Checklist 4 Việc Bắt Buộc Chủ Doanh Nghiệp Chốt Trong 48H Đầu</div>
+              <div class="card-sub">Tích chọn trực tiếp để theo dõi tiến độ chuẩn bị pháp lý, chiết khấu &amp; vận hành</div>
+            </div>
+          </div>
+          <div id="checklist48hBox" style="display:grid; gap:8px;"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav">
     <button class="mb-btn active" data-tab="overview"><span class="mb-ico">📊</span><span>Biểu đồ</span></button>
     <button class="mb-btn" data-tab="creatives"><span class="mb-ico">🎬</span><span>Video/Ads</span></button>
     <button class="mb-btn" data-tab="pages"><span class="mb-ico">🏆</span><span>Đối thủ</span></button>
-    <button class="mb-btn" data-tab="strategy"><span class="mb-ico">🎯</span><span>Chiến lược</span></button>
+    <button class="mb-btn" data-tab="strategy"><span class="mb-ico">📝</span><span>Content</span></button>
+    <button class="mb-btn" data-tab="private-ads"><span class="mb-ico">🔒</span><span>Ads (Anh)</span></button>
   </nav>
 
   <!-- CREATIVE MODAL -->
@@ -909,7 +1023,8 @@
   <div class="toast" id="toast">Đã sao chép nội dung!</div>
 
   <script src="./data/ads_data.js"></script>
-  <script src="./data/strategy_data.js"></script>
+  <script src="./data/content_data.js"></script>
+  <script src="./data/ads_private.enc.js"></script>
   <script>
     const D = window.HERBAFOOD_DATA;
     const isMobile = window.innerWidth <= 768;
@@ -927,7 +1042,7 @@
     function switchTab(tabId) {
       document.querySelectorAll('.nav-btn, .mb-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
-      if (tabId === 'strategy' && typeof weeklyAdsChart !== 'undefined' && weeklyAdsChart) {
+      if (tabId === 'private-ads' && typeof weeklyAdsChart !== 'undefined' && weeklyAdsChart) {
         setTimeout(() => weeklyAdsChart.resize(), 40);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1368,8 +1483,8 @@
     document.getElementById('pageSort').addEventListener('change', renderPages);
     renderPages();
 
-    // 7. MONTH 1 STRATEGY, CSR 80/20, 4-WEEK ADS & 30-DAY DAILY CONTENT
-    const S = window.HERBAFOOD_STRATEGY;
+    // 7. PUBLIC CONTENT TAB (CSR 80/20 + 30-DAY DAILY CALENDAR + 4 REELS + MESSENGER + POLICY)
+    const C = window.HERBAFOOD_CONTENT;
     function copyRawText(txt, msg = 'Đã sao chép mẫu!') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt));
@@ -1377,10 +1492,10 @@
     }
 
     // 7.1 CSR 80/20 Compliance Block
-    const csr = S.csrCompliance;
+    const csr = C.csrCompliance;
     document.getElementById('csrVerdictBox').innerHTML = `
       <div class="verdict-banner">
-        <div class="v-tag">⚖️ Kết luận pháp lý &amp; Chính sách Meta Ads</div>
+        <div class="v-tag">⚖️ Quy chuẩn nội dung bắt buộc cho team Content &amp; Video</div>
         <div class="v-txt">${esc(csr.verdict)}</div>
       </div>
     `;
@@ -1392,7 +1507,7 @@
     `).join('');
     document.getElementById('csrDoDont').innerHTML = `
       <div class="box-danger">
-        <h4>❌ 4 Điều TUYỆT ĐỐI CẤM khi đưa lên Ads</h4>
+        <h4>❌ 4 Điều TUYỆT ĐỐI CẤM khi làm bài / quay video</h4>
         <ul>${csr.forbidden.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       </div>
       <div class="box-safe">
@@ -1409,163 +1524,9 @@
         <div class="snippet-text">“${esc(sn.text)}”</div>
       </div>
     `).join('');
-    window.copyCsrSnippet = i => copyRawText(S.csrCompliance.cleanSnippets[i].text, 'Đã copy câu mẫu chuẩn sạch 80/20!');
+    window.copyCsrSnippet = i => copyRawText(C.csrCompliance.cleanSnippets[i].text, 'Đã copy câu mẫu chuẩn sạch 80/20!');
 
-    // 7.2 4-Week Ads Roadmap + Budget Mode Toggle + Chart
-    let currentBudgetMode = 'standard';
-    let weeklyAdsChart = null;
-
-    function renderAdsRoadmap() {
-      const m = S.budgetModes[currentBudgetMode];
-      document.getElementById('stratKpiGrid').innerHTML = [
-        { label: 'Tổng Ngân Sách Tháng 1', val: m.totalBudget, sub: m.name, cls: 'gold' },
-        { label: 'Sản Lượng Mục Tiêu', val: m.targetBoxes, sub: 'Gom bậc hướng Thưởng Quý 10%', cls: '' },
-        { label: 'Đại Lý / CTV Mới', val: m.targetAgents, sub: 'Đánh phủ đầu khoảng trống 1,6%', cls: 'red' },
-        { label: 'AOV Mục Tiêu', val: m.targetAov, sub: 'Upsell ≥ 65% lên Xách 3–5 hộp', cls: '' }
-      ].map(k => `
-        <div class="kpi-card ${k.cls}">
-          <div class="kpi-label">${k.label}</div>
-          <div class="kpi-val">${k.val}</div>
-          <div class="kpi-sub">${k.sub}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('adsWeeksTableBody').innerHTML = m.weeks.map(w => `
-        <tr>
-          <td><strong>${esc(w.title)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(w.range)}</div></td>
-          <td><strong style="color:var(--primary);">${esc(w.daily)}</strong><div style="font-size:11px;color:var(--muted);">≈ ${esc(w.weeklyTotal)}</div></td>
-          <td>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;">
-              <span class="pill blue">Lẻ ${w.split[0]}%</span>
-              <span class="pill gold">Tết ${w.split[1]}%</span>
-              <span class="pill green">Sỉ ${w.split[2]}%</span>
-              ${w.split[3] ? `<span class="pill red">RT ${w.split[3]}%</span>` : ''}
-            </div>
-          </td>
-          <td style="font-size:12.5px;">${esc(w.actions)}</td>
-          <td style="font-size:12px;font-weight:600;color:var(--primary);">${esc(w.kpi)}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('adsWeeksMobileCards').innerHTML = m.weeks.map(w => `
-        <div class="m-card">
-          <div class="m-card-head">
-            <div class="m-card-title">${esc(w.title)}</div>
-            <span class="pill gold">${esc(w.daily)}</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--muted);">${esc(w.range)} · Tổng tuần ≈ <strong>${esc(w.weeklyTotal)}</strong></div>
-          <div class="ad-meta">
-            <span class="pill blue">Lẻ ${w.split[0]}%</span>
-            <span class="pill gold">Quà Tết ${w.split[1]}%</span>
-            <span class="pill green">Tuyển Sỉ ${w.split[2]}%</span>
-            ${w.split[3] ? `<span class="pill red">Retarget ${w.split[3]}%</span>` : ''}
-          </div>
-          <div class="m-row-txt"><strong>Triển khai:</strong> ${esc(w.actions)}</div>
-          <div class="m-row-txt"><strong>🎯 KPI tuần:</strong> ${esc(w.kpi)}</div>
-        </div>
-      `).join('');
-
-      if (!weeklyAdsChart) {
-        weeklyAdsChart = new Chart(document.getElementById('chartWeeklyAds'), {
-          type: 'bar',
-          data: {
-            labels: [['Tuần 1', '15–21/12'], ['Tuần 2', '22–28/12'], ['Tuần 3', '29/12–04/01'], ['Tuần 4', '05–13/01']],
-            datasets: [
-              { label: 'C1 Bán Lẻ 95k', data: [35, 30, 25, 20], backgroundColor: '#2563eb', borderRadius: 3 },
-              { label: 'C2 Xách Quà Tết', data: [30, 35, 45, 55], backgroundColor: '#f59e0b', borderRadius: 3 },
-              { label: 'C3 Tuyển Đại Lý', data: [35, 25, 20, 10], backgroundColor: '#166c4f', borderRadius: 3 },
-              { label: 'C4 Retargeting', data: [0, 10, 10, 15], backgroundColor: '#dc2626', borderRadius: 3 }
-            ]
-          },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { family: 'Be Vietnam Pro', size: isMobile ? 10.5 : 11.5 } } } },
-            scales: {
-              x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Be Vietnam Pro', size: 11 } } },
-              y: { stacked: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10.5 } }, grid: { color: '#e5ece8' } }
-            }
-          }
-        });
-      }
-    }
-
-    document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentBudgetMode = btn.dataset.mode;
-        document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-        renderAdsRoadmap();
-      });
-    });
-    renderAdsRoadmap();
-
-    document.getElementById('dailyRoutineList').innerHTML = S.dailyRoutine.map(r => `
-      <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12px;">
-        <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">🕒 ${esc(r.time)}</div>
-        <div><strong>Ads:</strong> ${esc(r.ads)}</div>
-        <div><strong>Content:</strong> ${esc(r.content)}</div>
-        <div><strong>Sale/Kho:</strong> ${esc(r.sale)}</div>
-      </div>
-    `).join('');
-
-    // 7.3 CPA, KPI Rules & Policy Forbidden Words
-    document.getElementById('cpaTableBody').innerHTML = S.cpaPackages.map(p => `
-      <tr>
-        <td><strong>${esc(p.pkg)}</strong></td>
-        <td><strong style="color:var(--primary);">${esc(p.rev)}</strong></td>
-        <td style="font-size:12px;">${esc(p.cost)}</td>
-        <td style="font-size:12px;"><strong>${esc(p.be)}</strong></td>
-        <td style="font-size:12px;color:#166534;font-weight:700;">${esc(p.target)}</td>
-        <td><span class="pill ${p.cls}">${esc(p.role)}</span></td>
-      </tr>
-    `).join('');
-    document.getElementById('cpaMobileCards').innerHTML = S.cpaPackages.map(p => `
-      <div class="m-card">
-        <div class="m-card-head">
-          <div class="m-card-title">${esc(p.pkg)}</div>
-          <span class="pill gold">${esc(p.rev)}</span>
-        </div>
-        <div class="m-kv-grid">
-          <div class="m-kv"><div class="k">Giá vốn</div><div class="v" style="font-size:11.5px;">${esc(p.cost)}</div></div>
-          <div class="m-kv"><div class="k">CPA Hòa</div><div class="v" style="font-size:11.5px;">${esc(p.be)}</div></div>
-          <div class="m-kv"><div class="k">CPA Lãi 20%</div><div class="v" style="font-size:11.5px;color:#166534;">${esc(p.target)}</div></div>
-        </div>
-        <div><span class="pill ${p.cls}">${esc(p.role)}</span></div>
-      </div>
-    `).join('');
-
-    document.getElementById('kpiRulesTableBody').innerHTML = S.adsKpiRules.map(r => `
-      <tr>
-        <td><strong>${esc(r.metric)}</strong></td>
-        <td><span class="pill green">${esc(r.good)}</span></td>
-        <td><span class="pill gold">${esc(r.warn)}</span></td>
-        <td><span class="pill red">${esc(r.stop)}</span></td>
-      </tr>
-    `).join('');
-    document.getElementById('kpiRulesMobileCards').innerHTML = S.adsKpiRules.map(r => `
-      <div class="m-card">
-        <div class="m-card-title">${esc(r.metric)}</div>
-        <div class="ad-meta">
-          <span class="pill green">🟢 ${esc(r.good)}</span>
-          <span class="pill gold">🟡 ${esc(r.warn)}</span>
-          <span class="pill red">🔴 ${esc(r.stop)}</span>
-        </div>
-      </div>
-    `).join('');
-
-    document.getElementById('policyTableBody').innerHTML = S.policyWords.map(w => `
-      <tr>
-        <td style="font-size:12px;color:#991b1b;background:#fef2f2;">${esc(w.bad)}</td>
-        <td style="font-size:12px;color:#166534;background:#f0fdf4;font-weight:600;">${esc(w.good)}</td>
-      </tr>
-    `).join('');
-    document.getElementById('policyMobileCards').innerHTML = S.policyWords.map(w => `
-      <div class="m-card">
-        <div class="m-row-txt" style="color:#991b1b;"><strong>❌ Cấm:</strong> ${esc(w.bad)}</div>
-        <div class="m-row-txt" style="color:#166534;"><strong>✅ Thay bằng:</strong> ${esc(w.good)}</div>
-      </div>
-    `).join('');
-
-    // 7.4 Interactive 30-Day Daily Content Calendar (with localStorage progress)
+    // 7.2 Interactive 30-Day Daily Content Calendar (with localStorage progress)
     const PROG_KEY = 'herbafood_m1_daily_done_v2';
     let doneDays = {};
     try { doneDays = JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch(e) { doneDays = {}; }
@@ -1576,23 +1537,23 @@
     }
 
     function updateDailyProgress() {
-      const cnt = S.days30.filter(x => doneDays[x.d]).length;
-      const pct = Math.round(cnt / S.days30.length * 100);
-      document.getElementById('dailyProgText').textContent = `${cnt} / ${S.days30.length} ngày (${pct}%)`;
+      const cnt = C.days30.filter(x => doneDays[x.d]).length;
+      const pct = Math.round(cnt / C.days30.length * 100);
+      document.getElementById('dailyProgText').textContent = `${cnt} / ${C.days30.length} ngày (${pct}%)`;
       document.getElementById('dailyProgFill').style.width = pct + '%';
     }
 
     function tagBadgesHtml(tags) {
       const map = {
-        ads: '<span class="pill gold">🔥 Đẩy Ads</span>',
-        retarget: '<span class="pill blue">🎯 Retarget</span>',
+        boost: '<span class="pill gold">🔥 Chủ Lực</span>',
+        feedback: '<span class="pill blue">💬 Feedback</span>',
         live: '<span class="pill red">🔴 Live</span>'
       };
-      return tags.filter(t => map[t]).map(t => map[t]).join(' ') || '<span class="pill gray">🌿 Organic</span>';
+      return tags.filter(t => map[t]).map(t => map[t]).join(' ') || '<span class="pill gray">🌿 Nuôi Page</span>';
     }
 
     function renderDaily30() {
-      const list = S.days30.filter(item => {
+      const list = C.days30.filter(item => {
         if (dailyFilter.week !== 'all' && String(item.week) !== dailyFilter.week) return false;
         if (dailyFilter.tag !== 'all' && !item.tags.includes(dailyFilter.tag)) return false;
         return true;
@@ -1669,8 +1630,8 @@
     });
     renderDaily30();
 
-    // 7.5 Reels Scripts, Messenger Sales Script & 48h Checklist
-    document.getElementById('reelsScriptsGrid').innerHTML = S.reelsScripts.map((r, i) => `
+    // 7.3 Reels Scripts & Messenger Sales Script
+    document.getElementById('reelsScriptsGrid').innerHTML = C.reelsScripts.map((r, i) => `
       <div class="script-card">
         <div class="script-head">
           <div>
@@ -1682,12 +1643,12 @@
         <div class="script-pre">${esc(r.body)}</div>
       </div>
     `).join('');
-    window.copyReelScript = i => copyRawText(S.reelsScripts[i].title + '\n\n' + S.reelsScripts[i].body, 'Đã copy kịch bản Reels!');
+    window.copyReelScript = i => copyRawText(C.reelsScripts[i].title + '\n\n' + C.reelsScripts[i].body, 'Đã copy kịch bản Reels!');
 
     const msSteps = [
-      { key: 'step1', title: 'Bước 1 · Xác nhận ưu đãi (≤ 2 phút)', text: S.messengerScript.step1 },
-      { key: 'step2', title: 'Bước 2 · Neo giá & Upsell Xách 3–5 Hộp', text: S.messengerScript.step2 },
-      { key: 'step3', title: 'Bước 3 · Xử lý câu hỏi "Thử trước trả sau"', text: S.messengerScript.step3 }
+      { key: 'step1', title: 'Bước 1 · Xác nhận ưu đãi (≤ 2 phút)', text: C.messengerScript.step1 },
+      { key: 'step2', title: 'Bước 2 · Neo giá & Upsell Xách 3–5 Hộp', text: C.messengerScript.step2 },
+      { key: 'step3', title: 'Bước 3 · Xử lý câu hỏi "Thử trước trả sau"', text: C.messengerScript.step3 }
     ];
     document.getElementById('messengerScriptGrid').innerHTML = msSteps.map((st, i) => `
       <div class="script-card">
@@ -1700,27 +1661,290 @@
     `).join('');
     window.copyMsStep = i => copyRawText(msSteps[i].text, 'Đã copy kịch bản chốt Sale!');
 
-    const CHK48_KEY = 'herbafood_chk48h_v2';
-    let done48 = {};
-    try { done48 = JSON.parse(localStorage.getItem(CHK48_KEY) || '{}'); } catch(e) { done48 = {}; }
-    function renderChecklist48() {
-      document.getElementById('checklist48hBox').innerHTML = S.checklist48h.map(c => {
-        const isD = !!done48[c.id];
-        return `
-          <label class="chk-item ${isD ? 'done' : ''}">
-            <input type="checkbox" class="day-chk" ${isD ? 'checked' : ''} onchange="toggleChk48('${c.id}')" />
-            <span>${esc(c.text)}</span>
-          </label>
-        `;
-      }).join('');
+    // 7.4 Policy Forbidden Words & Daily Content Routine
+    document.getElementById('policyTableBody').innerHTML = C.policyWords.map(w => `
+      <tr>
+        <td style="font-size:12px;color:#991b1b;background:#fef2f2;">${esc(w.bad)}</td>
+        <td style="font-size:12px;color:#166534;background:#f0fdf4;font-weight:600;">${esc(w.good)}</td>
+      </tr>
+    `).join('');
+    document.getElementById('policyMobileCards').innerHTML = C.policyWords.map(w => `
+      <div class="m-card">
+        <div class="m-row-txt" style="color:#991b1b;"><strong>❌ Cấm:</strong> ${esc(w.bad)}</div>
+        <div class="m-row-txt" style="color:#166534;"><strong>✅ Thay bằng:</strong> ${esc(w.good)}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('contentRoutineList').innerHTML = C.contentRoutine.map(r => `
+      <div style="background:#f8faf9;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;">
+        <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">🕒 ${esc(r.time)}</div>
+        <div>${esc(r.task)}</div>
+      </div>
+    `).join('');
+
+    // 8. PRIVATE ADS VAULT (AES-256-GCM DECRYPTION IN BROWSER — OWNER ONLY)
+    const VAULT_SESS_KEY = 'herbafood_ads_vault_pass_v1';
+    let privateAdsData = null;
+    let currentBudgetMode = 'standard';
+    let weeklyAdsChart = null;
+
+    function b64ToU8(b64) {
+      const bin = atob(b64);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return u8;
     }
-    window.toggleChk48 = function(id) {
-      if (done48[id]) delete done48[id];
-      else done48[id] = true;
-      try { localStorage.setItem(CHK48_KEY, JSON.stringify(done48)); } catch(e) {}
+
+    async function decryptPrivateAds(passcode) {
+      const encObj = window.HERBAFOOD_ADS_ENC;
+      if (!encObj || !window.crypto || !window.crypto.subtle) {
+        throw new Error('Trình duyệt cần mở qua HTTPS để giải mã bảo mật.');
+      }
+      const te = new TextEncoder();
+      const td = new TextDecoder();
+      const keyMat = await crypto.subtle.importKey('raw', te.encode(passcode), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToU8(encObj.salt), iterations: encObj.iter, hash: 'SHA-256' },
+        keyMat,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const ptBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToU8(encObj.iv) }, key, b64ToU8(encObj.ct));
+      return JSON.parse(td.decode(ptBuf));
+    }
+
+    function renderPrivateAdsDashboard(P) {
+      // 8.1 Funnels
+      document.getElementById('privateFunnelsGrid').innerHTML = P.funnels.map(f => `
+        <div style="background:#f8faf9;border:1px solid var(--border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:13.5px;font-weight:800;color:var(--primary);">${esc(f.name)}</div>
+          <div><span class="pill blue">${esc(f.obj)}</span></div>
+          <div style="font-size:12px;color:#374151;"><strong>🎯 Target:</strong> ${esc(f.target)}</div>
+          <div style="font-size:12px;color:#374151;"><strong>💡 Góc chạy:</strong> ${esc(f.angles)}</div>
+        </div>
+      `).join('');
+
+      // 8.2 4-Week Roadmap + Budget Mode + Chart
+      function renderAdsWeeks() {
+        const m = P.budgetModes[currentBudgetMode];
+        document.getElementById('stratKpiGrid').innerHTML = [
+          { label: 'Tổng Ngân Sách Tháng 1', val: m.totalBudget, sub: m.name, cls: 'gold' },
+          { label: 'Sản Lượng Mục Tiêu', val: m.targetBoxes, sub: 'Gom bậc hướng Thưởng Quý 10%', cls: '' },
+          { label: 'Đại Lý / CTV Mới', val: m.targetAgents, sub: 'Đánh phủ đầu khoảng trống 1,6%', cls: 'red' },
+          { label: 'AOV Mục Tiêu', val: m.targetAov, sub: 'Upsell ≥ 65% lên Xách 3–5 hộp', cls: '' }
+        ].map(k => `
+          <div class="kpi-card ${k.cls}">
+            <div class="kpi-label">${k.label}</div>
+            <div class="kpi-val">${k.val}</div>
+            <div class="kpi-sub">${k.sub}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('adsWeeksTableBody').innerHTML = m.weeks.map(w => `
+          <tr>
+            <td><strong>${esc(w.title)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(w.range)}</div></td>
+            <td><strong style="color:var(--primary);">${esc(w.daily)}</strong><div style="font-size:11px;color:var(--muted);">≈ ${esc(w.weeklyTotal)}</div></td>
+            <td>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="pill blue">Lẻ ${w.split[0]}%</span>
+                <span class="pill gold">Tết ${w.split[1]}%</span>
+                <span class="pill green">Sỉ ${w.split[2]}%</span>
+                ${w.split[3] ? `<span class="pill red">RT ${w.split[3]}%</span>` : ''}
+              </div>
+            </td>
+            <td style="font-size:12.5px;">${esc(w.actions)}</td>
+            <td style="font-size:12px;font-weight:600;color:var(--primary);">${esc(w.kpi)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('adsWeeksMobileCards').innerHTML = m.weeks.map(w => `
+          <div class="m-card">
+            <div class="m-card-head">
+              <div class="m-card-title">${esc(w.title)}</div>
+              <span class="pill gold">${esc(w.daily)}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(w.range)} · Tổng tuần ≈ <strong>${esc(w.weeklyTotal)}</strong></div>
+            <div class="ad-meta">
+              <span class="pill blue">Lẻ ${w.split[0]}%</span>
+              <span class="pill gold">Quà Tết ${w.split[1]}%</span>
+              <span class="pill green">Tuyển Sỉ ${w.split[2]}%</span>
+              ${w.split[3] ? `<span class="pill red">Retarget ${w.split[3]}%</span>` : ''}
+            </div>
+            <div class="m-row-txt"><strong>Triển khai:</strong> ${esc(w.actions)}</div>
+            <div class="m-row-txt"><strong>🎯 KPI tuần:</strong> ${esc(w.kpi)}</div>
+          </div>
+        `).join('');
+
+        if (weeklyAdsChart) { weeklyAdsChart.destroy(); weeklyAdsChart = null; }
+        weeklyAdsChart = new Chart(document.getElementById('chartWeeklyAds'), {
+          type: 'bar',
+          data: {
+            labels: [['Tuần 1', '15–21/12'], ['Tuần 2', '22–28/12'], ['Tuần 3', '29/12–04/01'], ['Tuần 4', '05–13/01']],
+            datasets: [
+              { label: 'C1 Bán Lẻ 95k', data: [35, 30, 25, 20], backgroundColor: '#2563eb', borderRadius: 3 },
+              { label: 'C2 Xách Quà Tết', data: [30, 35, 45, 55], backgroundColor: '#f59e0b', borderRadius: 3 },
+              { label: 'C3 Tuyển Đại Lý', data: [35, 25, 20, 10], backgroundColor: '#166c4f', borderRadius: 3 },
+              { label: 'C4 Retargeting', data: [0, 10, 10, 15], backgroundColor: '#dc2626', borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { family: 'Be Vietnam Pro', size: isMobile ? 10.5 : 11.5 } } } },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Be Vietnam Pro', size: 11 } } },
+              y: { stacked: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10.5 } }, grid: { color: '#e5ece8' } }
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(btn => {
+        btn.onclick = () => {
+          currentBudgetMode = btn.dataset.mode;
+          document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAdsWeeks();
+        };
+      });
+      renderAdsWeeks();
+
+      // 8.3 Daily Ads Routine
+      document.getElementById('adsRoutineList').innerHTML = P.adsRoutine.map(r => `
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12px;">
+          <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">🕒 ${esc(r.time)}</div>
+          <div><strong>Ads:</strong> ${esc(r.ads)}</div>
+          <div><strong>Kiểm soát:</strong> ${esc(r.control)}</div>
+        </div>
+      `).join('');
+
+      // 8.4 CPA & KPI Kill/Scale Rules
+      document.getElementById('financeSubNote').textContent = 'Bắt buộc: KHÔNG Freeship đơn 1 hộp (95k) · Upsell ≥ 65% lên Xách 285k–475k · Chọn Thưởng Quý 10% (Mốc 2.000 → 5.000 hộp, đã gồm VAT 8%)';
+      document.getElementById('cpaTableBody').innerHTML = P.cpaPackages.map(p => `
+        <tr>
+          <td><strong>${esc(p.pkg)}</strong></td>
+          <td><strong style="color:var(--primary);">${esc(p.rev)}</strong></td>
+          <td style="font-size:12px;">${esc(p.cost)}</td>
+          <td style="font-size:12px;"><strong>${esc(p.be)}</strong></td>
+          <td style="font-size:12px;color:${p.cls === 'red' ? '#dc2626' : '#166534'};font-weight:700;">${esc(p.target)}</td>
+          <td><span class="pill ${p.cls}">${esc(p.role)}</span></td>
+        </tr>
+      `).join('');
+      document.getElementById('cpaMobileCards').innerHTML = P.cpaPackages.map(p => `
+        <div class="m-card">
+          <div class="m-card-head">
+            <div class="m-card-title">${esc(p.pkg)}</div>
+            <span class="pill gold">${esc(p.rev)}</span>
+          </div>
+          <div class="m-kv-grid">
+            <div class="m-kv"><div class="k">Giá vốn</div><div class="v" style="font-size:11.5px;">${esc(p.cost)}</div></div>
+            <div class="m-kv"><div class="k">CPA Hòa</div><div class="v" style="font-size:11.5px;">${esc(p.be)}</div></div>
+            <div class="m-kv"><div class="k">CPA Lãi 20%</div><div class="v" style="font-size:11.5px;color:${p.cls === 'red' ? '#dc2626' : '#166534'};">${esc(p.target)}</div></div>
+          </div>
+          <div><span class="pill ${p.cls}">${esc(p.role)}</span></div>
+        </div>
+      `).join('');
+
+      document.getElementById('kpiRulesTableBody').innerHTML = P.adsKpiRules.map(r => `
+        <tr>
+          <td><strong>${esc(r.metric)}</strong></td>
+          <td><span class="pill green">${esc(r.good)}</span></td>
+          <td><span class="pill gold">${esc(r.warn)}</span></td>
+          <td><span class="pill red">${esc(r.stop)}</span></td>
+        </tr>
+      `).join('');
+      document.getElementById('kpiRulesMobileCards').innerHTML = P.adsKpiRules.map(r => `
+        <div class="m-card">
+          <div class="m-card-title">${esc(r.metric)}</div>
+          <div class="ad-meta">
+            <span class="pill green">🟢 ${esc(r.good)}</span>
+            <span class="pill gold">🟡 ${esc(r.warn)}</span>
+            <span class="pill red">🔴 ${esc(r.stop)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // 8.5 Executive 48h Checklist
+      const CHK48_KEY = 'herbafood_chk48h_v2';
+      let done48 = {};
+      try { done48 = JSON.parse(localStorage.getItem(CHK48_KEY) || '{}'); } catch(e) { done48 = {}; }
+      function renderChecklist48() {
+        document.getElementById('checklist48hBox').innerHTML = P.checklist48h.map(c => {
+          const isD = !!done48[c.id];
+          return `
+            <label class="chk-item ${isD ? 'done' : ''}">
+              <input type="checkbox" class="day-chk" ${isD ? 'checked' : ''} onchange="toggleChk48('${c.id}')" />
+              <span>${esc(c.text)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+      window.toggleChk48 = function(id) {
+        if (done48[id]) delete done48[id];
+        else done48[id] = true;
+        try { localStorage.setItem(CHK48_KEY, JSON.stringify(done48)); } catch(e) {}
+        renderChecklist48();
+      };
       renderChecklist48();
-    };
-    renderChecklist48();
+    }
+
+    function lockVault() {
+      privateAdsData = null;
+      try { sessionStorage.removeItem(VAULT_SESS_KEY); } catch(e) {}
+      if (weeklyAdsChart) { weeklyAdsChart.destroy(); weeklyAdsChart = null; }
+      document.getElementById('adsVaultUnlocked').style.display = 'none';
+      document.getElementById('adsVaultLocked').style.display = 'block';
+      document.getElementById('vaultPassInput').value = '';
+      document.getElementById('vaultErrMsg').textContent = '';
+      document.getElementById('privateFunnelsGrid').innerHTML = '';
+      document.getElementById('adsWeeksTableBody').innerHTML = '';
+      document.getElementById('adsWeeksMobileCards').innerHTML = '';
+      document.getElementById('cpaTableBody').innerHTML = '';
+      document.getElementById('cpaMobileCards').innerHTML = '';
+    }
+
+    async function unlockVault(pass, silent = false) {
+      const btn = document.getElementById('vaultSubmitBtn');
+      const err = document.getElementById('vaultErrMsg');
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang giải mã...';
+      try {
+        const data = await decryptPrivateAds(pass);
+        privateAdsData = data;
+        try { sessionStorage.setItem(VAULT_SESS_KEY, pass); } catch(e) {}
+        document.getElementById('adsVaultLocked').style.display = 'none';
+        document.getElementById('adsVaultUnlocked').style.display = 'block';
+        renderPrivateAdsDashboard(data);
+        if (!silent) showToast('🔓 Đã mở khóa Tab Ads nội bộ!');
+      } catch(e) {
+        try { sessionStorage.removeItem(VAULT_SESS_KEY); } catch(_) {}
+        if (!silent) err.textContent = '❌ Sai mật khẩu! Vui lòng kiểm tra lại.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔓 Mở Khóa Tab Ads';
+      }
+    }
+
+    document.getElementById('vaultUnlockForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pass = document.getElementById('vaultPassInput').value.trim();
+      if (!pass) return;
+      unlockVault(pass, false);
+    });
+    document.getElementById('vaultEyeBtn').addEventListener('click', () => {
+      const inp = document.getElementById('vaultPassInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('lockVaultBtn').addEventListener('click', () => {
+      lockVault();
+      showToast('🔒 Đã khóa lại Tab Ads!');
+    });
+
+    // Auto-unlock if already unlocked in this browser tab session
+    try {
+      const savedPass = sessionStorage.getItem(VAULT_SESS_KEY);
+      if (savedPass) unlockVault(savedPass, true);
+    } catch(e) {}
   </script>
 </body>
 </html>

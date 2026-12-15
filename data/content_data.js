@@ -1,0 +1,134 @@
+window.HERBAFOOD_CONTENT = {
+  updatedAt: "15/12/2026",
+  period: "15/12/2026 – 13/01/2027 (30 ngày vàng đón Tết Đinh Mùi)",
+  csrCompliance: {
+    verdict: "CÓ THỂ lồng ghép \"Hành trình xanh từ đất mẹ\" vào Content & Video theo nguyên tắc 80/20 (20% điểm cộng cuối bài), TUYỆT ĐỐI KHÔNG viết bài hay quay clip kiểu \"từ thiện / kêu gọi quyên góp\".",
+    docFacts: [
+      {
+        title: "Giấy chứng nhận 11148/2026/QTG (19/11/2026)",
+        desc: "Chỉ là Giấy chứng nhận Đăng ký Quyền tác giả cho Tác phẩm viết (CTCP ĐT TM XNK Thái Hưng) — KHÔNG phải giấy phép lập Quỹ từ thiện hay giấy phép vận động quyên góp của Nhà nước."
+      },
+      {
+        title: "Quy định nội bộ Đề án 48 trang (Slide 9 & 21)",
+        desc: "CẤM tự gọi là \"Quỹ\", CẤM biến hoạt động cộng đồng thành lời kêu gọi mua hàng và CẤM dùng hoàn cảnh khó khăn thúc đẩy doanh số. Khoản 10.000đ là doanh nghiệp tự trích từ nguồn công ty."
+      },
+      {
+        title: "Cảnh báo Logo Đối tác (Slide 26 & HOPE)",
+        desc: "Logo PVI, TikTok VN, SPX, Queen Power chỉ dùng khi có văn bản chấp thuận. Đặc biệt HOPE Foundation chưa xuất hiện trong phần chữ 48 trang — tuyệt đối chưa tự ý gắn lên bài đăng/video."
+      }
+    ],
+    forbidden: [
+      "Không dùng từ: \"Quỹ từ thiện\", \"quyên góp\", \"ủng hộ người nghèo\", \"được Bộ/Nhà nước cấp phép\".",
+      "Không đưa ảnh GCN có Quốc huy, ảnh hoàn cảnh khó khăn/bệnh tật lên bài đăng và video bán hàng.",
+      "Không tự ý ghép logo HOPE, PVI, SPX, TikTok VN vào ảnh/video khi chưa có văn bản cho phép từ hãng.",
+      "Không dùng từ thiện làm Hook 3 giây đầu để ép khách mua hàng."
+    ],
+    allowed: [
+      "Tập trung 80% vào sản phẩm & ưu đãi: Túi lọc 4,5g gấp 3 lần, Xách Quà Tết VIP 285k–475k, tặng cây Đông Dương Sâm sống.",
+      "20% cuối bài nói đúng bản chất: \"Mỗi sản phẩm giao thành công, doanh nghiệp tự trích 10.000đ từ nguồn công ty đồng hành cùng chương trình cộng đồng Hành trình xanh từ đất mẹ\".",
+      "Đẩy mạnh nhất ở: Xách Quà Tết Biếu Tặng / Quà Doanh Nghiệp, Tuyển Đại Lý Sỉ – Lẻ, bài Organic nuôi Page & Thiệp đặt trong hộp quà.",
+      "Giấy bản quyền 11148/2026/QTG chỉ lưu tư liệu nội bộ khi khách/đại lý hỏi và nói đúng là \"bản quyền đề án\"."
+    ],
+    cleanSnippets: [
+      {
+        id: "csr_tet",
+        label: "Mẫu chèn cuối bài Xách Quà Tết VIP / Doanh Nghiệp",
+        text: "Không chỉ là món quà sức khỏe chuẩn thảo mộc 4,5g/túi lọc, mỗi sản phẩm HerbaFood giao thành công còn được doanh nghiệp tự trích 10.000đ từ nguồn công ty đồng hành cùng chương trình cộng đồng Hành trình xanh từ đất mẹ (đối soát minh bạch theo kỳ) — lan tỏa vùng trồng dược liệu bền vững và giá trị sống lành. Quà biếu sang trọng, tinh tế và trọn vẹn ý nghĩa đầu xuân."
+      },
+      {
+        id: "csr_retail",
+        label: "Mẫu chèn cuối bài Bán Lẻ & Tuyển Đại Lý",
+        text: "Sản phẩm thuộc hệ sinh thái HerbaFood – An Thái Hưng, gắn liền định hướng phát triển vùng dược liệu bền vững Hành trình xanh từ đất mẹ (doanh nghiệp tự trích 10.000đ/sản phẩm đủ điều kiện vào hoạt động cộng đồng, đối soát minh bạch theo kỳ)."
+      }
+    ]
+  },
+
+  policyWords: [
+    { bad: "Chữa/điều trị bệnh gan, men gan cao, gan nhiễm mỡ, mỡ máu", good: "Thanh nhiệt, mát lành, nhẹ người, thư thái sau bữa tiệc" },
+    { bad: "Giảm cân, đốt mỡ, tan mỡ bụng", good: "Giữ dáng thanh mảnh, nhẹ nhàng vóc dáng, thanh lọc mỗi ngày" },
+    { bad: "Trị tiểu đường, hạ đường huyết, ổn định huyết áp", good: "Vị ngọt dịu tự nhiên từ cỏ ngọt, phù hợp người kiểm soát đường / lớn tuổi" },
+    { bad: "Giải rượu, uống nhiều bia rượu", good: "Dành cho người hay tiếp khách, tiệc tất niên, thức khuya, ăn đồ cay nóng" },
+    { bad: "Quỹ từ thiện, quyên góp, giúp người nghèo, Bộ cấp phép", good: "Chương trình cộng đồng Hành trình xanh từ đất mẹ — doanh nghiệp tự trích 10.000đ/SP đủ điều kiện" },
+    { bad: "Kiếm tiền triệu dễ dàng, làm giàu không khó", good: "Kinh doanh trà thảo mộc chính ngạch, giá niêm yết minh bạch, chính sách rõ ràng" }
+  ],
+
+  contentRoutine: [
+    { time: "08h00 – 09h00", task: "Đăng Bài Sáng (08h00), trả lời 100% bình luận qua đêm, lên 2–3 Story hậu trường pha trà / đóng cây." },
+    { time: "09h30 – 12h00", task: "Quay nhanh 1 clip Reels ngắn (15–35 giây) bằng điện thoại ánh sáng tự nhiên tại bàn pha trà hoặc khu đóng hàng." },
+    { time: "14h00 – 17h00", task: "Dựng clip, thiết kế album ngày mai; kiểm tra chéo caption theo chuẩn 80/20 & sạch Bảng Từ Cấm." },
+    { time: "19h30 – 21h30", task: "Đăng Bài Tối (20h00) hoặc lên Livestream (Thứ 5 & Chủ Nhật); trực inbox ≤ 2 phút chốt đơn theo kịch bản Upsell." }
+  ],
+
+  days30: [
+    // TUẦN 1 (15/12 - 21/12)
+    { d: 1, week: 1, date: "T3 · 15/12", am: "Test thị giác túi lọc 4,5g: Cân trực tiếp túi Cà Gai Leo Rau Má 4,5g vs trà thường 1,5g — pha bình 1,5L vàng óng.", pm: "Khai pháo Hook chủ lực (Trà lẻ): Mua 1 hộp 95k TẶNG 1 cây Đông Dương Sâm sống + Trải nghiệm trước, thanh toán sau.", fmt: "Reels 30s · Album 4 ảnh", tags: ["boost"], htx: "Không" },
+    { d: 2, week: 1, date: "T4 · 16/12", am: "Bí mật cây Đông Dương Sâm tặng kèm: 3 ngày tưới 1 lần, hái lá nấu canh/salad, trồng 2 năm có củ sâm quý.", pm: "Phủ đầu Tuyển Đại Lý #1: Phân phối Trà & Xách Quà Tết 2027 — giá niêm yết minh bạch, không đa cấp, chính sách theo bậc.", fmt: "Reels 35s · Album 5 ảnh", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 3, week: 1, date: "T5 · 17/12", am: "Câu chuyện thương hiệu xanh: Giới thiệu Hành trình xanh từ đất mẹ — từ vùng trồng thảo mộc tự nhiên đến lối sống khỏe chủ động.", pm: "🔴 LIVESTREAM #1 (20h00): Pha thử 2 vị trà trực tiếp, đập hộp Xách Quà Tết đầu tiên, quay cận khay cây Đông Dương Sâm giống.", fmt: "Ảnh Story · 🔴 Live 60p", tags: ["live", "htx"], htx: "HTX Organic + 20%" },
+    { d: 4, week: 1, date: "T6 · 18/12", am: "Insight tiệc cuối tuần (Cà Gai Leo Rau Má): Tối Thứ 6 tiệc tất niên — Sáng Thứ 7 đã có 1 bình Cà Gai Leo Rau Má thanh nhiệt, nhẹ người.", pm: "Khai pháo Quà Tết Doanh Nghiệp (B2B): Xách Quà Công đoàn từ 285k — sang trọng, có VAT, gửi bộ mẫu trải nghiệm trước.", fmt: "Reels 25s · Album B2B", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 5, week: 1, date: "T7 · 19/12", am: "Soi thành phần Trà Đông Dương Sâm: Xé túi lọc đổ ra đĩa trắng — Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh.", pm: "Khai pháo Xách Quà Tết Cá Nhân: Đập hộp Xách An Khang (285k) & Đại Cát (475k) — biếu bố mẹ sức khỏe + cây lộc đầu xuân.", fmt: "Carousel · Reels 35s", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 6, week: 1, date: "CN · 20/12", am: "Hậu trường bọc bầu cây Sâm đi tỉnh: Quay thực tế cách quấn bầu ẩm + ống giấy giữ cây tươi xanh, xóa lo gãy héo khi ship xa.", pm: "🔴 LIVESTREAM #2 (20h00) + Mini-game: Deal cuối tuần Freeship từ 1 xách 3 hộp (285k) + hướng dẫn thử 2 túi mẫu bên ngoài hộp.", fmt: "Reels 30s · 🔴 Live 60p", tags: ["live"], htx: "Không" },
+    { d: 7, week: 1, date: "T2 · 21/12", am: "Cơ chế \"Trải nghiệm trước – Thanh toán sau\" minh bạch: Video 20s dán 2 túi lọc thử ngoài hộp nguyên seal — ưng mới trả COD.", pm: "Tuyển Đại Lý #2 — Góc Sample Kit: Đăng ký nhận Bộ Mẫu Trải Nghiệm (Trà + Cây Sâm + Xách Quà) dùng thử trước khi nhập sỉ Tết.", fmt: "Reels 20s · Video kho", tags: ["boost", "htx"], htx: "HTX 20%" },
+
+    // TUẦN 2 (22/12 - 28/12)
+    { d: 8, week: 2, date: "T3 · 22/12", am: "Feedback thật đợt đơn đầu tiên: Chụp tin nhắn khách khen trà đậm 1 bình 1,5L & ảnh cây Đông Dương Sâm khách nhận tươi xanh.", pm: "Bài nhắc ưu đãi khách quan tâm #1: Nhắc khách từng nhắn tin/xem clip — Ưu đãi tặng cây Sâm + Freeship Xách 3 hộp (285k) vẫn giữ suất.", fmt: "Album FB · Video 25s", tags: ["feedback", "htx"], htx: "HTX 20%" },
+    { d: 9, week: 2, date: "T4 · 23/12", am: "So sánh chi phí thông minh: 3.000đ/ngày cho bình 1,5L thảo mộc chuẩn sạch vs 35.000đ/ly trà sữa nhiều đường.", pm: "Biến thể Video mới — Cà Gai Leo Rau Má: Cảnh dân văn phòng/hay tiếp khách thả 1 túi vào bình giữ nhiệt mang theo cả ngày.", fmt: "Infographic · Reels 30s", tags: ["boost"], htx: "Không" },
+    { d: 10, week: 2, date: "T5 · 24/12 (Noel)", am: "Không khí Giáng Sinh Xanh: Đêm Noel se lạnh ủ 1 ấm Trà Đông Dương Sâm thơm dịu quây quần bên gia đình, trao quà sức khỏe ấm áp.", pm: "🔴 LIVESTREAM #3 Đêm Noel (20h00): Ưu đãi đặt sớm Xách Quà Tết VIP (285k–475k) + tư vấn mix vị theo độ tuổi người nhận.", fmt: "Ảnh Noel · 🔴 Live 60p", tags: ["live", "htx"], htx: "HTX 20%" },
+    { d: 11, week: 2, date: "T6 · 25/12", am: "Góc ẩm thực cùng cây Đông Dương Sâm: Clip 25s hái vài ngọn lá cây Sâm đất nấu bát canh tôm/thịt bằm mát lành (cực dễ viral).", pm: "Quà Tết Doanh Nghiệp đợt 2: Còn 6 tuần tới Tết — Set Công đoàn 285k–475k, xuất VAT, in thiệp đồng hành Hành trình xanh.", fmt: "Reels nấu ăn · Album B2B", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 12, week: 2, date: "T7 · 26/12", am: "Giới thiệu Set VIP Biếu Bố Mẹ (445k): 3 hộp Trà thảo mộc + 1 Gối Thảo Mộc 800g — combo hoàn hảo cho ông bà ngủ ngon, nhẹ người.", pm: "Tuyển Đại Lý #3 — Mẹ Bỉm/Chủ Spa/Tạp Hóa: Mặt hàng 95k ai cũng uống, xách 285k ai cũng biếu — hỗ trợ sẵn kho video bán hàng.", fmt: "Reels 35s · Reels Tuyển sỉ", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 13, week: 2, date: "CN · 27/12", am: "Thiệp \"Hành trình xanh từ đất mẹ\" trong hộp quà: Quay cận tờ thiệp giải thích doanh nghiệp tự trích 10k/SP đủ điều kiện (không ép mua).", pm: "🔴 LIVESTREAM #4 (20h00): Tổng kết đơn đi cuối tuần, khoe hàng loạt đại lý nhập hàng đợt 1 + mở kèo Freeship Set 3–5 hộp.", fmt: "Video thiệp · 🔴 Live 60p", tags: ["live", "htx"], htx: "HTX Organic + 20%" },
+    { d: 14, week: 2, date: "T2 · 28/12", am: "Chứng thực đóng hàng đi các tỉnh: Timelapse 20s xếp hàng chục thùng Xách Quà Tết + khay cây Đông Dương Sâm lên xe giao vận.", pm: "Biến thể Video mới — Trà Đông Dương Sâm: Người hay thức khuya, mệt mỏi — thử 1 ấm Đông Dương Sâm ngọt thanh, nhận quà cây Sâm trồng ban công.", fmt: "Timelapse · Reels 35s", tags: ["boost", "feedback"], htx: "Không" },
+
+    // TUẦN 3 (29/12 - 04/01)
+    { d: 15, week: 3, date: "T3 · 29/12", am: "Checklist 3 tiêu chí chọn Quà Tết 2027 tinh tế: (1) Người nhận dùng thật, (2) Hình thức sang trọng, (3) Mang thông điệp sống xanh.", pm: "Đẩy mạnh Xách Quà Tết VIP #2: Video so sánh trực diện giỏ bánh kẹo công nghiệp vs Xách Thảo Mộc 285k–475k + Cây Lộc Sâm.", fmt: "Carousel · Reels so sánh", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 16, week: 3, date: "T4 · 30/12", am: "Mùa tất niên cao điểm (Cà Gai Leo Rau Má): Lịch tiệc cuối năm dày đặc? Thủ sẵn 1 hộp ở văn phòng — 1 túi 4,5g pha cả bình mát lành.", pm: "Feedback thực tế khách mua làm quà biếu: Video khách mở Xách Quà Tết khen túi đẹp, hộp chắc, biếu sếp & bố mẹ cực ưng.", fmt: "Reels 25s · Video FB", tags: ["boost", "feedback", "htx"], htx: "HTX 20%" },
+    { d: 17, week: 3, date: "T5 · 31/12 (Giao thừa DL)", am: "Tạm biệt 2026 — Chọn thói quen xanh cho 2027: Bài viết cảm hứng chăm sóc sức khỏe chủ động & gieo 1 chậu cây Sâm đón năm mới.", pm: "🔴 LIVESTREAM #5 Chào Năm Mới 2027 (20h00): Tặng bình thủy tinh pha trà cho Set Đại Cát (475k) + bốc thăm quà tặng trên Live.", fmt: "Ảnh đẹp · 🔴 Live 60p", tags: ["live", "htx"], htx: "HTX Organic + 20%" },
+    { d: 18, week: 3, date: "T6 · 01/01 (Tết DL)", am: "Chúc Mừng Năm Mới 2027 + Sóng sau tiệc: Mùng 1 Tết Dương bắt đầu nhẹ nhàng với 1 bình Trà Cà Gai Leo Rau Má thanh lọc sau đêm tiệc.", pm: "Khởi động tháng sắm Tết Âm (Còn 36 ngày tới Tết Đinh Mùi): Trọn bộ 4 mẫu Xách Quà VIP (285k·380k·445k·475k) nhận đặt lịch giao.", fmt: "Thiệp chúc · Album 6 ảnh", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 19, week: 3, date: "T7 · 02/01", am: "Góc hỏi đáp (FAQ) phá rào cản: (1) Cây gửi xa có héo không? (2) Không tiện trồng đổi quà gì? (3) Thử trà trước ra sao? (4) Có đường không?", pm: "Tuyển Đại Lý #4 — Sóng Tháng Chạp: 30 ngày vàng doanh số lớn nhất năm — nhập sỉ Xách Quà 285k–475k quay vòng nhanh.", fmt: "Carousel FAQ · Reels 35s", tags: ["boost", "feedback", "htx"], htx: "HTX 20%" },
+    { d: 20, week: 3, date: "CN · 03/01", am: "Khoe ảnh cây Đông Dương Sâm khách trồng sau 2 tuần: Mời khách cũ comment ảnh chậu cây ra lá non (kéo mạnh tương tác tự nhiên Page).", pm: "🔴 LIVESTREAM #6 (20h00): Tư vấn chọn Set Quà Tết theo từng tầm giá (<300k / <400k / <500k) + chốt đơn trực tiếp tại kho.", fmt: "Bài cộng đồng · 🔴 Live", tags: ["live", "htx"], htx: "HTX Organic" },
+    { d: 21, week: 3, date: "T2 · 04/01", am: "Cận cảnh đơn Quà Tết Doanh nghiệp xuất kho: Quay cảnh xếp 50–100 xách quà chuẩn bị giao công ty — tạo hiệu ứng đám đông mạnh.", pm: "Bài chốt Biếu Sếp & Đối tác: Bộ ảnh cao cấp Set Đại Cát 5 hộp (475k) + Bình thủy tinh + Thiệp Hành trình xanh tinh tế.", fmt: "Reels 25s · Album Luxury", tags: ["boost", "feedback", "htx"], htx: "HTX 20%" },
+
+    // TUẦN 4 (05/01 - 13/01)
+    { d: 22, week: 4, date: "T3 · 05/01", am: "3 cách pha Trà Herbafood ngon nhất mùa đông: Pha nóng ấm cổ họng, ủ bình giữ nhiệt đi làm, pha ấm lớn đãi khách tới chơi nhà.", pm: "Đỉnh sóng Quà Tết VIP #3: Còn đúng 1 tháng tới Tết Đinh Mùi — đặt sớm giữ mẫu túi đẹp & nhận trọn Cây Lộc Đông Dương Sâm.", fmt: "Reels 30s · Reels 35s", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 23, week: 4, date: "T4 · 06/01", am: "Biếu Tết Bố Mẹ nội ngoại: Video cảm xúc — Tết này biếu ông bà Xách Trà Đông Dương Sâm + Gối Thảo Mộc 800g (445k) thay lời chúc bình an.", pm: "Chốt đơn Quà Doanh Nghiệp đợt cuối: Thông báo mốc nhận đơn in thiệp/VAT (từ 20 xách) để kịp trả hàng trước Ông Công Ông Táo.", fmt: "Video 35s · Ảnh B2B", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 24, week: 4, date: "T5 · 07/01", am: "Câu chuyện nguồn gốc thảo mộc sạch: Chia sẻ quy trình chọn nguyên liệu & triết lý \"Từ đất lành đến giá trị lành\" của Hành trình xanh.", pm: "🔴 LIVESTREAM #7 Đỉnh sóng Quà Tết (20h00): Đập hộp trọn 4 combo Xách Quà + test hương gối thảo mộc + Freeship từ 1 xách 3 hộp.", fmt: "Album vùng trồng · 🔴 Live", tags: ["live", "htx"], htx: "HTX Organic + 20%" },
+    { d: 25, week: 4, date: "T6 · 08/01", am: "Kéo tái mua khách Tháng 12 (Cà Gai Leo Rau Má): Uống gần hết hộp đầu? Đặt ngay Combo 3 hộp (285k) dùng xuyên Tết & đãi khách — Freeship!", pm: "Tuyển Đại Lý #5 — Gom hàng cận Tết đợt cuối: Còn 3 tuần bán Tết — hỗ trợ giao hỏa tốc cho Đại lý/CTV bổ sung kho Xách Quà.", fmt: "Ảnh + Zalo · Reels kho", tags: ["boost", "feedback"], htx: "Không" },
+    { d: 26, week: 4, date: "T7 · 09/01", am: "Tổng hợp 10 Feedback xuất sắc nhất tháng: Clip nhanh 30s (khách cầm xách quà, cây Sâm lên lá, tin nhắn khen vị trà đậm gấp 3).", pm: "Bài đánh cảm giác khan hiếm: Số lượng Túi Quà VIP đợt 1 & cây Sâm tuyển đẹp đang vơi dần — giữ đơn tránh kẹt ship cận Tết.", fmt: "Reels 30s · Ảnh tại kho", tags: ["feedback", "htx"], htx: "HTX 20%" },
+    { d: 27, week: 4, date: "CN · 10/01", am: "Bàn trà tiếp khách Tết không ngán ngọt: Thay nước ngọt có ga bằng bình Trà Đông Dương Sâm & Cà Gai Leo Rau Má thanh lịch, nhẹ bụng.", pm: "🔴 LIVESTREAM #8 Cuối tuần vàng (20h00): Chốt đơn Quà Tết cá nhân + đẩy mạnh Set Thịnh Vượng (380k) & Đại Cát (475k).", fmt: "Ảnh bàn trà · 🔴 Live", tags: ["live", "htx"], htx: "HTX 20%" },
+    { d: 28, week: 4, date: "T2 · 11/01", am: "Góc chuyên sâu Cà Gai Leo Rau Má cho phái mạnh: Cứ 3 buổi tất niên/tuần, giữ 1 hộp trên bàn làm việc — 1 túi 4,5g nhẹ người cả ngày.", pm: "Xách Quà Tết VIP #4 — Biếu Sếp/Thầy Cô/Đối Tác: Bộ ảnh cao cấp Set Đại Cát (475k) + Bình thủy tinh + Thiệp Hành trình xanh.", fmt: "Reels 25s · Album 5 ảnh", tags: ["boost", "htx"], htx: "HTX 20%" },
+    { d: 29, week: 4, date: "T3 · 12/01", am: "Thông báo lịch giao vận khu vực xa: Đăng rõ lịch chốt đơn đi tỉnh để đảm bảo Cây Đông Dương Sâm & Xách Quà tới tay đẹp trước Tết.", pm: "Bài nhắc khách ấm cuối Tháng 1: Cảm ơn các gia đình đã đồng hành — Freeship + Tặng Cây Sâm + Thử trước vẫn mở cho đơn tuần này!", fmt: "Ảnh lịch ship · Reels 30s", tags: ["feedback", "htx"], htx: "HTX 20%" },
+    { d: 30, week: 4, date: "T4 · 13/01", am: "Tổng kết 30 ngày khởi động — Cảm ơn Khách hàng & Đại lý: Khoe bộ ảnh cây Đông Dương Sâm xanh tốt khách gửi về.", pm: "Mở màn Tháng 2 (20 ngày hỏa tốc cận Tết): Bài ghim đầu Page \"BẢNG GIÁ CHÍNH THỨC XÁCH QUÀ TẾT 2027 & LỊCH GIAO HỎA TỐC\".", fmt: "Album cảm ơn · Bài ghim", tags: ["boost", "htx"], htx: "HTX Organic + 20%" }
+  ],
+
+  reelsScripts: [
+    {
+      id: "r1",
+      title: "🎬 Kịch bản #1 · Cân túi lọc 4,5g (Trà Cà Gai Leo Rau Má)",
+      tag: "Dễ Win nhất · 35 giây",
+      body: "• 0–3s (Hook thị giác): Đặt túi trà thường lên cân hiện 1.5g, gạt sang bên, đặt túi Herbafood lên cân hiện 4.5g! Chữ to: \"TÚI LỌC GẤP 3 LẦN — 95K CÒN TẶNG THÊM CÂY SÂM?!\"\n• 4–16s: Xé túi đổ thảo mộc thật ra đĩa trắng, thả 1 túi vào bình thủy tinh 1 lít nước nóng, màu trà vàng óng tỏa hương.\n• 17–28s: Đưa chậu cây Đông Dương Sâm tươi vào khung hình: \"Mua 1 hộp Cà Gai Leo Rau Má 95k — Tặng ngay 1 cây giống Đông Dương Sâm tươi. Nhà em dán sẵn 2 túi thử ngoài hộp — kiểm tra & pha thử ưng mới thanh toán!\"\n• 29–35s (CTA): \"Nhắn ngay cho Page để giữ suất cây giống tươi đợt này nhé!\""
+    },
+    {
+      id: "r2",
+      title: "🎬 Kịch bản #2 · Cây Sâm Đất ăn lá lẫn củ (Trà Đông Dương Sâm)",
+      tag: "Viral & Tò mò · 32 giây",
+      body: "• 0–3s (Hook): Ngắt 1 ngọn lá xanh mướt từ chậu cây đặt cạnh hộp Trà Đông Dương Sâm: \"Mua hộp trà 95k mà được tặng hẳn cây Sâm Đất trồng ban công, hái lá nấu canh quanh năm!\"\n• 4–20s: Quay cận hộp Trà Đông Dương Sâm (Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh), rót tách trà bốc khói, uống 1 ngụm miêu tả vị thanh dịu, ngọt hậu tự nhiên từ cỏ ngọt.\n• 21–32s (Chèn HTX 20% sạch): \"Mỗi sản phẩm giao thành công còn được doanh nghiệp tự trích 10.000đ đồng hành cùng chương trình cộng đồng Hành trình xanh từ đất mẹ. Trải nghiệm trước – ưng mới thanh toán!\""
+    },
+    {
+      id: "r3",
+      title: "🎬 Kịch bản #3 · Đập hộp Xách Quà Tết VIP (285k–475k)",
+      tag: "Chủ lực Quà Tết · 30 giây",
+      body: "• 0–3s (Hook so sánh): Đẩy nhẹ giỏ bánh kẹo công nghiệp ra ngoài, đặt Xách Quà Tết Herbafood + Chậu cây Sâm lộc xanh vào giữa bàn: \"Tết 2027 đừng tặng đường & phẩm màu nữa — Tặng Xách Quà Thảo Mộc VIP chỉ từ 285k!\"\n• 4–20s: Mở từng hộp Cà Gai Leo Rau Má + Đông Dương Sâm + Gối thảo mộc (Set VIP 445k), giơ nhẹ tấm Thiệp Hành trình xanh từ đất mẹ: \"Mỗi hộp bán thành công, doanh nghiệp tự trích 10.000đ vào chương trình cộng đồng xanh — món quà biếu vừa khỏe, vừa sang, vừa trọn ý nghĩa đầu xuân.\"\n• 21–30s (CTA): \"Freeship từ 1 xách 3 hộp – Tặng kèm Cây Lộc Đông Dương Sâm – Có xuất VAT cho đơn doanh nghiệp. Inbox nhận báo giá ngay!\""
+    },
+    {
+      id: "r4",
+      title: "🎬 Kịch bản #4 · Đóng hàng & Tuyển Đại Lý Sỉ/Lẻ Toàn Quốc",
+      tag: "Tuyển Sỉ / CTV · 32 giây",
+      body: "• 0–3s (Hook chứng thực): Quay cảnh kho thùng hàng Herbafood + bàn xếp Xách Quà Tết & khay cây Đông Dương Sâm đang đóng đi tỉnh: \"Hàng Tết 95k/hộp – Xách quà 285k dễ ra đơn nhất mùa cuối năm, chính sách minh bạch – Nói không với đa cấp!\"\n• 4–22s: Hiện 4 dòng quyền lợi trên màn hình:\n  (1) Giá niêm yết công khai, chống phá giá.\n  (2) Chiết khấu theo bậc rõ ràng + Thưởng doanh số.\n  (3) Gắn chương trình cộng đồng Hành trình xanh từ đất mẹ tạo khác biệt khi bán Quà Tết.\n  (4) Hỗ trợ Bộ Mẫu Trải Nghiệm trước khi nhập sỉ!\n• 23–32s (CTA): \"Anh/chị chủ shop, mẹ bỉm hay CTV muốn đón sóng hàng Tết, nhắn ngay ĐẠI LÝ để nhận bảng chính sách chi tiết!\""
+    }
+  ],
+
+  messengerScript: {
+    step1: "Dạ em chào anh/chị [Tên]! Đúng rồi ạ, ưu đãi cuối năm nhà Herbafood: Mua 1 hộp Trà Cà Gai Leo Rau Má hoặc Đông Dương Sâm (95.000đ – 30 túi lọc đậm 4,5g) được TẶNG NGAY 1 cây giống Đông Dương Sâm tươi và có sẵn túi dùng thử ngoài hộp để trải nghiệm trước khi thanh toán ạ! Anh/chị đang tìm mua cho cả nhà uống hàng ngày hay làm Xách Quà biếu Tết ạ?",
+    step2: "Dạ em gửi anh/chị 3 gói khách chọn nhiều nhất hôm nay ạ:\n1️⃣ Gói trải nghiệm 1 hộp (95k): Tặng 1 cây Đông Dương Sâm (phí ship bảo quản cây 30k).\n2️⃣ 🔥 Xách Quà Tết AN KHANG – 3 hộp (285k — bán chạy nhất): Mix thoải mái 2 vị → MIỄN PHÍ SHIP + Tặng Túi Xách Quà Tết VIP + Tặng Cây Đông Dương Sâm + 2 túi dùng thử bên ngoài.\n3️⃣ 🎁 Xách Quà VIP ĐẠI CÁT – 5 hộp (475k): MIỄN PHÍ SHIP + Hộp/Túi VIP + Cây Sâm + Tặng thêm Bình pha trà thủy tinh 1 lít.\nNgoài ra, với mỗi sản phẩm giao thành công, doanh nghiệp cũng tự trích 10.000đ từ nguồn công ty đồng hành cùng chương trình cộng đồng Hành trình xanh từ đất mẹ (có thiệp đi kèm trong xách quà biếu rất tinh tế ạ). Anh/chị lấy Xách 3 hộp (285k) để được miễn ship hay trải nghiệm trước 2 hộp (mix cả 2 vị) ạ?",
+    step3: "Dạ nhà em dán sẵn 2 túi lọc dùng thử bên ngoài hộp nguyên tem. Shipper giao tới, anh/chị cứ mở thùng xem cây Sâm tươi, xem hộp nguyên seal, pha thử túi mẫu thơm ngon đúng vị thảo mộc rồi mới thanh toán tiền cho shipper; không ưng gửi lại ngay không mất 1 đồng phí nào ạ!"
+  }
+};
