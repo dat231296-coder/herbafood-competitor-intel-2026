@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#093527" />
+  <title>HerbaFood · Hợp Tác Phân Phối Đại Lý &amp; NPP Toàn Quốc 2027</title>
+  <meta name="description" content="Tuyển đối tác phân phối Trà Thảo Mộc & Xách Quà Tết HerbaFood toàn quốc — Giá niêm yết 95k minh bạch, nói không với đa cấp & phá giá, hỗ trợ Bộ Mẫu Trải Nghiệm trước khi nhập." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #093527;
+      --primary-2: #166c4f;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #55626a;
+      --border: #dce6df;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(9, 53, 39, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6;
+      overflow-x: hidden; padding-bottom: 78px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(9, 53, 39, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(245, 158, 11, 0.55); color: #fff;
+    }
+    .topbar-in {
+      max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { height: 34px; width: auto; background: #fff; padding: 3px 6px; border-radius: 8px; }
+    .brand-txt strong { display: block; font-size: 14px; font-weight: 800; }
+    .brand-txt span { font-size: 11px; color: #fcd34d; }
+    .top-cta {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1204;
+      text-decoration: none; padding: 8px 15px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    }
+
+    .hero {
+      background: linear-gradient(150deg, #093527 0%, #104e39 60%, #1a2d24 100%);
+      color: #fff; padding: 34px 16px 42px;
+    }
+    .hero-in {
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.12fr 1fr; gap: 28px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(252, 211, 77, 0.5);
+      color: #fde68a; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .hero h1 span { color: #fcd34d; }
+    .hero-sub { font-size: 14.5px; color: #d8f3e7; margin-bottom: 16px; }
+    .hero-checks { display: grid; gap: 8px; margin-bottom: 22px; font-size: 13.5px; }
+    .hero-checks div { display: flex; align-items: flex-start; gap: 8px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1204;
+      padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 800;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.35);
+      padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .hero-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-gallery img {
+      width: 100%; height: 185px; object-fit: cover; border-radius: 14px;
+      border: 2px solid rgba(252, 211, 77, 0.45); box-shadow: 0 12px 26px rgba(0,0,0,0.3);
+    }
+    .hero-gallery img.wide { grid-column: span 2; height: 210px; }
+
+    .sec { max-width: 1120px; margin: 0 auto; padding: 36px 16px; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 24px; }
+    .sec-tag {
+      display: inline-block; background: #e3f2ea; color: var(--primary);
+      padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.3; margin-bottom: 6px; }
+    .sec-head p { font-size: 13.5px; color: var(--muted); }
+
+    /* 4 Partner Models */
+    .model-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .model-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .model-card:hover { transform: translateY(-3px); border-color: var(--primary-2); }
+    .model-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .model-ico { font-size: 28px; line-height: 1; }
+    .model-pill {
+      background: var(--gold-soft); color: #92400e; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .model-card h3 { font-size: 16.5px; font-weight: 800; color: var(--primary); }
+    .model-card ul { padding-left: 18px; font-size: 13px; color: #374151; display: grid; gap: 6px; flex: 1; }
+    .model-btn {
+      width: 100%; padding: 11px; border-radius: 10px; border: none; cursor: pointer;
+      background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 800; font-family: inherit;
+    }
+
+    /* 6 Pillars */
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pillar-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .pillar-card .p-ico { font-size: 24px; margin-bottom: 8px; }
+    .pillar-card h3 { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .pillar-card p { font-size: 13px; color: var(--muted); }
+
+    /* 3 Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step-box {
+      background: linear-gradient(180deg, #fff 0%, #f1f7f4 100%);
+      border: 1.5px solid #cde0d5; border-radius: 14px; padding: 18px; text-align: center;
+    }
+    .step-num {
+      width: 38px; height: 38px; margin: 0 auto 10px; border-radius: 50%;
+      background: var(--primary); color: #fcd34d; display: grid; place-items: center;
+      font-weight: 800; font-size: 16px;
+    }
+    .step-box h4 { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .step-box p { font-size: 13px; color: var(--muted); }
+
+    /* CSR clean box */
+    .csr-strip {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid var(--primary);
+      border-radius: 14px; padding: 18px 20px; margin-top: 22px;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .csr-strip h4 { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .csr-strip p { font-size: 13px; color: #1f2937; }
+
+    /* Registration Form */
+    .form-wrap {
+      background: #fff; border: 2px solid var(--primary); border-radius: 20px;
+      padding: 26px 22px; box-shadow: 0 16px 40px rgba(9, 53, 39, 0.12);
+      max-width: 680px; margin: 0 auto;
+    }
+    .form-grid { display: grid; gap: 12px; margin-top: 16px; }
+    .f-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .f-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .f-input, .f-select, .f-textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 16px; font-family: inherit; outline: none; background: #fafdfb;
+    }
+    .f-input:focus, .f-select:focus, .f-textarea:focus {
+      border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(9, 53, 39, 0.12);
+    }
+    .submit-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #093527, #166c4f); color: #fff;
+      font-size: 15px; font-weight: 800; font-family: inherit;
+      box-shadow: 0 6px 20px rgba(9, 53, 39, 0.28);
+    }
+    .success-box {
+      display: none; background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 14px;
+      padding: 18px; margin-top: 14px; text-align: center;
+    }
+    .success-summary {
+      text-align: left; background: #fff; border: 1px solid #dcfce7; border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; margin: 10px 0; white-space: pre-wrap;
+    }
+
+    footer {
+      text-align: center; padding: 24px 16px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border); background: #fff;
+    }
+
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    }
+    .mb-zalo {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: #e8f5ee; color: var(--primary); border: 1.5px solid var(--primary);
+      border-radius: 10px; padding: 11px; font-size: 13px; font-weight: 800; text-decoration: none;
+    }
+    .mb-order {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      background: linear-gradient(135deg, #093527, #166c4f); color: #fff;
+      border-radius: 10px; padding: 11px; font-size: 13.5px; font-weight: 800; text-decoration: none;
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 22px 14px 28px; }
+      .hero-in, .model-grid, .pillar-grid, .steps-grid, .f-row-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22.5px; }
+      .hero-gallery img { height: 145px; }
+      .hero-gallery img.wide { height: 165px; }
+      .sec { padding: 26px 14px; }
+      .sec-head h2 { font-size: 20px; }
+      .form-wrap { padding: 20px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top">
+        <img src="./media/products/logo_herbafood.png" alt="HerbaFood" />
+        <div class="brand-txt">
+          <strong>HERBAFOOD · ĐỐI TÁC PHÂN PHỐI</strong>
+          <span>Tuyển Đại Lý, Shop, Spa &amp; NPP Toàn Quốc</span>
+        </div>
+      </a>
+      <a class="top-cta" href="#dang-ky">🤝 Nhận Chính Sách Sỉ</a>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="hero-badge">🤝 HỢP TÁC PHÂN PHỐI CHÍNH NGẠCH · SÓNG QUÀ TẾT 2027</div>
+        <h1>Phân Phối Trà Thảo Mộc &amp; Xách Quà Tết HerbaFood — <span>Minh Bạch, Không Đa Cấp, Chiết Khấu Theo Bậc Sâu!</span></h1>
+        <p class="hero-sub">Hệ sinh thái 12 sản phẩm thảo mộc Việt giá niêm yết <strong>95.000đ – 160.000đ</strong> cực dễ tiếp cận, Xách Quà Tết <strong>285k – 475k</strong> dễ chốt đơn lớn — Hỗ trợ <strong>Bộ Sample Kit dùng thử trước khi nhập sỉ</strong>.</p>
+        <div class="hero-checks">
+          <div>✅ <span><strong>Khác biệt tuyệt đối:</strong> Túi lọc 4,5g đậm gấp 3 lần + chương trình tặng cây Đông Dương Sâm sống.</span></div>
+          <div>✅ <span><strong>Bảo vệ giá nghiêm ngặt:</strong> Bán đúng giá niêm yết công khai, xuất hóa đơn VAT đầy đủ.</span></div>
+          <div>✅ <span><strong>Đòn bẩy kênh Spa &amp; Đông y:</strong> Thảo mộc ngâm chân 95k &amp; Gối thảo mộc 160k siêu cạnh tranh.</span></div>
+          <div>✅ <span><strong>Trợ lực bán hàng thực chiến:</strong> Cấp sẵn kho ảnh, 30 ngày Content &amp; kịch bản video Reels bán hàng.</span></div>
+        </div>
+        <div class="hero-btns">
+          <a class="btn-gold" href="#dang-ky">📋 Nhận Bảng Chiết Khấu &amp; Sample Kit</a>
+          <a class="btn-outline" href="#mo-hinh">Xem 4 Mô Hình Hợp Tác</a>
+        </div>
+      </div>
+
+      <div class="hero-gallery">
+        <img class="wide" src="./media/products/thao_moc_ngam_chan.jpg" alt="Thảo Mộc Ngâm Chân HerbaFood cho kênh Spa" />
+        <img src="./media/products/tra_ca_gai_leo_rau_ma.jpg" alt="Trà Cà Gai Leo Rau Má 4,5g" />
+        <img src="./media/products/cay_sam_dat_1.jpg" alt="Cây giống Đông Dương Sâm HerbaFood" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 MODELS -->
+  <section id="mo-hinh" class="sec">
+    <div class="sec-head">
+      <div class="sec-tag">04 Mô Hình Hợp Tác Linh Hoạt</div>
+      <h2>Chọn Đúng Mô Hình Phù Hợp Với Kênh Bán Của Anh/Chị</h2>
+      <p>Không ép ôm hàng vượt năng lực — bắt đầu gọn nhẹ, kiểm chứng phản hồi khách rồi nâng bậc hưởng chiết khấu sâu.</p>
+    </div>
+
+    <div class="model-grid">
+      <div class="model-card">
+        <div class="model-top">
+          <span class="model-ico">🛍️</span>
+          <span class="model-pill">Dễ Ra Đơn Mùa Tết</span>
+        </div>
+        <h3>1. Shop Thực Phẩm Sạch · Nông Sản · Shop Quà Tết</h3>
+        <ul>
+          <li>Đẩy mạnh <strong>Xách Quà Tết VIP (285k – 380k – 475k)</strong> kèm Cây Lộc Đông Dương Sâm không đụng hàng.</li>
+          <li>Hỗ trợ gửi <strong>Bộ Mẫu Trải Nghiệm</strong> duyệt chất lượng &amp; hình thức trước khi đặt sỉ.</li>
+          <li>Cung cấp sẵn ảnh chụp studio, video đập hộp và tư liệu truyền thông sạch.</li>
+        </ul>
+        <button class="model-btn" onclick="selectModel('Shop Thực phẩm sạch / Nông sản / Shop Quà Tết')">Đăng Ký Kênh Shop / Quà Tết</button>
+      </div>
+
+      <div class="model-card">
+        <div class="model-top">
+          <span class="model-ico">💆‍♀️</span>
+          <span class="model-pill">Lợi Thế Giá Top Thị Trường</span>
+        </div>
+        <h3>2. Spa Dưỡng Sinh · Tiệm Gội Đầu · Nhà Thuốc Đông Y</h3>
+        <ul>
+          <li>Mở cửa cực dễ bằng <strong>Thảo mộc Ngâm chân Relax Foot (95k)</strong> &amp; <strong>Gối Thảo Mộc 800g (160k)</strong>.</li>
+          <li>Kết hợp mời khách uống Trà Cà Gai Leo Rau Má / Đông Dương Sâm ngay tại quầy → bán mang về tự nhiên.</li>
+          <li>Gói nhập khởi điểm gọn nhẹ để kiểm chứng ngay sức mua tại tiệm.</li>
+        </ul>
+        <button class="model-btn" onclick="selectModel('Spa Dưỡng sinh / Tiệm gội đầu / Nhà thuốc Đông y')">Đăng Ký Kênh Spa / Đông Y</button>
+      </div>
+
+      <div class="model-card">
+        <div class="model-top">
+          <span class="model-ico">📦</span>
+          <span class="model-pill">Gom Đơn Linh Hoạt</span>
+        </div>
+        <h3>3. Chủ Group Cư Dân · Mẹ Bỉm · KOC / Livestream</h3>
+        <ul>
+          <li>Sản phẩm <strong>95.000đ/hộp</strong> (30 túi 4,5g) ai cũng dễ thử, Xách 285k dễ gom đơn trong chung cư &amp; công sở.</li>
+          <li>Hỗ trợ mô hình gom đơn linh hoạt, không áp lực tồn kho lớn ban đầu.</li>
+          <li>Nhận trọn bộ 30 ngày Content Daily + kịch bản quay clip ngắn bán hàng ngay.</li>
+        </ul>
+        <button class="model-btn" onclick="selectModel('Cộng tác viên / Chủ group cư dân / KOC Livestream')">Đăng Ký CTV / Gom Đơn</button>
+      </div>
+
+      <div class="model-card">
+        <div class="model-top">
+          <span class="model-ico">🏢</span>
+          <span class="model-pill">Chiết Khấu Bậc Sâu + Thưởng</span>
+        </div>
+        <h3>4. Nhà Phân Phối (NPP) Cấp Tỉnh / Khu Vực</h3>
+        <ul>
+          <li>Hưởng khung chiết khấu phân phối cao nhất + <strong>Thưởng doanh số cộng dồn theo Tháng hoặc Quý</strong>.</li>
+          <li>Hỗ trợ xuất hóa đơn VAT, tài liệu bán B2B/Doanh nghiệp &amp; định hướng chuyển đơn lẻ khu vực.</li>
+          <li>Làm việc trực tiếp cùng quản lý kinh doanh để thống nhất chính sách hỗ trợ thị trường tỉnh.</li>
+        </ul>
+        <button class="model-btn" onclick="selectModel('Nhà Phân Phối (NPP) cấp Tỉnh / Khu vực (quy mô lớn)')">Đăng Ký Làm NPP Tỉnh</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 PILLARS -->
+  <section class="sec" style="padding-top:8px;">
+    <div class="sec-head">
+      <div class="sec-tag">6 Cam Kết Minh Bạch</div>
+      <h2>Vì Sao Đối Tác An Tâm Đồng Hành Lâu Dài Cùng HerbaFood?</h2>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="p-ico">🛡️</div>
+        <h3>Không Đa Cấp – Không Phá Giá</h3>
+        <p>Giá bán lẻ niêm yết công khai 95k/160k trên toàn hệ thống. Chế tài nghiêm minh chống phá giá để bảo vệ lợi nhuận bền vững của mọi đại lý.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="p-ico">⚖️</div>
+        <h3>Sản Phẩm Thật – Định Lượng 4,5g</h3>
+        <p>Túi lọc 4,5g gấp 3 lần trà phổ thông, 12 mã sản phẩm tiêu dùng hằng ngày (uống Tết, thanh lọc sau Tết, chăm sóc quanh năm) giúp tỷ lệ khách mua lại cao.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="p-ico">📄</div>
+        <h3>Pháp Lý &amp; Hóa Đơn VAT Đầy Đủ</h3>
+        <p>Sản xuất chính ngạch bởi hệ sinh thái HerbaFood – An Thái Hưng, đầy đủ hồ sơ tự công bố và hóa đơn VAT giúp đại lý tự tin chốt đơn Công đoàn, Doanh nghiệp.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="p-ico">🎁</div>
+        <h3>Tặng Kèm Cây Sâm Tạo Khác Biệt</h3>
+        <p>Trải nghiệm tặng kèm Cây Đông Dương Sâm sống độc nhất ngành trà giúp đại lý thoát khỏi cuộc chiến cạnh tranh giá rẻ với trà trôi nổi 40k–50k.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="p-ico">🎬</div>
+        <h3>Cấp Sẵn Kho Content &amp; Kịch Bản</h3>
+        <p>Hỗ trợ trọn bộ 30 ngày lịch bài đăng, kịch bản quay clip ngắn chuẩn chính sách Facebook và kịch bản tư vấn Upsell lên Xách Quà 285k–475k.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="p-ico">🌱</div>
+        <h3>Giá Trị Cộng Đồng Bền Vững</h3>
+        <p>Gắn liền chương trình cộng đồng <strong>Hành trình xanh từ đất mẹ</strong> (doanh nghiệp tự trích 10.000đ/SP đủ điều kiện từ nguồn công ty) — tạo thiện cảm mạnh khi bán Quà Tết.</p>
+      </div>
+    </div>
+
+    <div class="csr-strip">
+      <div style="font-size:26px;flex-shrink:0;">🌿</div>
+      <div>
+        <h4>Định Hướng "Hành Trình Xanh Từ Đất Mẹ" — Điểm Cộng Khi Chào Quà Tết &amp; Điểm Bán</h4>
+        <p>Đề án chương trình cộng đồng <strong>Hành trình xanh từ đất mẹ</strong> (đã đăng ký bản quyền tác phẩm viết số 11148/2026/QTG) cam kết tách bạch rõ thương mại và xã hội: doanh nghiệp tự trích 10.000đ từ nguồn công ty trên mỗi sản phẩm đủ điều kiện (đối soát minh bạch theo kỳ), giúp đại lý có câu chuyện thương hiệu nhân văn, chuẩn mực khi tư vấn khách hàng và doanh nghiệp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 STEPS -->
+  <section class="sec" style="padding-top:8px;">
+    <div class="sec-head">
+      <div class="sec-tag">Bắt Đầu Trong 3 Bước</div>
+      <h2>Quy Trình Đăng Ký &amp; Nhận Bộ Sample Kit Trải Nghiệm</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <h4>Để Lại Thông Tin (30 Giây)</h4>
+        <p>Điền Họ tên, SĐT Zalo, Tỉnh thành và mô hình kinh doanh anh/chị đang vận hành ở form bên dưới.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <h4>Nhận Bảng Giá &amp; Bộ Mẫu</h4>
+        <p>Quản lý kênh sỉ gửi bảng chiết khấu chi tiết qua Zalo và hỗ trợ gửi <strong>Bộ Sample Kit</strong> dùng thử trực tiếp.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <h4>Nhập Hàng &amp; Nhận Bộ Bán Hàng</h4>
+        <p>Hài lòng chất lượng mới xuống đơn — nhận ngay kho ảnh, video, kịch bản chốt đơn để ra đơn ngay tuần đầu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section id="dang-ky" class="sec" style="padding-top:10px;">
+    <div class="form-wrap">
+      <div style="text-align:center;">
+        <div class="sec-tag">Thông Tin Bảo Mật · Phản Hồi Trong 15 Phút</div>
+        <h2 style="font-size:22px; color:var(--primary); font-weight:800;">Đăng Ký Nhận Bảng Chiết Khấu Sỉ &amp; Sample Kit</h2>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px;">Điền chính xác SĐT có dùng Zalo để phụ trách kênh phân phối gửi trọn bộ chính sách &amp; ưu đãi sóng Tết 2027.</p>
+      </div>
+
+      <form id="dealerForm" class="form-grid">
+        <div class="f-row-2">
+          <div class="f-group">
+            <label for="dName">Họ và tên anh/chị *</label>
+            <input class="f-input" id="dName" type="text" placeholder="Ví dụ: Trần Văn Hùng" required />
+          </div>
+          <div class="f-group">
+            <label for="dPhone">Số điện thoại / Zalo *</label>
+            <input class="f-input" id="dPhone" type="tel" placeholder="Ví dụ: 0988 123 456" required />
+          </div>
+        </div>
+
+        <div class="f-row-2">
+          <div class="f-group">
+            <label for="dProvince">Tỉnh / Thành phố *</label>
+            <input class="f-input" id="dProvince" type="text" placeholder="Ví dụ: Hà Nội, Hải Phòng, TP.HCM..." required />
+          </div>
+          <div class="f-group">
+            <label for="dModel">Mô hình hợp tác quan tâm *</label>
+            <select class="f-select" id="dModel">
+              <option value="Shop Thực phẩm sạch / Nông sản / Shop Quà Tết">🛍️ Shop Thực phẩm sạch / Shop Quà Tết</option>
+              <option value="Spa Dưỡng sinh / Tiệm gội đầu / Nhà thuốc Đông y">💆‍♀️ Spa Dưỡng sinh / Đông y</option>
+              <option value="Cộng tác viên / Chủ group cư dân / KOC Livestream">📦 Cộng tác viên / Group cư dân / KOC</option>
+              <option value="Nhà Phân Phối (NPP) cấp Tỉnh / Khu vực (quy mô lớn)">🏢 Nhà Phân Phối (NPP) cấp Tỉnh / Khu vực</option>
+              <option value="Doanh nghiệp / Công đoàn đặt Quà Tết số lượng lớn">🎁 Doanh nghiệp đặt Quà Tết (VAT)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="dNote">Kênh bán hiện tại hoặc số lượng nhập dự kiến</label>
+          <textarea class="f-textarea" id="dNote" rows="2" placeholder="Ví dụ: Đang có 1 cửa hàng thực phẩm sạch ở Bắc Ninh, muốn đăng ký nhận bộ mẫu và bảng giá bậc 100–500 hộp..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">🤝 GỬI ĐĂNG KÝ NHẬN CHÍNH SÁCH SỈ</button>
+      </form>
+
+      <div id="dealerSuccess" class="success-box">
+        <h3 style="color:#166534; font-size:17px; margin-bottom:6px;">✅ Đã Ghi Nhận Đăng Ký Hợp Tác!</h3>
+        <p style="font-size:13px; color:#374151;">Quản lý kênh phân phối HerbaFood sẽ kết bạn Zalo &amp; gửi bảng chiết khấu chi tiết cùng chính sách Sample Kit trong ít phút.</p>
+        <div class="success-summary" id="dealerSummary"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn-gold" style="padding:10px 16px;font-size:13px;" id="copyDealerBtn">📋 Copy Thông Tin Gửi Zalo</button>
+          <a id="dealerChatLink" href="tel:19008226" class="btn-outline" style="color:var(--primary);border-color:var(--primary);padding:10px 16px;font-size:13px;">📞 Gọi Hotline 1900.8226</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>CÔNG TY TNHH HERBAFOOD</strong> · Thôn Bến Hiệp, Minh Thọ, Hưng Yên · Hotline: <strong>1900.8226</strong><br />
+    Chính sách phân phối minh bạch — Nói không với bán hàng đa cấp và phá giá thị trường.
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="mb-zalo" id="mobileDealerChat" href="tel:19008226">📞 Hotline / Zalo</a>
+    <a class="mb-order" href="#dang-ky">🤝 Nhận Chính Sách Sỉ</a>
+  </div>
+
+  <script>
+    // ==============================================================
+    // CẤU HÌNH NHANH CHO CHỦ PAGE (CHỈ CẦN ĐIỀN 1 LẦN KHI CHẠY ADS):
+    // ==============================================================
+    const LP_CONFIG = {
+      META_PIXEL_ID: "",     // Dán ID Meta Pixel của anh vào đây để tự bắn sự kiện Lead khi khách gửi Form
+      WEBHOOK_URL: "",       // Dán link Google Apps Script / Make / Telegram Webhook để tự đổ data về Sheet/Zalo
+      ZALO_URL: "",          // Dán link Zalo của anh (VD: "https://zalo.me/09xxxxxxxx")
+      MESSENGER_URL: ""      // Dán link m.me Fanpage (VD: "https://m.me/tenfanpage")
+    };
+
+    if (LP_CONFIG.META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', LP_CONFIG.META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+
+    if (LP_CONFIG.ZALO_URL || LP_CONFIG.MESSENGER_URL) {
+      const chatUrl = LP_CONFIG.ZALO_URL || LP_CONFIG.MESSENGER_URL;
+      const mb = document.getElementById('mobileDealerChat');
+      mb.href = chatUrl; mb.target = '_blank'; mb.rel = 'noopener';
+      mb.textContent = LP_CONFIG.ZALO_URL ? '💬 Nhắn Zalo Sỉ' : '💬 Nhắn Messenger';
+      const dc = document.getElementById('dealerChatLink');
+      dc.href = chatUrl; dc.target = '_blank'; dc.rel = 'noopener';
+      dc.textContent = '💬 Nhắn Trực Tiếp Quản Lý Sỉ';
+    }
+
+    window.selectModel = function(val) {
+      document.getElementById('dModel').value = val;
+      document.getElementById('dang-ky').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('dName').focus();
+    };
+
+    let lastDealerText = '';
+    document.getElementById('dealerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('dName').value.trim();
+      const phone = document.getElementById('dPhone').value.trim();
+      const province = document.getElementById('dProvince').value.trim();
+      const model = document.getElementById('dModel').value;
+      const note = document.getElementById('dNote').value.trim() || 'Không có ghi chú thêm';
+      const payload = { source: 'LP_TUYEN_DAI_LY_2027', time: new Date().toLocaleString('vi-VN'), name, phone, province, model, note };
+
+      lastDealerText = `🤝 ĐĂNG KÝ ĐẠI LÝ / NPP HERBAFOOD\n• Đối tác: ${name}\n• SĐT/Zalo: ${phone}\n• Khu vực: ${province}\n• Mô hình: ${model}\n• Ghi chú: ${note}`;
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: model });
+      }
+      if (LP_CONFIG.WEBHOOK_URL) {
+        try {
+          await fetch(LP_CONFIG.WEBHOOK_URL, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch(err) {}
+      }
+
+      document.getElementById('dealerSummary').textContent = lastDealerText;
+      document.getElementById('dealerSuccess').style.display = 'block';
+      document.getElementById('dealerSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('copyDealerBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(lastDealerText);
+      const btn = document.getElementById('copyDealerBtn');
+      btn.textContent = '✅ Đã Copy Thông Tin!';
+      setTimeout(() => btn.textContent = '📋 Copy Thông Tin Gửi Zalo', 2200);
+    });
+  </script>
+</body>
+</html>

@@ -788,12 +788,32 @@
         <div class="mobile-cards" id="dailyMobileCards"></div>
       </div>
 
-      <!-- BLOCK 3: 4 REELS VIDEO SCRIPTS + MESSENGER SALES SCRIPT -->
+      <!-- BLOCK 3: 4 REELS VIDEO SCRIPTS + MESSENGER SALES SCRIPT + 2 LANDING PAGES -->
       <div id="sec-scripts" class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">🎬 4 Kịch Bản Quay Video Reels &amp; Kịch Bản Trực Page Chốt Sale</div>
-            <div class="card-sub">Bấm nút Copy để gửi thẳng cho đội quay dựng &amp; nhân sự trực Messenger triển khai ngay từ Ngày 01</div>
+            <div class="card-title">🎬 2 Landing Page, 4 Kịch Bản Reels &amp; Kịch Bản Trực Page Chốt Sale</div>
+            <div class="card-sub">Bấm Copy link Landing Page gửi thẳng khách trong Messenger hoặc copy kịch bản quay dựng ngay từ Ngày 01</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">0. 🌐 2 Trang Landing Page Đã Dựng Sẵn (Mở Xem &amp; Copy Link Gửi Khách)</div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="script-card" style="background:linear-gradient(135deg,#fffaf5,#fff);border-color:#fca5a5;">
+            <div style="font-size:14px;font-weight:800;color:#b91c1c;">🎁 Landing Page #1 · Xách Quà Tết VIP &amp; Doanh Nghiệp</div>
+            <div style="font-size:12.5px;color:var(--muted);">Hiển thị trọn bộ 5 set Quà Tết (95k–475k), ảnh sản phẩm thật, cây Đông Dương Sâm, xuất VAT &amp; form đặt hàng chuẩn điện thoại.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <a class="btn-sm primary" href="./qua-tet.html" target="_blank" rel="noopener">👁️ Mở Xem Trang ↗</a>
+              <button class="btn-sm" onclick="copyLpUrl('qua-tet.html')">📋 Copy Link Gửi Khách</button>
+            </div>
+          </div>
+          <div class="script-card" style="background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#86efac;">
+            <div style="font-size:14px;font-weight:800;color:var(--primary);">🤝 Landing Page #2 · Tuyển Đại Lý &amp; NPP Toàn Quốc</div>
+            <div style="font-size:12.5px;color:var(--muted);">Trình bày 4 mô hình hợp tác (Shop · Spa/Đông y · CTV · NPP tỉnh), 6 cam kết không đa cấp &amp; form đăng ký nhận Sample Kit 0đ.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <a class="btn-sm primary" href="./tuyen-dai-ly.html" target="_blank" rel="noopener">👁️ Mở Xem Trang ↗</a>
+              <button class="btn-sm" onclick="copyLpUrl('tuyen-dai-ly.html')">📋 Copy Link Gửi Khách</button>
+            </div>
           </div>
         </div>
 
@@ -876,11 +896,12 @@
         <div id="sec-funnels" class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">🎯 Cấu Trúc 4 Phễu Facebook Ads &amp; Thiết Lập Target</div>
-              <div class="card-sub">Tận dụng 87,8% thị trường chạy Video · 75% đổ Messenger · Khoảng trống 1,6% Tuyển Đại lý</div>
+              <div class="card-title">🎯 Cấu Trúc 4 Phễu Facebook Ads (Combo Messenger Sở Trường + Landing Page)</div>
+              <div class="card-sub">Bỏ Lead Form FB (tránh SĐT rác) · Dùng Messenger 3 nút lọc + 2 Landing Page chuyển đổi gắn Meta Pixel</div>
             </div>
           </div>
-          <div class="grid-2" id="privateFunnelsGrid" style="margin-bottom:0;"></div>
+          <div class="grid-2" id="privateFunnelsGrid" style="margin-bottom:14px;"></div>
+          <div id="privateMessFilterBox"></div>
         </div>
 
         <!-- 4-WEEK ADS ROADMAP -->
@@ -1490,6 +1511,10 @@
         navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt));
       } else fallbackCopy(txt);
     }
+    window.copyLpUrl = function(file) {
+      const url = new URL('./' + file, window.location.href).href;
+      copyRawText(url, 'Đã copy link Landing Page!');
+    };
 
     // 7.1 CSR 80/20 Compliance Block
     const csr = C.csrCompliance;
@@ -1715,7 +1740,7 @@
     }
 
     function renderPrivateAdsDashboard(P) {
-      // 8.1 Funnels
+      // 8.1 Funnels + Messenger 3-Button Filter Box
       document.getElementById('privateFunnelsGrid').innerHTML = P.funnels.map(f => `
         <div style="background:#f8faf9;border:1px solid var(--border);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;">
           <div style="font-size:13.5px;font-weight:800;color:var(--primary);">${esc(f.name)}</div>
@@ -1724,6 +1749,24 @@
           <div style="font-size:12px;color:#374151;"><strong>💡 Góc chạy:</strong> ${esc(f.angles)}</div>
         </div>
       `).join('');
+
+      if (P.messengerWelcomeSỉ) {
+        const mw = P.messengerWelcomeSỉ;
+        const copyTxt = mw.greeting + '\n' + mw.buttons.map((b, i) => `${i+1}. ${b}`).join('\n');
+        document.getElementById('privateMessFilterBox').innerHTML = `
+          <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:14px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:13px;color:#92400e;">💬 Mẫu Tin Nhắn Chào 3 Nút Lọc Tự Động (Cài trên Camp Ads Messenger Tuyển Sỉ)</strong>
+              <button class="btn-sm primary compact" id="copyMessFilterBtn">📋 Copy 3 Nút Lọc</button>
+            </div>
+            <div style="font-size:12.5px;color:#1f2937;margin-bottom:8px;font-style:italic;">“${esc(mw.greeting)}”</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${mw.buttons.map(b => `<span class="pill green" style="padding:5px 10px;font-size:12px;">${esc(b)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('copyMessFilterBtn').onclick = () => copyRawText(copyTxt, 'Đã copy mẫu 3 nút lọc Messenger!');
+      }
 
       // 8.2 4-Week Roadmap + Budget Mode + Chart
       function renderAdsWeeks() {
@@ -1896,6 +1939,7 @@
       document.getElementById('vaultPassInput').value = '';
       document.getElementById('vaultErrMsg').textContent = '';
       document.getElementById('privateFunnelsGrid').innerHTML = '';
+      document.getElementById('privateMessFilterBox').innerHTML = '';
       document.getElementById('adsWeeksTableBody').innerHTML = '';
       document.getElementById('adsWeeksMobileCards').innerHTML = '';
       document.getElementById('cpaTableBody').innerHTML = '';
