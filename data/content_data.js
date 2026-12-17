@@ -1,8 +1,8 @@
 window.HERBAFOOD_CONTENT = {
-  updatedAt: "15/12/2026",
+  updatedAt: "17/12/2026",
   period: "15/12/2026 – 13/01/2027 (30 ngày vàng đón Tết Đinh Mùi)",
   csrCompliance: {
-    verdict: "CÓ THỂ lồng ghép \"Hành trình xanh từ đất mẹ\" vào Content & Video theo nguyên tắc 80/20 (20% điểm cộng cuối bài), TUYỆT ĐỐI KHÔNG viết bài hay quay clip kiểu \"từ thiện / kêu gọi quyên góp\".",
+    verdict: "CÓ THỂ lồng ghép \"Hành trình xanh từ đất mẹ\" vào bài viết Content theo nguyên tắc 80/20 (20% điểm cộng cuối bài), TUYỆT ĐỐI KHÔNG viết bài kiểu \"từ thiện / kêu gọi quyên góp\".",
     docFacts: [
       {
         title: "Giấy chứng nhận 11148/2026/QTG (19/11/2026)",
@@ -53,10 +53,10 @@ window.HERBAFOOD_CONTENT = {
   ],
 
   contentRoutine: [
-    { time: "08h00 – 09h00", task: "Đăng Bài Sáng (08h00), trả lời 100% bình luận qua đêm, lên 2–3 Story hậu trường pha trà / đóng cây." },
-    { time: "09h30 – 12h00", task: "Quay nhanh 1 clip Reels ngắn (15–35 giây) bằng điện thoại ánh sáng tự nhiên tại bàn pha trà hoặc khu đóng hàng." },
-    { time: "14h00 – 17h00", task: "Dựng clip, thiết kế album ngày mai; kiểm tra chéo caption theo chuẩn 80/20 & sạch Bảng Từ Cấm." },
-    { time: "19h30 – 21h30", task: "Đăng Bài Tối (20h00) hoặc lên Livestream (Thứ 5 & Chủ Nhật); trực inbox ≤ 2 phút chốt đơn theo kịch bản Upsell." }
+    { time: "08h00 – 09h00", task: "Đăng Bài Sáng (08h00), trả lời 100% bình luận qua đêm, lên 2–3 Story ảnh hậu trường pha trà / đóng cây." },
+    { time: "09h30 – 12h00", task: "Viết trước caption bài Tối & 2 bài ngày mai; phối hợp gửi đề bài/kịch bản cho bạn Quay Dựng (xem tab 🎥 Kịch Bản Video)." },
+    { time: "14h00 – 17h00", task: "Thiết kế ảnh album/carousel, rà soát chéo toàn bộ caption theo chuẩn 80/20 Hành trình xanh & sạch Bảng Từ Cấm." },
+    { time: "19h30 – 21h30", task: "Đăng Bài Tối (20h00) hoặc hỗ trợ ghim bình luận Livestream (Thứ 5 & Chủ Nhật); trực inbox ≤ 2 phút chốt đơn theo kịch bản Upsell." }
   ],
 
   days30: [
