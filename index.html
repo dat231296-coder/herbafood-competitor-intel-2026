@@ -87,16 +87,16 @@
       border-top: 1px solid var(--border);
       box-shadow: 0 -4px 20px rgba(13, 74, 54, 0.10);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 2px;
     }
     .mb-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 9.8px; font-weight: 700;
-      padding: 6px 2px; border-radius: 10px; cursor: pointer; transition: all 0.15s;
+      font-family: inherit; font-size: 9.2px; font-weight: 700;
+      padding: 5px 1px; border-radius: 10px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
-    .mb-btn .mb-ico { font-size: 18px; line-height: 1.1; }
+    .mb-btn .mb-ico { font-size: 16.5px; line-height: 1.1; }
     .mb-btn.active { background: var(--surface-2); color: var(--primary); }
 
     /* Container */
@@ -395,7 +395,7 @@
     .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .fact-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #78350f; }
     .fact-box strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 12.5px; }
-    #sec-video-intel, #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
+    #sec-video-intel, #sec-top12-vid, #sec-blueprints, #sec-reels48, #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
 
     /* Private Ads Vault Lock UI */
     .nav-btn.private-btn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.15); color: #fde68a; }
@@ -540,10 +540,11 @@
         </div>
       </div>
       <nav class="nav-tabs" id="navTabs">
-        <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ Thị Trường</button>
-        <button class="nav-btn" data-tab="creatives">🎬 Thư Viện Content &amp; Video (<span id="navAdsCount">436</span>)</button>
+        <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ</button>
+        <button class="nav-btn" data-tab="creatives">🎬 Thư Viện (<span id="navAdsCount">436</span>)</button>
         <button class="nav-btn" data-tab="pages">🏆 187 Đối Thủ</button>
-        <button class="nav-btn" data-tab="strategy">📝 Content &amp; Kịch Bản</button>
+        <button class="nav-btn" data-tab="strategy">📝 Content (30d)</button>
+        <button class="nav-btn" data-tab="video-scripts">🎥 Kịch Bản Video</button>
         <button class="nav-btn private-btn" data-tab="private-ads">🔒 Ads (Riêng Anh)</button>
       </nav>
     </div>
@@ -707,52 +708,13 @@
       </div>
     </section>
 
-    <!-- TAB 4: PUBLIC CONTENT + DAILY 30 DAYS + VIDEO & SALE SCRIPTS (TEAM VIEW) -->
+    <!-- TAB 4: PUBLIC CONTENT ONLY (TEAM CONTENT & TRỰC PAGE) -->
     <section id="tab-strategy" class="tab-pane">
       <div class="strat-subnav">
-        <a class="sub-pill" href="#sec-video-intel">🎥 Phân Tích 203 Video &amp; 5 Blueprint</a>
         <a class="sub-pill" href="#sec-csr">🌿 Chuẩn 80/20 Hành Trình Xanh</a>
         <a class="sub-pill" href="#sec-daily30">📅 Lịch Content 30 Ngày</a>
-        <a class="sub-pill" href="#sec-scripts">🎬 Landing Page &amp; Kịch Bản</a>
+        <a class="sub-pill" href="#sec-scripts">🌐 Landing Page &amp; Chốt Sale</a>
         <a class="sub-pill" href="#sec-policy-c">🚫 Bảng Từ Cấm &amp; Nhịp Đăng</a>
-      </div>
-
-      <!-- BLOCK 0: 203-VIDEO FORENSIC ANALYSIS + 12 WATCHED WINNERS + 5 BLUEPRINTS -->
-      <div id="sec-video-intel" class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">🎥 Phân Tích Toàn Bộ 203 Video Đối Thủ &amp; 05 Blueprint Quay Dựng Thắng Tuyệt Đối</div>
-            <div class="card-sub">Quét kỹ thuật 203 MP4 (383 Video Ads / 12 ngách) + xem &amp; nghe trực tiếp 12 video mạnh nhất — bấm "▶ Xem Video" mở phát ngay trên máy</div>
-          </div>
-          <span class="pill gold">Mới cập nhật 17/12/2026</span>
-        </div>
-
-        <div class="kpi-grid" id="vidIntelKpis"></div>
-
-        <div style="background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
-          <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:6px;">📐 Quy Chuẩn Kỹ Thuật Bắt Buộc Cho Team Quay Dựng (Rút Từ 104 Video Thắng Bền ≥ 30 Ngày)</div>
-          <ul id="vidTechRules" style="padding-left:18px;font-size:12.5px;color:#374151;display:grid;gap:5px;"></ul>
-        </div>
-
-        <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:8px;">1. 🏆 12 Video Siêu Thắng Đã Xem &amp; Bóc Tách Trực Tiếp (Bấm ▶ Xem Video Mẫu Ngay)</div>
-        <div class="table-wrap desktop-only" style="margin-bottom:18px;">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:155px;">Đối Thủ &amp; Ngách</th>
-                <th style="width:110px;">Thành Tích</th>
-                <th>Hook 3s &amp; Cấu Trúc Đã Xem Thực Tế</th>
-                <th>✅ Học Gì / ❌ Né Gì</th>
-                <th style="width:105px;text-align:center;">Phát Mẫu</th>
-              </tr>
-            </thead>
-            <tbody id="top12VidTableBody"></tbody>
-          </table>
-        </div>
-        <div class="mobile-cards" id="top12VidMobileCards" style="margin-bottom:18px;"></div>
-
-        <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:10px;">2. 🎬 05 Blueprint Video Quay Dựng "Ăn Đứt Đối Thủ" (Bấm Copy Giao Team Quay Ngay)</div>
-        <div class="grid-2" id="vidBlueprintsGrid" style="margin-bottom:0;"></div>
       </div>
 
       <!-- BLOCK 1: CSR 80/20 COMPLIANCE FOR CONTENT TEAM -->
@@ -824,16 +786,16 @@
         <div class="mobile-cards" id="dailyMobileCards"></div>
       </div>
 
-      <!-- BLOCK 3: 4 REELS VIDEO SCRIPTS + MESSENGER SALES SCRIPT + 2 LANDING PAGES -->
+      <!-- BLOCK 3: 2 LANDING PAGES + MESSENGER SALES SCRIPT -->
       <div id="sec-scripts" class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">🎬 2 Landing Page, 4 Kịch Bản Reels &amp; Kịch Bản Trực Page Chốt Sale</div>
-            <div class="card-sub">Bấm Copy link Landing Page gửi thẳng khách trong Messenger hoặc copy kịch bản quay dựng ngay từ Ngày 01</div>
+            <div class="card-title">🌐 2 Trang Landing Page &amp; Kịch Bản Trực Page Chốt Sale Messenger</div>
+            <div class="card-sub">Bấm Copy link Landing Page gửi thẳng khách trong Messenger hoặc copy kịch bản tư vấn Upsell 3–5 hộp</div>
           </div>
         </div>
 
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">0. 🌐 2 Trang Landing Page Đã Dựng Sẵn (Mở Xem &amp; Copy Link Gửi Khách)</div>
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">1. 🌐 2 Trang Landing Page Đã Dựng Sẵn (Mở Xem &amp; Copy Link Gửi Khách)</div>
         <div class="grid-2" style="margin-bottom:18px;">
           <div class="script-card" style="background:linear-gradient(135deg,#fffaf5,#fff);border-color:#fca5a5;">
             <div style="font-size:14px;font-weight:800;color:#b91c1c;">🎁 Landing Page #1 · Xách Quà Tết VIP &amp; Doanh Nghiệp</div>
@@ -852,9 +814,6 @@
             </div>
           </div>
         </div>
-
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">1. 4 Kịch Bản Video Reels Quay Ngay (Ánh Sáng Tự Nhiên — Chuẩn Sạch Chính Sách)</div>
-        <div class="grid-2" id="reelsScriptsGrid" style="margin-bottom:18px;"></div>
 
         <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:10px;">2. Kịch Bản Trực Messenger Chốt Sale (Upsell 1 Hộp → Xách Quà 285k–475k)</div>
         <div class="strat-grid" id="messengerScriptGrid" style="margin-bottom:0;"></div>
@@ -893,7 +852,82 @@
       </div>
     </section>
 
-    <!-- TAB 5: PRIVATE ADS COMMAND CENTER (AES-256-GCM ENCRYPTED — OWNER ONLY) -->
+    <!-- TAB 5: DEDICATED VIDEO ANALYSIS & SCRIPTS (TEAM QUAY DỰNG & VIDEO EDIT) -->
+    <section id="tab-video-scripts" class="tab-pane">
+      <div class="strat-subnav">
+        <a class="sub-pill" href="#sec-video-intel">📊 Thông Số 203 MP4</a>
+        <a class="sub-pill" href="#sec-top12-vid">🏆 12 Video Siêu Thắng</a>
+        <a class="sub-pill" href="#sec-blueprints">🥇 5 Blueprint Quay Dựng</a>
+        <a class="sub-pill" href="#sec-reels48">🎬 4 Kịch Bản Reels 48h</a>
+      </div>
+
+      <!-- BLOCK 1: 203-VIDEO TECHNICAL RULES -->
+      <div id="sec-video-intel" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📊 Phân Tích Kỹ Thuật Toàn Bộ 203 Video Đối Thủ (383 Video Ads / 12 Ngách)</div>
+            <div class="card-sub">Quy chuẩn khung hình, thời lượng thắng bền &amp; bố cục bắt buộc dành riêng cho team Quay dựng &amp; Video Edit</div>
+          </div>
+          <span class="pill gold">Cập nhật 17/12/2026</span>
+        </div>
+
+        <div class="kpi-grid" id="vidIntelKpis"></div>
+
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;">
+          <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:6px;">📐 Quy Chuẩn Kỹ Thuật Bắt Buộc Khi Quay &amp; Dựng (Rút Từ 104 Video Thắng Bền ≥ 30 Ngày)</div>
+          <ul id="vidTechRules" style="padding-left:18px;font-size:12.5px;color:#374151;display:grid;gap:5px;"></ul>
+        </div>
+      </div>
+
+      <!-- BLOCK 2: 12 WATCHED SUPER-WINNER VIDEOS WITH LIVE PLAYER -->
+      <div id="sec-top12-vid" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🏆 12 Video Siêu Thắng Đã Xem &amp; Bóc Tách Trực Tiếp</div>
+            <div class="card-sub">Bấm nút "▶ Xem Video" ở từng dòng để mở phát trực tiếp file MP4 mẫu ngay trên điện thoại / máy tính</div>
+          </div>
+        </div>
+        <div class="table-wrap desktop-only">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:155px;">Đối Thủ &amp; Ngách</th>
+                <th style="width:110px;">Thành Tích</th>
+                <th>Hook 3s &amp; Cấu Trúc Đã Xem Thực Tế</th>
+                <th>✅ Học Gì / ❌ Né Gì</th>
+                <th style="width:105px;text-align:center;">Phát Mẫu</th>
+              </tr>
+            </thead>
+            <tbody id="top12VidTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="top12VidMobileCards"></div>
+      </div>
+
+      <!-- BLOCK 3: 5 CREATIVE BLUEPRINTS -->
+      <div id="sec-blueprints" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🥇 05 Blueprint Video Quay Dựng "Ăn Đứt Đối Thủ"</div>
+            <div class="card-sub">Ghép tinh hoa từ 12 video mạnh nhất + 3 vũ khí độc tôn của Herbafood (Túi 4,5g · Cây Sâm sống · Hành trình xanh 80/20)</div>
+          </div>
+        </div>
+        <div class="grid-2" id="vidBlueprintsGrid" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- BLOCK 4: 4 QUICK REELS SCRIPTS (48H LAUNCH) -->
+      <div id="sec-reels48" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎬 04 Kịch Bản Reels Nhanh Quay Ngay Trong 48H Đầu</div>
+            <div class="card-sub">Bấm nút Copy gửi thẳng cho đội quay dựng bấm máy bằng điện thoại ánh sáng tự nhiên</div>
+          </div>
+        </div>
+        <div class="grid-2" id="reelsScriptsGrid" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PRIVATE ADS COMMAND CENTER (AES-256-GCM ENCRYPTED — OWNER ONLY) -->
     <section id="tab-private-ads" class="tab-pane">
       <!-- LOCKED VIEW -->
       <div id="adsVaultLocked" class="vault-lock">
@@ -1093,13 +1127,14 @@
     </section>
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS) -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR (6 TABS) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav">
     <button class="mb-btn active" data-tab="overview"><span class="mb-ico">📊</span><span>Biểu đồ</span></button>
-    <button class="mb-btn" data-tab="creatives"><span class="mb-ico">🎬</span><span>Video/Ads</span></button>
+    <button class="mb-btn" data-tab="creatives"><span class="mb-ico">🎬</span><span>Mẫu Ads</span></button>
     <button class="mb-btn" data-tab="pages"><span class="mb-ico">🏆</span><span>Đối thủ</span></button>
     <button class="mb-btn" data-tab="strategy"><span class="mb-ico">📝</span><span>Content</span></button>
-    <button class="mb-btn" data-tab="private-ads"><span class="mb-ico">🔒</span><span>Ads (Anh)</span></button>
+    <button class="mb-btn" data-tab="video-scripts"><span class="mb-ico">🎥</span><span>KB Video</span></button>
+    <button class="mb-btn" data-tab="private-ads"><span class="mb-ico">🔒</span><span>Ads</span></button>
   </nav>
 
   <!-- CREATIVE MODAL -->
