@@ -387,6 +387,15 @@
       white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; color: #1f2937;
       background: #f8faf9; padding: 10px 12px; border-radius: 8px; border: 1px solid #e5ece8;
     }
+    .vid30-card.done-card { opacity: 0.62; background: #f8faf9; border-color: #bbf7d0; }
+    .vid30-hook {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 3.5px solid var(--accent);
+      border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #78350f; font-weight: 700; line-height: 1.45;
+    }
+    .vid30-props {
+      font-size: 12px; color: #374151; background: #f2f7f4; border-radius: 7px; padding: 6px 10px; line-height: 1.4;
+    }
+    .vid30-props strong { color: var(--primary); }
     .chk-item {
       display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
       background: #f8faf9; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 13px;
@@ -395,7 +404,7 @@
     .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .fact-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #78350f; }
     .fact-box strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 12.5px; }
-    #sec-video-intel, #sec-top12-vid, #sec-blueprints, #sec-reels48, #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
+    #sec-scripts30, #sec-video-intel, #sec-top12-vid, #sec-blueprints, #sec-reels48, #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
 
     /* Private Ads Vault Lock UI */
     .nav-btn.private-btn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.15); color: #fde68a; }
@@ -544,7 +553,7 @@
         <button class="nav-btn" data-tab="creatives">🎬 Thư Viện (<span id="navAdsCount">436</span>)</button>
         <button class="nav-btn" data-tab="pages">🏆 187 Đối Thủ</button>
         <button class="nav-btn" data-tab="strategy">📝 Content (30d)</button>
-        <button class="nav-btn" data-tab="video-scripts">🎥 Kịch Bản Video</button>
+        <button class="nav-btn" data-tab="video-scripts">🎥 Kịch Bản Video (30d)</button>
         <button class="nav-btn private-btn" data-tab="private-ads">🔒 Ads (Riêng Anh)</button>
       </nav>
     </div>
@@ -855,10 +864,56 @@
     <!-- TAB 5: DEDICATED VIDEO ANALYSIS & SCRIPTS (TEAM QUAY DỰNG & VIDEO EDIT) -->
     <section id="tab-video-scripts" class="tab-pane">
       <div class="strat-subnav">
+        <a class="sub-pill" href="#sec-scripts30">📅 30 Kịch Bản Tháng 1</a>
         <a class="sub-pill" href="#sec-video-intel">📊 Thông Số 203 MP4</a>
         <a class="sub-pill" href="#sec-top12-vid">🏆 12 Video Siêu Thắng</a>
         <a class="sub-pill" href="#sec-blueprints">🥇 5 Blueprint Quay Dựng</a>
-        <a class="sub-pill" href="#sec-reels48">🎬 4 Kịch Bản Reels 48h</a>
+        <a class="sub-pill" href="#sec-reels48">🎬 4 Reels Quay 48h</a>
+      </div>
+
+      <!-- BLOCK 0: FULL 30-DAY VIDEO SCRIPTS LIBRARY -->
+      <div id="sec-scripts30" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📅 Trọn Bộ 30 Kịch Bản Video Quay Dựng Tháng 1 (15/12/2026 – 13/01/2027)</div>
+            <div class="card-sub">Mỗi ngày 1 kịch bản dọc 9:16 có sẵn Hook 3s, đạo cụ &amp; chia giây chi tiết — Khớp lịch Content 30 ngày &amp; công thức 203 video đối thủ</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn-sm primary compact" id="copyFilteredVid30Btn">📋 Copy Đang Lọc</button>
+            <button class="btn-sm compact" id="resetVid30Btn">↺ Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog-top">
+            <span>🎬 Tiến độ quay &amp; dựng 30 ngày: <strong id="vid30ProgText">0 / 30 video (0%)</strong></span>
+            <span style="font-size:11.5px; color:var(--muted);">Tích chọn từng ngày để tự lưu tiến độ trên máy</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="vid30ProgFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="filter-row" style="margin-bottom:10px;">
+          <input type="text" id="vid30Search" class="search-input" placeholder="🔍 Tìm kịch bản (cân 4,5g, cây sâm, VAT, ngâm chân, gối, tất niên, kho)..." />
+          <select id="vid30StatusFilter" class="select-input" style="min-width:165px;">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="todo">⏳ Chưa quay xong</option>
+            <option value="done">✅ Đã quay xong</option>
+          </select>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+          <div class="cat-pills" id="vid30WeekPills">
+            <button class="cat-pill active" data-week="all">Tất cả 30 ngày</button>
+            <button class="cat-pill" data-week="1">Tuần 1 (15–21/12)</button>
+            <button class="cat-pill" data-week="2">Tuần 2 (22–28/12)</button>
+            <button class="cat-pill" data-week="3">Tuần 3 (29/12–04/01)</button>
+            <button class="cat-pill" data-week="4">Tuần 4 (05–13/01)</button>
+          </div>
+          <div class="cat-pills" id="vid30CatPills"></div>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="vid30CountInfo"></div>
+        <div class="grid-2" id="vid30Grid" style="margin-bottom:0;"></div>
       </div>
 
       <!-- BLOCK 1: 203-VIDEO TECHNICAL RULES -->
@@ -1166,6 +1221,7 @@
 
   <script src="./data/ads_data.js"></script>
   <script src="./data/content_data.js"></script>
+  <script src="./data/video_scripts_30d.js"></script>
   <script src="./data/ads_private.enc.js"></script>
   <script>
     const D = window.HERBAFOOD_DATA;
@@ -1359,7 +1415,7 @@
           ${esc(it.short)} (${it.count})
         </button>
       `).join('');
-      document.querySelectorAll('.cat-pill').forEach(btn => {
+      document.querySelectorAll('#catPills .cat-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           state.cat = btn.dataset.slug;
           state.page = 1;
@@ -1689,6 +1745,159 @@
         </div>
       `).join('');
       window.copyBlueprint = i => copyRawText(vi.blueprints[i].title + '\n\n' + vi.blueprints[i].body, 'Đã copy Blueprint quay dựng!');
+    }
+
+    // 7.0B Full 30-Day Video Scripts Library (interactive filter + filming tracker + copy)
+    const V30 = window.HERBAFOOD_VIDEO_30D || [];
+    if (V30.length) {
+      const VID30_KEY = 'herbafood_vid30_done_v1';
+      let doneVid30 = {};
+      try { doneVid30 = JSON.parse(localStorage.getItem(VID30_KEY) || '{}'); } catch(e) { doneVid30 = {}; }
+      const v30Filter = { week: 'all', cat: 'all', status: 'all', q: '' };
+      const v30ByDay = Object.fromEntries(V30.map(x => [x.d, x]));
+
+      const v30CatMeta = [
+        { key: 'all', label: 'Tất cả tuyến' },
+        { key: 'cagaileo', label: '🌿 Cà Gai Leo' },
+        { key: 'sam', label: '🌱 Đông Dương Sâm' },
+        { key: 'quatet', label: '🎁 Xách Quà Tết' },
+        { key: 'tuyensi', label: '🤝 Tuyển Sỉ' },
+        { key: 'spa', label: '💆 Ngâm Chân & Gối' },
+        { key: 'feedback', label: '💬 Feedback & Kho' }
+      ];
+      const v30CatColors = {
+        cagaileo: 'green', sam: 'green', quatet: 'red', tuyensi: 'blue', spa: 'gold', feedback: 'gray'
+      };
+
+      function saveDoneVid30() {
+        try { localStorage.setItem(VID30_KEY, JSON.stringify(doneVid30)); } catch(e) {}
+      }
+
+      function renderVid30CatPills() {
+        const cnts = {};
+        V30.forEach(x => { cnts[x.cat] = (cnts[x.cat] || 0) + 1; });
+        document.getElementById('vid30CatPills').innerHTML = v30CatMeta.map(m => {
+          const c = m.key === 'all' ? V30.length : (cnts[m.key] || 0);
+          return `<button class="cat-pill ${v30Filter.cat === m.key ? 'active' : ''}" data-cat="${m.key}">${m.label} (${c})</button>`;
+        }).join('');
+        document.querySelectorAll('#vid30CatPills .cat-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            v30Filter.cat = btn.dataset.cat;
+            renderVid30CatPills();
+            renderVid30();
+          });
+        });
+      }
+
+      function getFilteredVid30() {
+        const kw = v30Filter.q.trim().toLowerCase();
+        return V30.filter(x => {
+          if (v30Filter.week !== 'all' && String(x.week) !== v30Filter.week) return false;
+          if (v30Filter.cat !== 'all' && x.cat !== v30Filter.cat) return false;
+          const isD = !!doneVid30[x.d];
+          if (v30Filter.status === 'done' && !isD) return false;
+          if (v30Filter.status === 'todo' && isD) return false;
+          if (kw) {
+            const hay = (`ngày ${x.d} ${x.date} ${x.catLabel} ${x.title} ${x.hook3s} ${x.body} ${x.props} ${x.style}`).toLowerCase();
+            if (!hay.includes(kw)) return false;
+          }
+          return true;
+        });
+      }
+
+      function formatVid30Text(x) {
+        return [
+          `[NGÀY ${String(x.d).padStart(2,'0')} · ${x.date} · TUẦN ${x.week}] ${x.title}`,
+          `• Nhóm: ${x.catLabel} | Thời lượng: ${x.dur} | Kiểu quay: ${x.style}`,
+          `• Đạo cụ cần chuẩn bị: ${x.props}`,
+          `• Hook 3 giây đầu: ${x.hook3s}`,
+          ``,
+          x.body
+        ].join('\n');
+      }
+
+      function updateVid30Progress() {
+        const doneCnt = V30.filter(x => doneVid30[x.d]).length;
+        const pct = Math.round(doneCnt / V30.length * 100);
+        document.getElementById('vid30ProgText').textContent = `${doneCnt} / ${V30.length} video (${pct}%)`;
+        document.getElementById('vid30ProgFill').style.width = pct + '%';
+        return doneCnt;
+      }
+
+      function renderVid30() {
+        const list = getFilteredVid30();
+        const doneCnt = updateVid30Progress();
+        document.getElementById('vid30CountInfo').innerHTML =
+          `Đang hiển thị <strong>${list.length} / ${V30.length}</strong> kịch bản (Đã hoàn thành <strong>${doneCnt}/${V30.length}</strong>). Bấm <strong>Copy</strong> để gửi thẳng Zalo cho team quay dựng.`;
+
+        document.getElementById('vid30Grid').innerHTML = list.map(x => {
+          const isD = !!doneVid30[x.d];
+          const cCls = v30CatColors[x.cat] || 'blue';
+          return `
+            <article class="script-card vid30-card ${isD ? 'done-card' : ''}">
+              <div class="script-head">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" class="day-chk" ${isD ? 'checked' : ''} onchange="toggleVid30Done(${x.d})" />
+                  <span style="font-size:12.5px;font-weight:800;color:var(--primary);">Ngày ${String(x.d).padStart(2,'0')} · ${esc(x.date)}</span>
+                  <span class="pill gray">Tuần ${x.week}</span>
+                </label>
+                <button class="btn-sm primary compact" onclick="copyVid30(${x.d})">📋 Copy</button>
+              </div>
+              <div style="font-size:14px;font-weight:800;color:#0f241d;line-height:1.35;">${esc(x.title)}</div>
+              <div class="ad-meta">
+                <span class="pill ${cCls}">${esc(x.catLabel)}</span>
+                <span class="pill gold">⏱ ${esc(x.dur)}</span>
+                <span class="pill gray">🎬 ${esc(x.style)}</span>
+              </div>
+              <div class="vid30-hook">🎯 Hook 3s: ${esc(x.hook3s)}</div>
+              <div class="vid30-props"><strong>🧰 Đạo cụ:</strong> ${esc(x.props)}</div>
+              <div class="script-pre">${esc(x.body)}</div>
+            </article>
+          `;
+        }).join('') || `<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);background:#f8faf9;border-radius:10px;">Không tìm thấy kịch bản phù hợp bộ lọc.</div>`;
+      }
+
+      window.toggleVid30Done = function(d) {
+        if (doneVid30[d]) delete doneVid30[d];
+        else doneVid30[d] = true;
+        saveDoneVid30();
+        renderVid30();
+      };
+      window.copyVid30 = function(d) {
+        const x = v30ByDay[d];
+        if (x) copyRawText(formatVid30Text(x), `Đã copy kịch bản Ngày ${String(d).padStart(2,'0')}!`);
+      };
+
+      document.getElementById('copyFilteredVid30Btn').addEventListener('click', () => {
+        const list = getFilteredVid30();
+        if (!list.length) return showToast('Không có kịch bản nào đang hiển thị!');
+        const txt = list.map(formatVid30Text).join('\n\n────────────────────────\n\n');
+        copyRawText(txt, `Đã copy ${list.length} kịch bản đang lọc!`);
+      });
+      document.getElementById('resetVid30Btn').addEventListener('click', () => {
+        doneVid30 = {};
+        saveDoneVid30();
+        renderVid30();
+        showToast('Đã đặt lại tiến độ quay 30 video!');
+      });
+      document.getElementById('vid30Search').addEventListener('input', e => {
+        v30Filter.q = e.target.value;
+        renderVid30();
+      });
+      document.getElementById('vid30StatusFilter').addEventListener('change', e => {
+        v30Filter.status = e.target.value;
+        renderVid30();
+      });
+      document.querySelectorAll('#vid30WeekPills .cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          v30Filter.week = btn.dataset.week;
+          document.querySelectorAll('#vid30WeekPills .cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+          renderVid30();
+        });
+      });
+
+      renderVid30CatPills();
+      renderVid30();
     }
 
     // 7.1 CSR 80/20 Compliance Block
