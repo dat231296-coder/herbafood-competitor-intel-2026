@@ -395,7 +395,7 @@
     .fact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     .fact-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 11px 13px; font-size: 12px; color: #78350f; }
     .fact-box strong { display: block; color: #92400e; margin-bottom: 4px; font-size: 12.5px; }
-    #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
+    #sec-video-intel, #sec-csr, #sec-policy-c, #sec-daily30, #sec-scripts, #sec-funnels, #sec-ads4w, #sec-finance, #sec-proposal, #sec-chk48 { scroll-margin-top: 76px; }
 
     /* Private Ads Vault Lock UI */
     .nav-btn.private-btn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.15); color: #fde68a; }
@@ -536,7 +536,7 @@
         <div class="brand-icon">🌿</div>
         <div class="brand-text">
           <h1>HERBAFOOD · Spy Ads &amp; Chiến Lược</h1>
-          <p>436 Ads · 187 Đối thủ · Kế hoạch 30 Ngày (15/12/2026)</p>
+          <p>436 Ads · 203 Video MP4 · Kế hoạch 30 Ngày (17/12/2026)</p>
         </div>
       </div>
       <nav class="nav-tabs" id="navTabs">
@@ -710,10 +710,49 @@
     <!-- TAB 4: PUBLIC CONTENT + DAILY 30 DAYS + VIDEO & SALE SCRIPTS (TEAM VIEW) -->
     <section id="tab-strategy" class="tab-pane">
       <div class="strat-subnav">
+        <a class="sub-pill" href="#sec-video-intel">🎥 Phân Tích 203 Video &amp; 5 Blueprint</a>
         <a class="sub-pill" href="#sec-csr">🌿 Chuẩn 80/20 Hành Trình Xanh</a>
         <a class="sub-pill" href="#sec-daily30">📅 Lịch Content 30 Ngày</a>
-        <a class="sub-pill" href="#sec-scripts">🎬 Kịch Bản Video &amp; Chốt Sale</a>
-        <a class="sub-pill" href="#sec-policy-c">🚫 Bảng Từ Cấm &amp; Nhịp Đăng Bài</a>
+        <a class="sub-pill" href="#sec-scripts">🎬 Landing Page &amp; Kịch Bản</a>
+        <a class="sub-pill" href="#sec-policy-c">🚫 Bảng Từ Cấm &amp; Nhịp Đăng</a>
+      </div>
+
+      <!-- BLOCK 0: 203-VIDEO FORENSIC ANALYSIS + 12 WATCHED WINNERS + 5 BLUEPRINTS -->
+      <div id="sec-video-intel" class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎥 Phân Tích Toàn Bộ 203 Video Đối Thủ &amp; 05 Blueprint Quay Dựng Thắng Tuyệt Đối</div>
+            <div class="card-sub">Quét kỹ thuật 203 MP4 (383 Video Ads / 12 ngách) + xem &amp; nghe trực tiếp 12 video mạnh nhất — bấm "▶ Xem Video" mở phát ngay trên máy</div>
+          </div>
+          <span class="pill gold">Mới cập nhật 17/12/2026</span>
+        </div>
+
+        <div class="kpi-grid" id="vidIntelKpis"></div>
+
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+          <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:6px;">📐 Quy Chuẩn Kỹ Thuật Bắt Buộc Cho Team Quay Dựng (Rút Từ 104 Video Thắng Bền ≥ 30 Ngày)</div>
+          <ul id="vidTechRules" style="padding-left:18px;font-size:12.5px;color:#374151;display:grid;gap:5px;"></ul>
+        </div>
+
+        <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:8px;">1. 🏆 12 Video Siêu Thắng Đã Xem &amp; Bóc Tách Trực Tiếp (Bấm ▶ Xem Video Mẫu Ngay)</div>
+        <div class="table-wrap desktop-only" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:155px;">Đối Thủ &amp; Ngách</th>
+                <th style="width:110px;">Thành Tích</th>
+                <th>Hook 3s &amp; Cấu Trúc Đã Xem Thực Tế</th>
+                <th>✅ Học Gì / ❌ Né Gì</th>
+                <th style="width:105px;text-align:center;">Phát Mẫu</th>
+              </tr>
+            </thead>
+            <tbody id="top12VidTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="top12VidMobileCards" style="margin-bottom:18px;"></div>
+
+        <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:10px;">2. 🎬 05 Blueprint Video Quay Dựng "Ăn Đứt Đối Thủ" (Bấm Copy Giao Team Quay Ngay)</div>
+        <div class="grid-2" id="vidBlueprintsGrid" style="margin-bottom:0;"></div>
       </div>
 
       <!-- BLOCK 1: CSR 80/20 COMPLIANCE FOR CONTENT TEAM -->
@@ -1562,6 +1601,60 @@
       const url = new URL('./' + file, window.location.href).href;
       copyRawText(url, 'Đã copy link Landing Page!');
     };
+
+    // 7.0 203-Video Intelligence + 12 Watched Winners + 5 Blueprints
+    if (C.videoIntel) {
+      const vi = C.videoIntel;
+      document.getElementById('vidIntelKpis').innerHTML = vi.kpis.map(k => `
+        <div class="kpi-card ${k.cls}">
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="kpi-val">${esc(k.val)}</div>
+          <div class="kpi-sub">${esc(k.sub)}</div>
+        </div>
+      `).join('');
+      document.getElementById('vidTechRules').innerHTML = vi.techRules.map(r => `<li>${esc(r)}</li>`).join('');
+
+      document.getElementById('top12VidTableBody').innerHTML = vi.top12Watched.map((v, idx) => `
+        <tr>
+          <td><strong>${idx + 1}. ${esc(v.page)}</strong><div><span class="pill blue" style="margin-top:3px;">${esc(v.niche)}</span></div></td>
+          <td><span class="pill green">${esc(v.stat)}</span></td>
+          <td style="font-size:12.5px;">${esc(v.hook)}</td>
+          <td style="font-size:12px;">
+            <div style="color:#166534;margin-bottom:4px;"><strong>✅ Học:</strong> ${esc(v.learn)}</div>
+            <div style="color:#991b1b;"><strong>❌ Né:</strong> ${esc(v.avoid)}</div>
+          </td>
+          <td style="text-align:center;"><button class="btn-sm primary compact" onclick="openAdModal('${v.id}')">▶ Xem Video</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('top12VidMobileCards').innerHTML = vi.top12Watched.map((v, idx) => `
+        <div class="m-card">
+          <div class="m-card-head">
+            <div class="m-card-title">${idx + 1}. ${esc(v.page)}</div>
+            <span class="pill blue">${esc(v.niche)}</span>
+          </div>
+          <div><span class="pill green">⏱ ${esc(v.stat)}</span></div>
+          <div class="m-row-txt"><strong>🎥 Đã xem:</strong> ${esc(v.hook)}</div>
+          <div class="m-row-txt" style="color:#166534;"><strong>✅ Học:</strong> ${esc(v.learn)}</div>
+          <div class="m-row-txt" style="color:#991b1b;"><strong>❌ Né:</strong> ${esc(v.avoid)}</div>
+          <button class="btn-sm primary" onclick="openAdModal('${v.id}')">▶ Mở Phát Video Mẫu Này</button>
+        </div>
+      `).join('');
+
+      document.getElementById('vidBlueprintsGrid').innerHTML = vi.blueprints.map((bp, i) => `
+        <div class="script-card">
+          <div class="script-head">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:var(--primary);">${esc(bp.title)}</div>
+              <span class="pill gold" style="margin-top:4px;">${esc(bp.tag)}</span>
+            </div>
+            <button class="btn-sm primary compact" onclick="copyBlueprint(${i})">📋 Copy</button>
+          </div>
+          <div class="script-pre">${esc(bp.body)}</div>
+        </div>
+      `).join('');
+      window.copyBlueprint = i => copyRawText(vi.blueprints[i].title + '\n\n' + vi.blueprints[i].body, 'Đã copy Blueprint quay dựng!');
+    }
 
     // 7.1 CSR 80/20 Compliance Block
     const csr = C.csrCompliance;

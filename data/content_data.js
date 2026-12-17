@@ -130,5 +130,126 @@ window.HERBAFOOD_CONTENT = {
     step1: "Dạ em chào anh/chị [Tên]! Đúng rồi ạ, ưu đãi cuối năm nhà Herbafood: Mua 1 hộp Trà Cà Gai Leo Rau Má hoặc Đông Dương Sâm (95.000đ – 30 túi lọc đậm 4,5g) được TẶNG NGAY 1 cây giống Đông Dương Sâm tươi và có sẵn túi dùng thử ngoài hộp để trải nghiệm trước khi thanh toán ạ! Anh/chị đang tìm mua cho cả nhà uống hàng ngày hay làm Xách Quà biếu Tết ạ?",
     step2: "Dạ em gửi anh/chị 3 gói khách chọn nhiều nhất hôm nay ạ:\n1️⃣ Gói trải nghiệm 1 hộp (95k): Tặng 1 cây Đông Dương Sâm (phí ship bảo quản cây 30k).\n2️⃣ 🔥 Xách Quà Tết AN KHANG – 3 hộp (285k — bán chạy nhất): Mix thoải mái 2 vị → MIỄN PHÍ SHIP + Tặng Túi Xách Quà Tết VIP + Tặng Cây Đông Dương Sâm + 2 túi dùng thử bên ngoài.\n3️⃣ 🎁 Xách Quà VIP ĐẠI CÁT – 5 hộp (475k): MIỄN PHÍ SHIP + Hộp/Túi VIP + Cây Sâm + Tặng thêm Bình pha trà thủy tinh 1 lít.\nNgoài ra, với mỗi sản phẩm giao thành công, doanh nghiệp cũng tự trích 10.000đ từ nguồn công ty đồng hành cùng chương trình cộng đồng Hành trình xanh từ đất mẹ (có thiệp đi kèm trong xách quà biếu rất tinh tế ạ). Anh/chị lấy Xách 3 hộp (285k) để được miễn ship hay trải nghiệm trước 2 hộp (mix cả 2 vị) ạ?",
     step3: "Dạ nhà em dán sẵn 2 túi lọc dùng thử bên ngoài hộp nguyên tem. Shipper giao tới, anh/chị cứ mở thùng xem cây Sâm tươi, xem hộp nguyên seal, pha thử túi mẫu thơm ngon đúng vị thảo mộc rồi mới thanh toán tiền cho shipper; không ưng gửi lại ngay không mất 1 đồng phí nào ạ!"
+  },
+
+  videoIntel: {
+    updatedAt: "17/12/2026",
+    kpis: [
+      { label: "Quay Dọc 9:16 (Mobile)", val: "93,1%", sub: "189/203 MP4 · 0% quay ngang 16:9", cls: "" },
+      { label: "Thời Lượng Thắng Bền", val: "45 – 75s", sub: "Median ≥30d = 70,3s (65,4% từ 30–89s)", cls: "gold" },
+      { label: "Âm Thanh + Phụ Đề To", val: "100%", sub: "203/203 có thoại/nhạc + disclaimer mờ", cls: "" },
+      { label: "Khoảng Trống Video", val: "0% · 0,3%", sub: "0% cân 4,5g/tặng cây · 0,3% Tuyển Sỉ", cls: "red" }
+    ],
+    techRules: [
+      "Khung hình 100% dọc 9:16 (1080×1920), 30fps, ánh sáng tự nhiên hoặc softbox sạch — tuyệt đối không quay ngang 16:9.",
+      "Thời lượng vàng: 45–75 giây cho Video Bán lẻ / Tuyển Sỉ (đủ thuyết phục tệp 28–60t); 25–40 giây cho Video Quà Tết B2B & Retargeting.",
+      "5 lớp bắt buộc trên khung hình: (1) Chữ Hook 3s to tương phản cao · (2) Phụ đề lớn đọc khi tắt tiếng · (3) Banner ưu đãi cố định đáy màn hình · (4) Dòng disclaimer mờ 'Sản phẩm thảo mộc, không phải thuốc...' · (5) Hộp sản phẩm lộ diện ngay 3s đầu, cắt cảnh mỗi 2–3,5 giây."
+    ],
+    top12Watched: [
+      {
+        id: "2153753212168256", page: "Sadu Phan Trung Kiên", niche: "Cà Gai Leo", stat: "82d × 16v · 86,9s",
+        hook: "Chủ hãng cầm gói trà + ly trà hỏi thẳng: \"109.000đ cho 1 gói trà là ĐẮT hay RẺ?!\" → cắt vườn cây thật → uống trà → rót ấm hổ phách.",
+        learn: "Học 100%: Không 1 từ bệnh lý nào nên sống bền 82 ngày × 16 biến thể! Chế ngay: \"95k túi 4,5g còn tặng cây Sâm — Đắt hay Rẻ?\"",
+        avoid: "Không cần né gì — đây là mẫu sạch chính sách chuẩn mực nhất ngành."
+      },
+      {
+        id: "1608684587039675", page: "SADU Chính Hãng", niche: "Cà Gai Leo", stat: "288d × 1v · 35,0s",
+        hook: "Chỉ 2 cảnh siêu tối giản (rót trà nóng 26s + ảnh cầm gói 9s) nhưng ghim cứng bảng checklist \"AI NÊN DÙNG?\" suốt 35s + giọng AI.",
+        learn: "Học bố cục checklist ghim màn hình: tốn 0đ sản xuất mà giữ chân đúng tệp gần 1 năm!",
+        avoid: "Né từ bệnh lý (gan nhiễm mỡ, men gan cao) → thay bằng tiệc tất niên, thức khuya, ăn cay nóng."
+      },
+      {
+        id: "1436161535384922", page: "Trà Dây Thìa Canh (Mầm Việt)", niche: "Thìa Canh", stat: "51d × 28v · 50,2s",
+        hook: "Vua Scale 28 biến thể — Công thức 5 lớp: (1) Băng chuyền nhà máy 99 suất → (2) Khay nguyên liệu → (3) Bão ảnh Feedback → (4) Video Call bác khách cười thật → (5) Kho xuất hàng đọc thang Combo.",
+        learn: "Học trọn cấu trúc 5 lớp chứng thực cực mạnh cho cả Video Bán lẻ & Tuyển Sỉ!",
+        avoid: "Tuyệt đối bỏ lời cam kết chữa tiểu đường & chỉ số bệnh viện."
+      },
+      {
+        id: "1811625383400302", page: "An Hoa Trà Mộc", niche: "Cà Gai Leo", stat: "13d × 10v · 66,2s",
+        hook: "Phỏng vấn cô trung niên sân vườn cực đời thường, uống thật, giơ túi lọc to → Ghim cứng banner đỏ '2 HỘP 99K' + chớp cảnh cầm xấp dày vận đơn SPX!",
+        learn: "Học cảnh cầm xấp vận đơn SPX xếp trên thùng hàng & banner ưu đãi ghim cố định cạnh dưới!",
+        avoid: "Né chữ bệnh lý gan nhiễm mỡ trên tiêu đề video."
+      },
+      {
+        id: "3585184684989777", page: "Trà Cà Gai Leo PAK", niche: "Cà Gai Leo", stat: "34d × 10v · 64,3s",
+        hook: "Nửa sau (0:42–1:04) quay chậm rót dòng trà vàng óng xoáy nước trong ly thủy tinh đặt cạnh mẹt 6 thảo mộc khô & lá tươi đọng sương.",
+        learn: "Học góc quay chậm rót trà & bày nguyên liệu thật trên mẹt tre ánh sáng nắng sớm.",
+        avoid: "Né hoàn toàn nửa đầu (áo blouse AI + hình lá gan bệnh lý cực dễ khóa tài khoản)."
+      },
+      {
+        id: "1191057240126925", page: "La'zen Quà Tết Sức Khỏe", niche: "Quà Tết", stat: "28d × 2v · 56,5s",
+        hook: "Nền đỏ Tết rực rỡ: \"Nhiều người ngại quà mây tre nhìn bình dân, khó biếu sếp đúng không?\" → Mở nắp rút Thiệp Chúc Đỏ khoe đầu tiên → lấy từng hũ Phúc-Lộc-An.",
+        learn: "Học 100%: Nền đỏ Tết + rút Thiệp 'Hành trình xanh từ đất mẹ' đầu tiên + đặt Cây Lộc Sâm xanh mướt cạnh hộp trà!",
+        avoid: "Quay rõ giá & ưu đãi Freeship trên màn hình để tăng tỷ lệ inbox ngay."
+      },
+      {
+        id: "1044186398353955", page: "ShanYen Quà Tặng Trà Việt", niche: "Quà Tết B2B", stat: "12d × 2v · 26,7s",
+        hook: "Không cần thoại — 26s nhạc xuân sang + text: 'QUÀ TẾT TRÀ 480K' → cảnh 2 bàn tay trao nhận túi quà → dáng xách đi ngoài phố → rút bưu thiếp vùng trà.",
+        learn: "Học 100% làm Video Quà Tết Doanh Nghiệp (25–30s): có cảnh trao tay xách quà + thông tin xuất VAT + gửi mẫu 0đ.",
+        avoid: "Thêm 1 dòng CTA rõ cuối clip nhắc bấm xem Landing Page / nhắn tin nhận báo giá."
+      },
+      {
+        id: "953840447601726", page: "Tiệm Trà An Nhiên", niche: "Trà Sâm", stat: "265d × 3v · 75,0s",
+        hook: "\"Quên trà sữa hay matcha đi — đây mới là thức uống chân ái!\" + cảnh thả thảo mộc vào nồi sôi, rót ly trà nắng xanh & giọng nữ tâm tình review thật.",
+        learn: "Học 100%: Sống bền 265 ngày nhờ 0 từ bệnh lý — chỉ bán cảm giác ngon, mát, 'reset cơ thể' & thẩm mỹ ánh sáng tự nhiên!",
+        avoid: "Rút gọn quy trình pha về 1 bước thả túi lọc 4,5g tiện lợi của Herbafood."
+      },
+      {
+        id: "1668055074862657", page: "Thảo Mộc Diệu An", niche: "Ngâm Chân", stat: "26d × 2v · 64,3s",
+        hook: "Mẹt nguyên liệu tươi (gừng, quế, sả, ngải cứu, lá lốt) + 4 túi lọc → \"Ngâm chân tại nhà chỉ với 5 ngàn đồng\" + đếm từng vị 1–5.",
+        learn: "Học cách bày mẹt nguyên liệu tươi + đánh vào giá 1 lần dùng (Herbafood 95k/30 gói = CHỈ 3.160Đ/LẦN — rẻ hơn hẳn!).",
+        avoid: "Né lỗi đối thủ bê clip TikTok còn câu 'bấm góc trái màn hình' chạy Facebook."
+      },
+      {
+        id: "1141410685516328", page: "ThS. Trần Văn Nguyện (GigaHerbs)", niche: "Ngâm Chân", stat: "29d × 1v · 84,4s",
+        hook: "Tường gạch cổ + tre xanh + đồ đũi mộc mạc ngồi ngâm chân thật trong chậu gỗ → trích câu Đông y \"Bàn chân là trái tim thứ 2 của cơ thể!\"",
+        learn: "Học bối cảnh mộc mạc dân dã & câu nói 'Trái tim thứ 2' cực thấm tệp 40–65 tuổi và chủ Spa dưỡng sinh.",
+        avoid: "Cắt nhịp gọn hơn khoảng 55–65s để giữ tỷ lệ xem hết video cao hơn."
+      },
+      {
+        id: "3218241348361609", page: "Hapaku.vn", niche: "Gối Thảo Mộc", stat: "76d × 1v · 50,9s",
+        hook: "POV Mẹ bỉm/Văn phòng: \"Chỉ cần 1 chiếc gối như thế này là có cảm giác thư giãn như đi Spa!\" → kê cổ ở ghế → hít hà hương thảo mộc → tháo vỏ dễ giặt.",
+        learn: "Học 100% góc 'Spa tại nhà' chạy bền 76 ngày sạch chính sách! Gối Herbafood 160k rẻ bằng 1/2 đối thủ (350–450k), cực dễ ghép Set VIP Biếu Bố Mẹ 445k.",
+        avoid: "Nhấn rõ gối Herbafood 800g thảo mộc tự nhiên không cần cắm dây điện rườm rà."
+      },
+      {
+        id: "1452940693094907", page: "Sống Khỏe Cùng TS. Hải", niche: "Chuyên Gia", stat: "16d × 12v · 89,9s",
+        hook: "Áo đũi Đông y ngồi trước mẹt thảo mộc + hộp sản phẩm đặt trước ngực suốt 90s + dòng disclaimer mờ ghim cứng đáy màn hình toàn bộ video.",
+        learn: "Học bố cục đặt hộp sản phẩm + mẹt thảo mộc ngay trước khung hình từ giây 0 & ghim dòng disclaimer mờ suốt clip.",
+        avoid: "Không dùng hình nội soi hay chẩn đoán bệnh lý; giữ lời thoại chia sẻ lối sống lành."
+      }
+    ],
+    blueprints: [
+      {
+        id: "bp1",
+        title: "🥇 Blueprint #1 · \"95.000đ Đắt Hay Rẻ? (Cân 4,5g)\"",
+        tag: "Học Sadu 82d×16v · 55–70 giây · Cà Gai Leo",
+        body: "• 0–3s (Quay 3 biến thể Hook đầu cùng 1 buổi setup):\n  - Hook A: Cầm hộp Cà Gai Leo Rau Má + chậu cây Sâm: \"95.000đ cho 1 hộp 30 túi lọc còn TẶNG THÊM CÂY SÂM — ĐẮT hay RẺ?!\"\n  - Hook B (Cân tiểu ly): Đặt túi trà thường 1.5g vs túi Herbafood 4.5g lên cân: \"Túi lọc GẤP 3 LẦN — 1 túi pha cả bình 1,5L chỉ 3.000đ/ngày!\"\n  - Hook C (Checklist 35s kiểu Sadu 288d): Rót trà vàng óng + ghim bảng 'AI NÊN THỦ SẴN 1 BÌNH CÀ GAI LEO RAU MÁ?' (Hay tiệc tất niên · Thức khuya · Ăn cay nóng · Ngồi văn phòng).\n• 4–20s: Xé túi lọc đổ thảo mộc thật lên đĩa trắng → thả 1 túi vào bình thủy tinh 1L nước nóng, quay cận nước vàng hổ phách → uống 1 ngụm khen vị thanh mát, ngọt dịu tự nhiên từ cỏ ngọt.\n• 21–40s: Đưa chậu Cây Đông Dương Sâm tươi vào khung hình (trị giá 65k nay tặng kèm) + dán 2 túi thử ngoài hộp nguyên tem ('Kiểm cây tươi, pha thử ưng mới thanh toán COD!').\n• 41–60s (CTA): Cảnh đóng đơn + xấp vận đơn SPX + banner đáy '1 HỘP 95K · XÁCH 3 HỘP 285K FREESHIP' → 'Nhắn ngay cho Page để giữ suất cây Sâm tươi đợt này nhé!'"
+      },
+      {
+        id: "bp2",
+        title: "🥈 Blueprint #2 · \"Unboxing Xách Quà Tết Nền Đỏ + Rút Thiệp Xanh\"",
+        tag: "Học La'zen 28d · 45–55 giây · Quà Tết Cá Nhân",
+        body: "• 0–3s: Nền vải đỏ Tết rực rỡ, đẩy giỏ bánh kẹo công nghiệp ra ngoài, đặt Xách Quà Herbafood + Chậu cây Đông Dương Sâm vào giữa bàn: \"Tết 2027 đừng tặng đường & phẩm màu nữa — Khui ngay Xách Quà Thảo Mộc VIP chỉ 285.000đ!\"\n• 4–15s: Mở xách quà → RÚT TẤM THIỆP 'Hành trình xanh từ đất mẹ' ra khoe đầu tiên (chèn 1 câu chuẩn 80/20: \"Mỗi sản phẩm giao thành công, doanh nghiệp tự trích 10.000đ từ nguồn công ty đồng hành chương trình cộng đồng Hành trình xanh từ đất mẹ\").\n• 16–38s: Lấy lần lượt hộp Cà Gai Leo Rau Má (xanh ngọc) + Đông Dương Sâm (navy/vàng) + Trà Ngọc An (đỏ Tết) + Gối Thảo Mộc 800g (cho Set 445k) quay cận sắc nét → đặt cạnh chậu Cây Lộc Đông Dương Sâm.\n• 39–50s (CTA): Hiện bảng 3 mốc giá gọn (An Khang 285k · Thịnh Vượng 380k · Đại Cát 475k tặng Bình thủy tinh — FREESHIP) → 'Nhắn tin ngay để giữ mẫu túi Tết đẹp nhất!'"
+      },
+      {
+        id: "bp3",
+        title: "🥉 Blueprint #3 · \"Quà Tết Doanh Nghiệp 285k–475k Nhịp Nhanh Không Thoại\"",
+        tag: "Học ShanYen 12d · 28 giây · Quà Tết B2B (VAT)",
+        body: "• 0–3s: Nhạc xuân sang trọng + Chữ to: \"QUÀ TẾT DOANH NGHIỆP TỪ 285K — CÓ HÓA ĐƠN VAT\".\n• 4–10s: Cảnh 2 bàn tay trao – nhận Xách Quà Tết thanh lịch + người mặc vest/áo dài xách túi đi ngoài trời (text: 'Nhỏ gọn · Sang trọng · Thiết thực').\n• 11–22s: Cắt nhanh 2s/cảnh: hộp trà 4,5g → bình trà vàng óng → chậu cây Sâm lộc → tấm thiệp in logo doanh nghiệp ('Gửi Bộ Mẫu Trải Nghiệm 0đ trước khi đặt').\n• 23–28s (CTA): Xếp hàng dài 20–50 Xách Quà Tết tại kho → 'Bấm Xem Thêm / Nhắn Tin nhận báo giá chiết khấu Doanh Nghiệp!'"
+      },
+      {
+        id: "bp4",
+        title: "🏅 Blueprint #4 · \"Bão Bằng Chứng Kho Hàng & Tuyển Đại Lý Sỉ Tết\"",
+        tag: "Học Mầm Việt 28v + An Hoa 10v · 55–65 giây · Khoảng trống 99,7%",
+        body: "• 0–5s (Hook kho hàng): Đứng trước hàng thùng Herbafood + bàn xếp Xách Quà Tết + khay cây Đông Dương Sâm: \"Chỉ còn hơn 1 tháng tới Tết — Mặt hàng 95k/hộp, Xách Quà 285k dễ bán nhất mùa cuối năm, nói không với đa cấp!\"\n• 6–25s: Cắt nhanh 4 cảnh chứng thực thật: (1) Xếp Xách Quà lên xe + cầm xấp vận đơn SPX dày cộp; (2) Bão tin nhắn khách khen trà 4,5g đậm vị bay liên tục; (3) Khoe thêm 2 mã Spa Ngâm chân 95k & Gối 160k giá siêu cạnh tranh; (4) Đưa Bộ Sample Kit trải nghiệm ra trước ống kính.\n• 26–50s: Hiện 4 quyền lợi rõ ràng: Giá niêm yết chống phá giá · Chiết khấu theo bậc rõ ràng + Thưởng · Tặng trọn bộ 30 ngày Content & Video bán sẵn · Nhận Bộ Mẫu dùng thử trước khi nhập sỉ!\n• 51–60s (CTA): \"Anh/chị chủ Shop, Spa, CTV hay muốn làm NPP tỉnh — Nhắn ngay ĐẠI LÝ hoặc bấm vào link để nhận bảng chính sách chi tiết!\""
+      },
+      {
+        id: "bp5",
+        title: "🎖️ Blueprint #5 · \"ASMR Thảo Mộc + POV Spa Tại Nhà (Ngâm Chân 3.160đ & Gối 160k)\"",
+        tag: "Học Diệu An + GigaHerbs + Hapaku 76d · 50–60 giây · Spa & Biếu Bố Mẹ",
+        body: "• 0–5s: Bày mẹt nguyên liệu tươi (gừng, quế, sả, ngải cứu) cạnh hộp Thảo Mộc Ngâm Chân Relax Foot (95k) + Gối Thảo Mộc 800g (160k): \"Thư giãn như đi Spa ngay tại nhà chỉ với 3.160đ/lần ngâm chân!\"\n• 6–35s: Quay cận thả túi lọc ngâm chân vào chậu gỗ nước ấm bốc khói → cảnh bố mẹ đặt chân thư giãn mỉm cười ('Bàn chân là trái tim thứ 2 của cơ thể') → chuyển cảnh chị văn phòng kê Gối Thảo Mộc 800g sau cổ & đưa lên hít hà hương thảo mộc.\n• 36–55s (CTA): Ghép luôn Set VIP Biếu Bố Mẹ (3 Trà + 1 Gối = 445k Freeship + Tặng Cây Sâm) hoặc bán lẻ 95k/160k — cực mạnh để kéo cả khách lẻ lẫn chủ Spa dưỡng sinh nhập sỉ!"
+      }
+    ]
   }
 };
