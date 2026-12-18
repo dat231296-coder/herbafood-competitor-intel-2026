@@ -6,7 +6,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Cân tiểu ly điện tử · 1 túi trà 1,5g thường · 1 hộp Cà Gai Leo 4,5g · Đĩa trắng · Bình 1L · Chậu cây Sâm",
     title: "95.000đ Đắt Hay Rẻ? Test Cân Tiểu Ly 4,5g Gấp 3 Lần!",
     hook3s: "“95.000đ cho 1 hộp trà 30 túi lọc còn TẶNG THÊM CÂY SÂM — ĐẮT hay RẺ?!”",
-    body: "• 0–3s (Hook phản biện): Cầm hộp Trà Cà Gai Leo Rau Má + chậu cây Sâm nhìn thẳng camera hỏi gắt (chữ đỏ viền trắng to giữa màn hình: “95.000Đ — ĐẮT HAY RẺ?”).\n• 4–14s (Cú đấm cân tiểu ly): Đặt túi trà thường lên cân hiện 1.5g → gạt sang bên → đặt túi Herbafood lên cân hiện 4.5g! Text: “GẤP 3 LẦN THẢO MỘC”.\n• 15–30s (Cận cảnh vị giác): Xé túi đổ thảo mộc thật lên đĩa sứ trắng (thấy rõ sạch, không vụn đen). Thả 1 túi vào bình thủy tinh 1 lít nước nóng, màu trà vàng óng → uống 1 ngụm khen vị thanh mát, ngọt dịu tự nhiên từ cỏ ngọt.\n• 31–48s (Quà độc + Trải nghiệm trước): Đưa chậu Cây Đông Dương Sâm tươi (giá niêm yết 65k nay tặng kèm) + chỉ 2 túi dùng thử dán ngoài hộp nguyên seal: “Kiểm cây tươi, pha thử ưng mới thanh toán COD!”.\n• 49–60s (CTA + Banner đáy): Banner cố định “1 HỘP 95K · XÁCH 3 HỘP 285K FREESHIP” → “Nhắn ngay cho Page để giữ suất cây Sâm tươi đợt này nhé!” + dòng disclaimer mờ đáy clip."
+    body: "• 0–3s (Hook phản biện): Cầm hộp Trà Cà Gai Leo Rau Má + chậu cây Sâm nhìn thẳng camera hỏi gắt (chữ đỏ viền trắng to giữa màn hình: “95.000Đ — ĐẮT HAY RẺ?”).\n• 4–14s (Cú đấm cân tiểu ly): Đặt túi trà thường lên cân hiện 1.5g → gạt sang bên → đặt túi Herbafood lên cân hiện 4.5g! Text: “GẤP 3 LẦN THẢO MỘC”.\n• 15–30s (Cận cảnh vị giác): Xé túi đổ thảo mộc thật lên đĩa sứ trắng (thấy rõ sạch, không vụn đen). Thả 1 túi vào bình thủy tinh 1 lít nước nóng, màu trà vàng óng → uống 1 ngụm khen vị thanh mát, ngọt dịu tự nhiên từ cỏ ngọt.\n• 31–48s (Quà độc + Kiểm hàng COD): Đưa chậu Cây Đông Dương Sâm tươi (giá niêm yết 65k nay tặng kèm) + quay cận tem nguyên seal trên hộp: “Nhận hàng mở thùng kiểm tra hộp nguyên tem & cây Sâm tươi xanh mới thanh toán COD!”.\n• 49–60s (CTA + Banner đáy): Banner cố định “1 HỘP 95K · XÁCH 3 HỘP 285K FREESHIP” → “Nhắn ngay cho Page để giữ suất cây Sâm tươi đợt này nhé!” + dòng disclaimer mờ đáy clip."
   },
   {
     d: 2, week: 1, date: "T4 · 16/12", cat: "sam", catLabel: "🌱 Đông Dương Sâm", dur: "45–55s",
@@ -14,7 +14,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Chậu cây Đông Dương Sâm xanh mướt · Hộp Trà Đông Dương Sâm · Tách thủy tinh · Nước nóng",
     title: "Mua Hộp Trà 95k Tặng Hẳn Cây Sâm Đất Ăn Cả Lá Lẫn Củ!",
     hook3s: "“Mua hộp trà 95k mà được tặng hẳn cây Sâm Đất trồng ban công, hái lá nấu canh quanh năm!”",
-    body: "• 0–3s (Hook hành động): Tay ngắt 1 ngọn lá xanh mướt từ chậu cây đặt ngay cạnh hộp Trà Đông Dương Sâm.\n• 4–18s (Giới thiệu cây): Quay cận thân + bầu đất cây Sâm Đất: “3 ngày tưới 1 lần 500ml là xanh tốt quanh năm, lá ăn như rau sạch, trồng 2 năm có củ sâm quý!”.\n• 19–35s (Cận cảnh trà): Mở hộp Trà Đông Dương Sâm (Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh), rót tách trà bốc khói, nhấp 1 ngụm miêu tả vị thanh dịu, dễ uống cho cả người lớn tuổi.\n• 36–46s (Chèn HTX 20% sạch): “Mỗi sản phẩm giao thành công, doanh nghiệp tự trích 10.000đ từ nguồn công ty đồng hành chương trình cộng đồng Hành trình xanh từ đất mẹ.”\n• 47–55s (CTA): “Dán sẵn 2 túi thử ngoài hộp — thử ưng mới trả tiền. Nhắn tin giữ cây Sâm đẹp ngay hôm nay!”"
+    body: "• 0–3s (Hook hành động): Tay ngắt 1 ngọn lá xanh mướt từ chậu cây đặt ngay cạnh hộp Trà Đông Dương Sâm.\n• 4–18s (Giới thiệu cây): Quay cận thân + bầu đất cây Sâm Đất: “3 ngày tưới 1 lần 500ml là xanh tốt quanh năm, lá ăn như rau sạch, trồng 2 năm có củ sâm quý!”.\n• 19–35s (Cận cảnh trà): Mở hộp Trà Đông Dương Sâm (Sâm đất + Nấm linh chi + Xáo tam phân + Thảo quyết minh), rót tách trà bốc khói, nhấp 1 ngụm miêu tả vị thanh dịu, dễ uống cho cả người lớn tuổi.\n• 36–46s (Chèn HTX 20% sạch): “Mỗi sản phẩm giao thành công, doanh nghiệp tự trích 10.000đ từ nguồn công ty đồng hành chương trình cộng đồng Hành trình xanh từ đất mẹ.”\n• 47–55s (CTA): “Kiểm tra hộp nguyên tem & cây Sâm tươi xanh mới trả tiền COD. Nhắn tin giữ cây Sâm đẹp ngay hôm nay!”"
   },
   {
     d: 3, week: 1, date: "T5 · 17/12", cat: "tuyensi", catLabel: "🤝 Tuyển Sỉ", dur: "55–65s",
@@ -46,15 +46,15 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Cây Sâm sống · Màng bọc bầu ẩm · Ống giấy định vị · Thùng carton khoét lỗ thoáng khí · Băng dính",
     title: "Hậu Trường Bọc Bầu Cây Đông Dương Sâm Đi Tỉnh — Bao Tươi Xanh!",
     hook3s: "“Nhiều anh chị hỏi tặng cây sống gửi đi tỉnh xa có bị gãy héo không? Xem nhà em đóng gói nhé!”",
-    body: "• 0–3s (Hook giải tỏa lo ngại): Cầm chậu cây Đông Dương Sâm xanh mướt đặt cạnh thùng carton giao hàng.\n• 4–20s (Quay cận quy trình 3 bước): (1) Tưới ẩm vừa đủ & bọc kỹ bầu đất chống rơi đất · (2) Lồng ống giấy/xốp định vị thân cây chống dập gãy · (3) Xếp khít cạnh hộp trà + khoét lỗ thoáng khí nhỏ cho cây thở suốt 2–4 ngày vận chuyển.\n• 21–30s (Phương án cho khách chung cư/xa): “Còn anh chị ở chung cư không tiện trồng, nhà em hỗ trợ linh hoạt đổi sang quà tặng trà dùng thử hoặc bình pha trà luôn ạ!”\n• 31–35s (CTA): “Nhận hàng mở kiểm tra cây tươi xanh mới thanh toán — Nhắn Page đặt ngay!”"
+    body: "• 0–3s (Hook giải tỏa lo ngại): Cầm chậu cây Đông Dương Sâm xanh mướt đặt cạnh thùng carton giao hàng.\n• 4–20s (Quay cận quy trình 3 bước): (1) Tưới ẩm vừa đủ & bọc kỹ bầu đất chống rơi đất · (2) Lồng ống giấy/xốp định vị thân cây chống dập gãy · (3) Xếp khít cạnh hộp trà + khoét lỗ thoáng khí nhỏ cho cây thở suốt 2–4 ngày vận chuyển.\n• 21–30s (Phương án cho khách chung cư/xa): “Còn anh chị ở chung cư không tiện trồng, nhà em hỗ trợ linh hoạt đổi sang quà tặng phù hợp theo đơn luôn ạ!”\n• 31–35s (CTA): “Nhận hàng mở kiểm tra cây tươi xanh & hộp nguyên tem mới thanh toán — Nhắn Page đặt ngay!”"
   },
   {
     d: 7, week: 1, date: "T2 · 21/12", cat: "cagaileo", catLabel: "🌿 Cà Gai Leo", dur: "35–40s",
-    style: "Minh bạch Trải nghiệm trước — Xóa rào cản mua online",
-    props: "Hộp Cà Gai Leo nguyên tem · 2 túi lọc thử dán mặt ngoài · Cốc nước nóng · Shipper/Thùng hàng",
-    title: "Cách Nhận 2 Túi Dùng Thử Ngoài Hộp — Pha Thử Ưng Mới Trả Tiền!",
-    hook3s: "“Sợ mua trà trên mạng về pha ra nhạt toẹt? Nhà em dán sẵn 2 túi thử ngoài hộp — uống ngon mới trả tiền!”",
-    body: "• 0–3s (Hook đánh trúng tâm lý sợ bị lừa): Quay cận tay bóc 2 túi lọc dùng thử dán ngay mặt ngoài hộp trà nguyên màng co.\n• 4–18s (Minh họa thực tế): “Shipper giao tới, anh chị cứ mở thùng kiểm tra hộp nguyên tem, xem cây Đông Dương Sâm tươi xanh, rồi cắt ngay túi thử bên ngoài pha với nước nóng ngửi hương & nếm thử vị thảo mộc 4,5g!”\n• 19–30s (Cam kết): “Thấy đậm vị, thơm ngọt dịu mới thanh toán COD cho shipper — không ưng gửi lại ngay không mất 1 đồng phí nào!”\n• 31–38s (CTA): Banner đáy “1 HỘP 95K · XÁCH 3 HỘP 285K FREESHIP” → “Nhắn tin trải nghiệm ngay hôm nay!”"
+    style: "Minh bạch kiểm hàng COD — Xóa rào cản mua online",
+    props: "Hộp Cà Gai Leo nguyên tem màng co · Chậu cây Đông Dương Sâm · Cân tiểu ly · Thùng giao hàng",
+    title: "Nhận Hàng Mở Thùng Kiểm Tra Nguyên Tem & Cây Sâm Tươi Mới Trả Tiền!",
+    hook3s: "“Sợ mua trà trên mạng nhận hộp móp, hàng kém hay cây héo? Xem ngay cam kết kiểm hàng nhà em nhé!”",
+    body: "• 0–3s (Hook đánh trúng tâm lý sợ mua online): Quay cận tay mở thùng hàng lấy ra hộp Cà Gai Leo Rau Má nguyên màng co bóng đẹp + chậu cây Đông Dương Sâm xanh mướt.\n• 4–18s (Minh họa 3 bước kiểm tra khi shipper giao): “Không cần chuyển khoản trước! Shipper giao tới, anh chị cứ mở thùng kiểm tra: (1) Đủ số hộp nguyên tem, in rõ định lượng 30 túi × 4,5g · (2) Túi quà Tết phẳng đẹp · (3) Cây Đông Dương Sâm tươi xanh không gãy dập!”\n• 19–30s (Cam kết rõ ràng): “Đúng hàng, đúng cây tươi mới thanh toán COD cho shipper — nếu hư hỏng do vận chuyển, nhà em hỗ trợ đổi mới ngay!”\n• 31–38s (CTA): Banner đáy “1 HỘP 95K · XÁCH 3 HỘP 285K FREESHIP” → “Nhắn tin đặt ngay hôm nay!”"
   },
 
   // ================= TUẦN 2 (22/12 – 28/12/2026) =================
@@ -64,7 +64,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Ảnh chụp tin nhắn khách khen (6–8 tấm) · Ảnh cây Sâm khách chụp · Xấp vận đơn SPX · Thùng hàng",
     title: "Bão Feedback Đợt Đơn Đầu Tiên & Hàng Trăm Đơn SPX Đi Tỉnh",
     hook3s: "“Vì sao mới mở ưu đãi tặng cây Sâm 1 tuần mà kho Herbafood đóng không kịp nghỉ tay?”",
-    body: "• 0–4s (Hook đám đông): Quay cảnh 2–3 nhân sự đóng thùng Xách Quà + cầm xấp dày vận đơn SPX vẫy trước ống kính.\n• 5–22s (Bão Feedback kiểu Mầm Việt): Lần lượt pop-up 6–8 ảnh chụp màn hình tin nhắn khách khen (“Trà 4,5g pha bình 1,5L vẫn đậm”, “Cây Sâm nhận tươi rói”, “Xách 285k biếu bố mẹ khen lắm”).\n• 23–36s (Nhắc lại ưu đãi cho tệp Retargeting): “Anh chị nào tuần trước đã nhắn tin mà còn phân vân thì hôm nay vẫn còn giữ suất Tặng Cây Đông Dương Sâm + Freeship từ Xách 3 hộp 285k nhé!”\n• 37–46s (CTA): “Được thử trà trước khi thanh toán — nhắn ngay cho Page để kịp gửi chuyến xe chiều nay!”"
+    body: "• 0–4s (Hook đám đông): Quay cảnh 2–3 nhân sự đóng thùng Xách Quà + cầm xấp dày vận đơn SPX vẫy trước ống kính.\n• 5–22s (Bão Feedback kiểu Mầm Việt): Lần lượt pop-up 6–8 ảnh chụp màn hình tin nhắn khách khen (“Trà 4,5g pha bình 1,5L vẫn đậm”, “Cây Sâm nhận tươi rói”, “Xách 285k biếu bố mẹ khen lắm”).\n• 23–36s (Nhắc lại ưu đãi cho tệp Retargeting): “Anh chị nào tuần trước đã nhắn tin mà còn phân vân thì hôm nay vẫn còn giữ suất Tặng Cây Đông Dương Sâm + Freeship từ Xách 3 hộp 285k nhé!”\n• 37–46s (CTA): “Mở thùng kiểm tra hộp nguyên tem & cây tươi mới thanh toán COD — nhắn ngay cho Page để kịp gửi chuyến xe chiều nay!”"
   },
   {
     d: 9, week: 2, date: "T4 · 23/12", cat: "cagaileo", catLabel: "🌿 Cà Gai Leo", dur: "35s",
@@ -72,7 +72,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Cốc thủy tinh trong suốt · Ấm rót nước trà vàng óng · Hộp Cà Gai Leo Rau Má · Ánh sáng đẹp",
     title: "Checklist 35s: AI NÊN THỦ SẴN 1 BÌNH CÀ GAI LEO RAU MÁ?",
     hook3s: "Ghim bảng checklist to rõ suốt 35s: “AI NÊN UỐNG CÀ GAI LEO RAU MÁ MỖI NGÀY?”",
-    body: "• 0–25s (1 cú máy quay chậm cực đẹp): Rót dòng trà Cà Gai Leo Rau Má vàng óng bốc khói vào ly thủy tinh. Ghim cứng danh sách SẠCH CHÍNH SÁCH bên trái màn hình:\n  - Người hay tiệc tất niên, tiếp khách\n  - Người hay thức khuya, làm việc căng thẳng\n  - Người hay ăn đồ cay nóng, dầu mỡ\n  - Dân văn phòng ngồi máy lạnh ít uống nước\n  - Người muốn thanh nhiệt, nhẹ người mỗi ngày\n• 26–35s (Kết gọn): Cầm hộp trà 30 túi 4,5g + chậu cây Sâm: “Chỉ 95k/hộp — tặng cây Đông Dương Sâm, thử trước thanh toán sau! Sản phẩm thảo mộc, không phải thuốc.”"
+    body: "• 0–25s (1 cú máy quay chậm cực đẹp): Rót dòng trà Cà Gai Leo Rau Má vàng óng bốc khói vào ly thủy tinh. Ghim cứng danh sách SẠCH CHÍNH SÁCH bên trái màn hình:\n  - Người hay tiệc tất niên, tiếp khách\n  - Người hay thức khuya, làm việc căng thẳng\n  - Người hay ăn đồ cay nóng, dầu mỡ\n  - Dân văn phòng ngồi máy lạnh ít uống nước\n  - Người muốn thanh nhiệt, nhẹ người mỗi ngày\n• 26–35s (Kết gọn): Cầm hộp trà 30 túi 4,5g + chậu cây Sâm: “Chỉ 95k/hộp — tặng cây Đông Dương Sâm, kiểm hàng nguyên tem mới thanh toán! Sản phẩm thảo mộc, không phải thuốc.”"
   },
   {
     d: 10, week: 2, date: "T5 · 24/12 (Noel)", cat: "sam", catLabel: "🌱 Đông Dương Sâm", dur: "45s",
@@ -130,7 +130,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Bàn tiệc tất niên (hoặc cảnh về nhà tối muộn) · Cốc Trà Cà Gai Leo Rau Má nóng · Hộp trà",
     title: "Mùa Tất Niên Tiệc Tùng Liên Miên — Sáng Ra 1 Bình Cà Gai Leo Nhẹ Người!",
     hook3s: "“Tuần cuối năm lịch tất niên kín mít? Thủ sẵn 1 hộp Cà Gai Leo Rau Má này ở nhà ngay nhé!”",
-    body: "• 0–4s (Hook đời thường): Cảnh sáng thức dậy uể oải sau buổi tiệc tất niên → vợ/đồng nghiệp đưa ngay cốc Trà Cà Gai Leo Rau Má vàng ấm.\n• 5–22s (Giải pháp gọn sạch Meta): “Cà Gai Leo kết hợp Rau Má, Kim Ngân, Diệp Hạ Châu, An Xoa — định lượng 4,5g gấp 3 lần túi thường, giúp thanh nhiệt, mát lành, nhẹ người sau những bữa tiệc cuối năm ăn uống nhiều dầu mỡ, cay nóng.”\n• 23–36s (Ưu đãi cuối năm): “Chỉ 95k/hộp 30 túi, tặng kèm Cây Đông Dương Sâm sống. Dán sẵn 2 túi thử ngoài hộp — pha thử ngon mới thanh toán!”\n• 37–45s (CTA): “Chị em mua sẵn cho chồng uống mùa tất niên đi ạ — Combo 3 hộp 285k miễn ship!”"
+    body: "• 0–4s (Hook đời thường): Cảnh sáng thức dậy uể oải sau buổi tiệc tất niên → vợ/đồng nghiệp đưa ngay cốc Trà Cà Gai Leo Rau Má vàng ấm.\n• 5–22s (Giải pháp gọn sạch Meta): “Cà Gai Leo kết hợp Rau Má, Kim Ngân, Diệp Hạ Châu, An Xoa — định lượng 4,5g gấp 3 lần túi thường, giúp thanh nhiệt, mát lành, nhẹ người sau những bữa tiệc cuối năm ăn uống nhiều dầu mỡ, cay nóng.”\n• 23–36s (Ưu đãi cuối năm): “Chỉ 95k/hộp 30 túi, tặng kèm Cây Đông Dương Sâm sống. Mở thùng kiểm tra hộp nguyên tem & cây tươi mới thanh toán COD!”\n• 37–45s (CTA): “Chị em mua sẵn cho chồng uống mùa tất niên đi ạ — Combo 3 hộp 285k miễn ship!”"
   },
   {
     d: 17, week: 3, date: "T5 · 31/12 (Giao thừa DL)", cat: "sam", catLabel: "🌱 Đông Dương Sâm", dur: "55s",
@@ -146,15 +146,15 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Xếp đủ 4 set trên bàn dài (285k · 380k · 445k · 475k) · Cây Sâm · Gối 800g · Bình thủy tinh",
     title: "Còn Đúng 36 Ngày Tới Tết Đinh Mùi — Review Trọn 4 Xách Quà 285k–475k!",
     hook3s: "“Còn đúng 36 ngày nữa là Giao thừa Tết Âm! Xem nhanh 4 mẫu Xách Quà Thảo Mộc đẹp nhất 2027!”",
-    body: "• 0–4s: Quét camera 1 vòng toàn cảnh 4 Xách Quà Herbafood bày đẹp trên bàn đỏ vàng.\n• 5–35s (Lần lượt giơ từng Set — mỗi Set 7 giây kèm bảng giá to):\n  1) Xách An Khang 3 hộp — 285k (Freeship + Túi VIP + Cây Sâm)\n  2) Xách Thịnh Vượng 4 hộp — 380k (Freeship + Hộp/Túi VIP + Cây Sâm)\n  3) Set Biếu Bố Mẹ 3 Trà + 1 Gối Thảo Mộc 800g — 445k (Freeship + Cây Sâm)\n  4) Xách Đại Cát 5 hộp — 475k (Freeship + Cây Sâm + Tặng Bình thủy tinh 1 lít!)\n• 36–45s (CTA): “Tất cả đều có Thiệp Hành trình xanh & túi dùng thử ngoài hộp. Nhắn số tiền anh chị dự định biếu, em tư vấn set đẹp nhất nhé!”"
+    body: "• 0–4s: Quét camera 1 vòng toàn cảnh 4 Xách Quà Herbafood bày đẹp trên bàn đỏ vàng.\n• 5–35s (Lần lượt giơ từng Set — mỗi Set 7 giây kèm bảng giá to):\n  1) Xách An Khang 3 hộp — 285k (Freeship + Túi VIP + Cây Sâm)\n  2) Xách Thịnh Vượng 4 hộp — 380k (Freeship + Hộp/Túi VIP + Cây Sâm)\n  3) Set Biếu Bố Mẹ 3 Trà + 1 Gối Thảo Mộc 800g — 445k (Freeship + Cây Sâm)\n  4) Xách Đại Cát 5 hộp — 475k (Freeship + Cây Sâm + Tặng Bình thủy tinh 1 lít!)\n• 36–45s (CTA): “Tất cả đều có Thiệp Hành trình xanh & được kiểm tra hàng nguyên tem trước khi trả COD. Nhắn số tiền anh chị dự định biếu, em tư vấn set đẹp nhất nhé!”"
   },
   {
     d: 19, week: 3, date: "T7 · 02/01", cat: "feedback", catLabel: "💬 Feedback & Kho", dur: "50s",
     style: "Video FAQ Hỏi – Đáp phá sạch 4 rào cản (Chạy Retargeting siêu ngon)",
-    props: "Người nói cầm trực tiếp hộp trà, cây Sâm, túi thử, bảng thành phần",
+    props: "Người nói cầm trực tiếp hộp trà nguyên tem, cây Sâm, bảng thành phần",
     title: "Trả Lời Thẳng 4 Câu Khách Hỏi Nhiều Nhất Trước Khi Đặt Herbafood!",
     hook3s: "“4 câu khách hay lăn tăn nhất trước khi chốt Xách Quà Herbafood — em giải đáp thẳng trong 45 giây!”",
-    body: "• 0–4s: Người nói tươi cười cầm hộp trà + cây Sâm.\n• 5–15s (Câu 1 — Cây ship xa có héo không?): “Bọc bầu ẩm + ống định vị thoáng khí; miền Bắc nhận 1–2 ngày tươi rói, ở xa/chung cư không tiện trồng đổi sang quà trà thử/bình pha trà!”\n• 16–25s (Câu 2 — Có đường không, người lớn tuổi uống được không?): “Vị ngọt thanh dịu tự nhiên từ cỏ ngọt, không đường tinh luyện, người lớn tuổi hay người ăn kiểm soát đường dùng rất hợp!”\n• 26–35s (Câu 3 — Thử trước trả sau thế nào?): “Dán sẵn 2 túi lọc thử ngoài hộp nguyên seal — mở kiểm cây, pha thử ưng mới trả COD!”\n• 36–50s (Câu 4 — Mua mấy hộp được Freeship?): “Từ Xách 3 hộp 285k là Freeship + tặng Túi Quà VIP + Cây Sâm! Nhắn ngay cho Page nhé!”"
+    body: "• 0–4s: Người nói tươi cười cầm hộp trà + cây Sâm.\n• 5–15s (Câu 1 — Cây ship xa có héo không?): “Bọc bầu ẩm + ống định vị thoáng khí; miền Bắc nhận 1–2 ngày tươi rói, ở xa/chung cư không tiện trồng có phương án hỗ trợ quà phù hợp!”\n• 16–25s (Câu 2 — Có đường không, người lớn tuổi uống được không?): “Vị ngọt thanh dịu tự nhiên từ cỏ ngọt, không đường tinh luyện, người lớn tuổi hay người ăn kiểm soát đường dùng rất hợp!”\n• 26–35s (Câu 3 — Nhận hàng có được kiểm tra không?): “Không cần chuyển khoản trước — mở thùng kiểm tra đủ hộp nguyên tem màng co, túi quà đẹp & cây Sâm tươi xanh mới thanh toán COD!”\n• 36–50s (Câu 4 — Mua mấy hộp được Freeship?): “Từ Xách 3 hộp 285k là Freeship + tặng Túi Quà VIP + Cây Sâm! Nhắn ngay cho Page nhé!”"
   },
   {
     d: 20, week: 3, date: "CN · 03/01", cat: "tuyensi", catLabel: "🤝 Tuyển Sỉ", dur: "55s",
@@ -236,7 +236,7 @@ window.HERBAFOOD_VIDEO_30D = [
     props: "Kệ túi Xách Quà Tết còn ít · Bảng lịch chốt giao hàng đi tỉnh · Cảnh đóng hàng liên tục",
     title: "Thông Báo Lịch Chốt Đơn Đi Tỉnh & Giữ Suất Túi Quà VIP Đợt 1!",
     hook3s: "“Chỉ còn hơn 3 tuần nữa là Tết — Anh chị ở tỉnh xa nhớ đặt sớm trong tuần này để cây Sâm kịp về đẹp nhé!”",
-    body: "• 0–5s: Quay cảnh nhân sự đóng gói liên tục + chồng túi Xách Quà Tết đợt 1 đang vơi dần.\n• 6–22s (Thông báo rõ ràng tạo tin cậy): “Đơn đi tỉnh xa cần 2–4 ngày để bảo quản cây Đông Dương Sâm tươi xanh và giữ túi quà không bị móp khi bưu cục quá tải cận Tết. Anh chị đặt từ tuần này sẽ được ưu tiên tuyển cây đẹp nhất & giao sớm theo ngày mong muốn!”\n• 23–35s (CTA mạnh): “Ưu đãi Freeship Xách 3 hộp (285k) + Tặng Cây Sâm + Thử trước trả COD vẫn đang mở — Nhắn tin giữ đơn ngay hôm nay!”"
+    body: "• 0–5s: Quay cảnh nhân sự đóng gói liên tục + chồng túi Xách Quà Tết đợt 1 đang vơi dần.\n• 6–22s (Thông báo rõ ràng tạo tin cậy): “Đơn đi tỉnh xa cần 2–4 ngày để bảo quản cây Đông Dương Sâm tươi xanh và giữ túi quà không bị móp khi bưu cục quá tải cận Tết. Anh chị đặt từ tuần này sẽ được ưu tiên tuyển cây đẹp nhất & giao sớm theo ngày mong muốn!”\n• 23–35s (CTA mạnh): “Ưu đãi Freeship Xách 3 hộp (285k) + Tặng Cây Sâm + Kiểm hàng nguyên tem trả COD vẫn đang mở — Nhắn tin giữ đơn ngay hôm nay!”"
   },
   {
     d: 30, week: 4, date: "T4 · 13/01", cat: "tuyensi", catLabel: "🤝 Tuyển Sỉ", dur: "50s",
