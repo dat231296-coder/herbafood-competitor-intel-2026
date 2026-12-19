@@ -1099,7 +1099,7 @@
         <p>Tab này được mã hóa riêng (<strong>AES-256</strong>) chỉ dành cho <strong>Chủ doanh nghiệp</strong> xem kế hoạch ngân sách Ads 4 tuần, bảng giá vốn – CPA hòa vốn và ngưỡng Bật/Tắt chiến dịch.</p>
         <form id="vaultUnlockForm" autocomplete="off">
           <div class="vault-input-wrap">
-            <input type="password" id="vaultPassInput" class="vault-input" placeholder="Nhập mật khẩu mở khóa..." required />
+            <input type="password" id="vaultPassInput" class="vault-input" placeholder="Nhập mật khẩu mở khóa..." autocapitalize="none" autocorrect="off" spellcheck="false" required />
             <button type="button" class="vault-eye" id="vaultEyeBtn" title="Hiện/Ẩn mật khẩu">👁️</button>
           </div>
           <div class="vault-err" id="vaultErrMsg"></div>
@@ -1332,7 +1332,7 @@
   <script src="./data/content_data.js?v=20261219b"></script>
   <script src="./data/video_scripts_30d.js?v=20261219b"></script>
   <script src="./data/live_scripts.js?v=20261219b"></script>
-  <script src="./data/ads_private.enc.js?v=20261219b"></script>
+  <script src="./data/ads_private.enc.js?v=20261219c"></script>
   <script>
     const D = window.HERBAFOOD_DATA;
     const isMobile = window.innerWidth <= 768;
@@ -2720,7 +2720,7 @@
 
     document.getElementById('vaultUnlockForm').addEventListener('submit', e => {
       e.preventDefault();
-      const pass = document.getElementById('vaultPassInput').value.trim();
+      const pass = document.getElementById('vaultPassInput').value.trim().toLowerCase();
       if (!pass) return;
       unlockVault(pass, false);
     });
