@@ -6,7 +6,7 @@ window.HERBAFOOD_CONTENT = {
     docFacts: [
       {
         title: "Giấy chứng nhận 11148/2026/QTG (19/11/2026)",
-        desc: "Chỉ là Giấy chứng nhận Đăng ký Quyền tác giả cho Tác phẩm viết (CTCP ĐT TM XNK Thái Hưng) — KHÔNG phải giấy phép lập Quỹ từ thiện hay giấy phép vận động quyên góp của Nhà nước."
+        desc: "Chỉ là Giấy chứng nhận Đăng ký Quyền tác giả cho Tác phẩm viết — KHÔNG phải giấy phép lập Quỹ từ thiện hay giấy phép vận động quyên góp của Nhà nước."
       },
       {
         title: "Quy định nội bộ Đề án 48 trang (Slide 9 & 21)",
@@ -38,7 +38,7 @@ window.HERBAFOOD_CONTENT = {
       {
         id: "csr_retail",
         label: "Mẫu chèn cuối bài Bán Lẻ & Tuyển Đại Lý",
-        text: "Sản phẩm thuộc hệ sinh thái HerbaFood – An Thái Hưng, gắn liền định hướng phát triển vùng dược liệu bền vững Hành trình xanh từ đất mẹ (doanh nghiệp tự trích 10.000đ/sản phẩm đủ điều kiện vào hoạt động cộng đồng, đối soát minh bạch theo kỳ)."
+        text: "Sản phẩm thuộc hệ sinh thái HerbaFood, gắn liền định hướng phát triển vùng dược liệu bền vững Hành trình xanh từ đất mẹ (doanh nghiệp tự trích 10.000đ/sản phẩm đủ điều kiện vào hoạt động cộng đồng, đối soát minh bạch theo kỳ)."
       }
     ]
   },
